@@ -1,0 +1,365 @@
+import { createServer as createHttpServer } from "node:http";
+import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+import { extname, resolve, sep } from "node:path";
+import { createHash } from "node:crypto";
+import { fileURLToPath } from "node:url";
+
+const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
+const mime = {
+  ".html": "text/html; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".mjs": "text/javascript; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpeg": "image/jpeg",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".webmanifest": "application/manifest+json",
+  ".xml": "application/xml; charset=utf-8",
+  ".txt": "text/plain; charset=utf-8"
+};
+const rateWindowMs = 15 * 60 * 1000;
+const rateLimit = 12;
+const rateBuckets = new Map();
+const idempotency = new Map();
+const maxRequestBytes = 24 * 1024;
+const stringLimits = {
+  fullName: 120, company: 160, email: 254, phone: 40, country: 80, industry: 100,
+  companySize: 40, currentSystem: 160, challenge: 1200, contactPreference: 60,
+  preferredLanguage: 40, notes: 1200
+};
+// The demo form is intentionally short: only these fields are mandatory.
+const requiredFields = new Set(["fullName", "phone", "contactPreference", "preferredLanguage"]);
+const routeTemplate = readFileSync(resolve(root, "sitemap.xml"), "utf8");
+const localizedRoutes = new Set(
+  [...routeTemplate.matchAll(/<loc>(\/[^<]+)<\/loc>/g)].map((match) => match[1])
+);
+
+function cleanText(value, max) {
+  if (typeof value !== "string") return null;
+  const clean = value.replace(/[\u0000-\u001f\u007f]/g, " ").trim();
+  if (!clean || clean.length > max || /<[^>]*>/.test(clean)) return null;
+  return clean;
+}
+
+export function validateDemoRequest(body) {
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return { ok: false, error: "Invalid request body." };
+  }
+  if (body.website) return { ok: false, error: "Invalid request." };
+  const request = {};
+  for (const [key, max] of Object.entries(stringLimits)) {
+    if (!requiredFields.has(key) && (body[key] == null || body[key] === "")) {
+      request[key] = "";
+      continue;
+    }
+    const cleaned = cleanText(body[key], max);
+    if (!cleaned) return { ok: false, error: `Invalid or missing field: ${key}.` };
+    request[key] = cleaned;
+  }
+  if ((request.phone.match(/\d/g) || []).length < 7 || !/^[+\d\s()-]+$/.test(request.phone)) {
+    return { ok: false, error: "Invalid phone number." };
+  }
+  if (request.contactPreference === "Email" && !request.email) {
+    return { ok: false, error: "An email address is required for email contact." };
+  }
+  if (request.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(request.email)) {
+    return { ok: false, error: "Invalid email address." };
+  }
+  for (const key of ["modules", "services"]) {
+    const values = body[key] ?? [];
+    if (!Array.isArray(values) || values.length > 14) {
+      return { ok: false, error: `Invalid ${key}.` };
+    }
+    const cleaned = values.map((value) => cleanText(value, 100));
+    if (cleaned.some((value) => !value) || new Set(cleaned).size !== cleaned.length) {
+      return { ok: false, error: `Invalid ${key}.` };
+    }
+    request[key] = cleaned;
+  }
+  if (body.privacyConsent !== true) return { ok: false, error: "Privacy consent is required." };
+  return { ok: true, request };
+}
+
+function sendJson(response, status, payload) {
+  response.writeHead(status, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+    "X-Content-Type-Options": "nosniff"
+  });
+  response.end(JSON.stringify(payload));
+}
+
+async function readJson(request) {
+  let size = 0;
+  const chunks = [];
+  for await (const chunk of request) {
+    size += chunk.length;
+    if (size > maxRequestBytes) throw new Error("REQUEST_TOO_LARGE");
+    chunks.push(chunk);
+  }
+  try {
+    return JSON.parse(Buffer.concat(chunks).toString("utf8"));
+  } catch {
+    throw new Error("INVALID_JSON");
+  }
+}
+
+function requestIp(request) {
+  return request.socket.remoteAddress || "unknown";
+}
+
+function isGoogleHost(hostname) {
+  return ["google.com", "googleusercontent.com"].some((domain) =>
+    hostname === domain || hostname.endsWith(`.${domain}`)
+  );
+}
+
+function publicOrigin() {
+  try {
+    const parsed = new URL(process.env.PUBLIC_ORIGIN);
+    return parsed.protocol === "https:" ? parsed.origin : null;
+  } catch {
+    return null;
+  }
+}
+
+function rateLimited(ip, now = Date.now()) {
+  let bucket = rateBuckets.get(ip);
+  if (!bucket || now - bucket.startedAt >= rateWindowMs) {
+    bucket = { startedAt: now, count: 0 };
+    rateBuckets.set(ip, bucket);
+  }
+  bucket.count += 1;
+  if (rateBuckets.size > 5000) {
+    for (const [key, value] of rateBuckets) {
+      if (now - value.startedAt >= rateWindowMs) rateBuckets.delete(key);
+    }
+  }
+  return bucket.count > rateLimit;
+}
+
+async function forwardToSheets(request, response, body) {
+  const endpoint = process.env.GOOGLE_APPS_SCRIPT_URL;
+  const hookToken = process.env.DEMO_HOOK_TOKEN;
+  if (!endpoint || !hookToken) {
+    sendJson(response, 503, {
+      success: false,
+      error: "Demo request storage is not configured. Contact the site administrator."
+    });
+    return;
+  }
+  let url;
+  try {
+    url = new URL(endpoint);
+  } catch {
+    sendJson(response, 503, { success: false, error: "Demo request storage is misconfigured." });
+    return;
+  }
+  if (url.protocol !== "https:" || !isGoogleHost(url.hostname)) {
+    sendJson(response, 503, { success: false, error: "Demo request storage must use the approved HTTPS Google endpoint." });
+    return;
+  }
+
+  const key = request.headers["idempotency-key"];
+  if (typeof key !== "string" || !/^[0-9a-f-]{36}$/i.test(key)) {
+    sendJson(response, 400, { success: false, error: "A valid submission key is required." });
+    return;
+  }
+  const digest = createHash("sha256").update(JSON.stringify(body)).digest("hex");
+  const existing = idempotency.get(key);
+  if (existing) {
+    if (existing.digest !== digest) {
+      sendJson(response, 409, { success: false, error: "This submission key belongs to different form data." });
+      return;
+    }
+    if (existing.result) {
+      sendJson(response, 200, existing.result);
+      return;
+    }
+    sendJson(response, 409, { success: false, error: "This submission is already being processed." });
+    return;
+  }
+  idempotency.set(key, { digest, result: null });
+  if (idempotency.size > 5000) idempotency.delete(idempotency.keys().next().value);
+
+  const payload = {
+    ...body,
+    submissionId: key,
+    timestamp: new Date().toISOString(),
+    hookToken
+  };
+  try {
+    const timeoutSignal = AbortSignal.timeout(12000);
+    let sheetResponse = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(payload),
+      signal: timeoutSignal,
+      redirect: "manual"
+    });
+    for (let count = 0; count < 3 && sheetResponse.status >= 300 && sheetResponse.status < 400; count += 1) {
+      const location = sheetResponse.headers.get("location");
+      if (!location) break;
+      const destination = new URL(location, url);
+      if (destination.protocol !== "https:" || !isGoogleHost(destination.hostname)) {
+        throw new Error("The spreadsheet endpoint redirected to an unapproved host.");
+      }
+      sheetResponse = await fetch(destination, {
+        method: "GET",
+        headers: { Accept: "application/json" },
+        signal: timeoutSignal,
+        redirect: "manual"
+      });
+    }
+    const result = await sheetResponse.json().catch(() => null);
+    if (!sheetResponse.ok || !result?.success || result.submissionId !== payload.submissionId) {
+      idempotency.delete(key);
+      sendJson(response, 502, {
+        success: false,
+        error: "The spreadsheet did not confirm this submission. Please retry."
+      });
+      return;
+    }
+    const confirmed = { success: true, submissionId: payload.submissionId };
+    idempotency.set(key, { digest, result: confirmed });
+    sendJson(response, 200, confirmed);
+  } catch (error) {
+    idempotency.delete(key);
+    const timeout = error?.name === "TimeoutError" || error?.name === "AbortError";
+    sendJson(response, timeout ? 504 : 502, {
+      success: false,
+      error: timeout
+        ? "The spreadsheet request timed out; no confirmation was received."
+        : "The spreadsheet could not be reached; no confirmation was received."
+    });
+  }
+}
+
+function serveStatic(request, response, pathname, fallbackToApp = false, status = 200) {
+  let decoded;
+  try {
+    decoded = decodeURIComponent(pathname);
+  } catch {
+    response.writeHead(400);
+    response.end("Bad request");
+    return;
+  }
+  const requested = decoded === "/" ? "/index.html" : decoded;
+  const filePath = resolve(root, `.${requested}`);
+  if (filePath !== root && !filePath.startsWith(`${root}${sep}`)) {
+    response.writeHead(403);
+    response.end("Forbidden");
+    return;
+  }
+  const isFile = existsSync(filePath) && statSync(filePath).isFile();
+  const target = isFile ? filePath : fallbackToApp ? resolve(root, "index.html") : null;
+  if (!target || !existsSync(target)) {
+    response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    response.end("Not found");
+    return;
+  }
+  const ext = extname(target).toLowerCase();
+  response.writeHead(status, {
+    "Content-Type": mime[ext] || "application/octet-stream",
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin",
+    "X-Frame-Options": "DENY",
+    "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
+  });
+  createReadStream(target).pipe(response);
+}
+
+export function createAppServer() {
+  return createHttpServer(async (request, response) => {
+    const url = new URL(request.url || "/", "http://localhost");
+    if (request.method === "GET" && url.pathname === "/api/health") {
+      sendJson(response, 200, { ok: true, sheetsConfigured: Boolean(process.env.GOOGLE_APPS_SCRIPT_URL && process.env.DEMO_HOOK_TOKEN) });
+      return;
+    }
+    if (request.method === "GET" && url.pathname === "/sitemap.xml") {
+      const origin = publicOrigin();
+      if (!origin) {
+        response.writeHead(503, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
+        response.end("Set PUBLIC_ORIGIN to the production HTTPS site origin before serving the sitemap.");
+        return;
+      }
+      const sitemapPath = resolve(root, "sitemap.xml");
+      const template = readFileSync(sitemapPath, "utf8");
+      const output = template
+        .replaceAll("<loc>/", `<loc>${origin}/`)
+        .replaceAll('href="/', `href="${origin}/`);
+      response.writeHead(200, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" });
+      response.end(output);
+      return;
+    }
+    if (request.method === "GET" && url.pathname === "/robots.txt") {
+      const origin = publicOrigin();
+      if (!origin) {
+        response.writeHead(503, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
+        response.end("Set PUBLIC_ORIGIN to the production HTTPS site origin before serving robots.txt.");
+        return;
+      }
+      const robots = readFileSync(resolve(root, "robots.txt"), "utf8").replace("{{PUBLIC_ORIGIN}}", origin);
+      response.writeHead(200, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600" });
+      response.end(robots);
+      return;
+    }
+    if (request.method === "GET" && url.pathname === "/") {
+      response.writeHead(302, { Location: "/ar/", "Cache-Control": "no-store" });
+      response.end();
+      return;
+    }
+    if (url.pathname === "/api/demo-requests") {
+      if (request.method !== "POST") {
+        sendJson(response, 405, { success: false, error: "Method not allowed." });
+        return;
+      }
+      if (rateLimited(requestIp(request))) {
+        sendJson(response, 429, { success: false, error: "Too many requests. Please wait and try again." });
+        return;
+      }
+      let body;
+      try {
+        body = await readJson(request);
+      } catch (error) {
+        const tooLarge = error.message === "REQUEST_TOO_LARGE";
+        sendJson(response, tooLarge ? 413 : 400, {
+          success: false,
+          error: tooLarge ? "Request is too large." : "Invalid JSON request."
+        });
+        return;
+      }
+      const validation = validateDemoRequest(body);
+      if (!validation.ok) {
+        sendJson(response, 400, { success: false, error: validation.error });
+        return;
+      }
+      await forwardToSheets(request, response, validation.request);
+      return;
+    }
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      response.writeHead(405, { Allow: "GET, HEAD" });
+      response.end();
+      return;
+    }
+    if (/^\/(?:ar|en)(?:\/|$)/.test(url.pathname) && !url.pathname.endsWith("/")) {
+      response.writeHead(308, { Location: `${url.pathname}/${url.search}`, "Cache-Control": "public, max-age=86400" });
+      response.end();
+      return;
+    }
+    if (/^\/(?:ar|en)(?:\/|$)/.test(url.pathname)) {
+      serveStatic(request, response, url.pathname, true, localizedRoutes.has(url.pathname) ? 200 : 404);
+      return;
+    }
+    serveStatic(request, response, url.pathname);
+  });
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
+  const port = Number(process.env.PORT || 3000);
+  createAppServer().listen(port, "0.0.0.0", () => {
+    console.log(`Digital Roots Solutions listening on port ${port}`);
+  });
+}

@@ -1,0 +1,5 @@
+{
+  // Live Server: serve index.html for app routes such as /ar/erpnext-modules/stock/
+  "liveServer.settings.file": "index.html",
+  "liveServer.settings.root": "/"
+}

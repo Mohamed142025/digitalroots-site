@@ -1,0 +1,1079 @@
+(() => {
+  "use strict";
+
+  const data = window.siteData;
+  const pathParts = location.pathname.split("/").filter(Boolean);
+  const lang = pathParts[0] === "en" ? "en" : "ar";
+  const rtl = lang === "ar";
+  const t = (ar, en) => rtl ? ar : en;
+  const choose = (pair) => pair?.[rtl ? 1 : 0] ?? "";
+  const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+  const localPath = (suffix = "") => `/${lang}/${suffix ? `${suffix.replace(/^\/+|\/+$/g, "")}/` : ""}`;
+  const currentSuffix = pathParts.slice(1).join("/");
+  const otherLanguagePath = `/${rtl ? "en" : "ar"}/${currentSuffix ? `${currentSuffix}/` : ""}`;
+  const phoneHref = "tel:+201001935187";
+  const whatsappHref = `https://wa.me/201551533177?text=${encodeURIComponent(rtl
+    ? "مرحبًا، أود معرفة المزيد عن حلول ERPNext وطلب استشارة."
+    : "Hello, I would like to learn more about your ERPNext solutions and request a consultation.")}`;
+  const facebookHref = "https://www.facebook.com/profile.php?id=61584516176930";
+  const serviceBase = rtl ? "الخدمات" : "Services";
+  const moduleBase = rtl ? "وحدات ERPNext" : "ERPNext modules";
+  const route = currentSuffix.split("/");
+  const type = route[0] === "services" ? "service" : route[0] === "erpnext-modules" ? "module" : route[0];
+  const slug = route.at(-1);
+  const module = type === "module" ? data.modules.find((item) => item.slug === slug) : null;
+  const service = type === "service" && slug !== "services" ? data.services.find((item) => item.slug === slug) : null;
+
+  const labels = {
+    ar: {
+      navHome: "الرئيسية", navServices: "الخدمات", navModules: "الوحدات", navContact: "اتصل بنا",
+      navDemo: "اطلب عرضًا توضيحيًا", explore: "استكشف الحلول", servicesTitle: "خدماتنا",
+      modulesTitle: "وحدات ERPNext", homeEyebrow: "حلول أعمال تنمو معك",
+      homeTitle: "اجعل عملياتك تعمل معًا.", homeLead: "نصمم وننفذ حلول ERPNext حول واقع أعمالك—من أول عملية وحتى رؤية أوضح للإدارة.",
+      heroLines: ["عملياتك كلها", "تنمو من", "جذر واحد."], heroShimmer: 2,
+      heroLeadLive: "نزرع ERPNext في قلب طريقة عملك الحقيقية؛ فتلتقي المبيعات والمخزون والمالية والفرق في نظام واحد حيّ—من أول معاملة حتى أوضح قرار.",
+      heroPills: ["عربي أولًا", "نطاق واضح بلا مفاجآت", "تدريب حسب كل دور"], scrollCue: "اكتشف الحديقة",
+      bentoEyebrow: "أربع عشرة وحدة، نظام واحد", bentoTitle: "كل جزء من شركتك له جذر هنا.", bentoLead: "اختر المجال الذي يؤلمك اليوم، وشاهد كيف يتصل بباقي العمل.",
+      whyEyebrow: "لماذا نحن؟", whyTitle: "نبني أنظمة يحبها من يستخدمها.", whyLead: "لا قوالب جاهزة ولا وعود مبالغ فيها—بل طريقة عمل واضحة من اليوم الأول.",
+      principles: [["نبدأ من الواقع", "نجلس مع فرقك ونرسم سير العمل الفعلي قبل أي إعداد أو تطوير."], ["نطاق بلا مفاجآت", "نفصل بوضوح بين ما يقدمه ERPNext قياسيًا وما يحتاج إعدادًا أو تطويرًا مخصصًا."], ["عربي أولًا", "محتوى وتدريب ودعم بالعربية والإنجليزية، بلغة يفهمها فريقك."], ["تبنٍّ حقيقي", "تدريب حسب الدور بسيناريوهات من عملك، حتى يصبح النظام عادة يومية."]],
+      statLabels: ["وحدة ERPNext مشروحة", "خدمات مترابطة", "لغتان بالكامل"],
+      homeCta: "ناقش احتياجاتك", modulesCta: "استكشف الوحدات", servicesCta: "كيف نساعدك",
+      homeKicker: "Digital Roots Solutions", homeProof: "عمليات مترابطة. قرارات أوضح. فرق أكثر تمكّنًا.",
+      journeysEyebrow: "من واقع التشغيل", journeysTitle: "ابدأ من سير العمل الذي تريد تحسينه.", journeysLead: "استكشف أمثلة عملية تربط التحدي اليومي بوحدات ERPNext ذات الصلة، ثم تعرّف على نطاق كل وحدة قبل اتخاذ القرار.", journeysScope: "أمثلة توضيحية؛ يعتمد توفر الخطوات على الإصدار والتطبيقات المثبتة والإعداد.", journeyModules: "الوحدات المرتبطة",
+      sectionModules: "من المالية إلى أرض التشغيل", sectionServices: "من التخطيط إلى الدعم",
+      sectionModulesLead: "ابدأ بالمشكلة التشغيلية، ثم اكتشف الوحدة التي تدعم سير عملها.",
+      sectionServicesLead: "خدمات تنفيذ عملية من تحليل الاحتياج إلى دعم الاستخدام اليومي.",
+      readMore: "اكتشف الوحدة", serviceMore: "تفاصيل الخدمة", related: "روابط ذات صلة",
+      breadcrumbHome: "الرئيسية", breadcrumbModules: "وحدات ERPNext", breadcrumbServices: "الخدمات",
+      whatItDoes: "ما الذي تقدمه الوحدة؟", problemTitle: "المشكلة التشغيلية", featureTitle: "كيف تعمل الميزات",
+      workflowTitle: "مسار عمل واقعي", exampleTitle: "مثال من الأعمال", industryTitle: "قطاعات تستفيد",
+      connectTitle: "تعمل مع", kpiTitle: "ما الذي يمكن متابعته؟", scopeTitle: "النطاق: أساسي أم إعداد أم تطوير؟",
+      teamBenefitsTitle: "قيمة ملموسة لكل فريق", management: "للإدارة", operations: "لفريق التشغيل",
+      faqTitle: "أسئلة شائعة", screenshotTitle: "لقطة من واجهة ERPNext",
+      screenshotNote: "لقطة مقدمة من العميل من بيئة ERPNext؛ ليست واجهة تسويقية مُنشأة.",
+      demoTitle: "لنبدأ من دورة عملك الفعلية.", demoLead: "شاركنا التحدي؛ ونناقش ملاءمة ERPNext والخطوات التالية دون افتراضات.",
+      demoButton: "اطلب استشارة", close: "إغلاق", themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح",
+      language: "English", menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة",
+      footerLead: "جذور رقمية لعمليات أعمال مترابطة.", footerContact: "تواصل معنا",
+      fieldRequired: "هذا الحقل مطلوب.", invalidEmail: "أدخل بريدًا إلكترونيًا صحيحًا.",
+      selectOne: "اختر خيارًا واحدًا على الأقل.", consentRequired: "يجب الموافقة لمتابعة الإرسال.",
+      sendRequest: "إرسال طلب العرض", sending: "جارٍ إرسال طلبك…", successTitle: "وصلنا طلبك.",
+      successBody: "تم تأكيد الإرسال.", errorTitle: "لم يتم إرسال الطلب.",
+      errorBody: "تعذّر الاتصال الآن. بقيت بياناتك في النموذج؛ حاول مرة أخرى أو تواصل عبر واتساب.",
+      privacy: "سياسة الخصوصية", officialDisclaimer: "تختلف الميزات حسب إصدار ERPNext/Frappe HR والتطبيقات المثبتة والبلد والإعداد. نتحقق من المتطلبات قبل اعتماد التصميم.",
+      noPage: "الصفحة غير موجودة", backHome: "العودة للرئيسية", demoPageTitle: "اطلب عرضًا توضيحيًا",
+      demoPageIntro: "اترك اسمك ورقمك فقط، وسنتواصل معك لترتيب عرض توضيحي مجاني لـ ERPNext حول طريقة عملك.",
+      serviceWorkflow: "كيف ننفذ العمل", servicesIntro: "عشر خدمات مترابطة لدعم قرار التنفيذ والتشغيل—بوضوح حول ما هو قياسي وما يتطلب تطويرًا.",
+      modulesIntro: "أربع عشرة صفحة مستقلة تشرح دور الوحدة وسير العمل والاستخدام الواقعي. التوفر يتبع الإصدار والتطبيق والإعداد.",
+      privacyTitle: "الخصوصية وحماية البيانات", privacyIntro: "نجمع بيانات نموذج طلب العرض حتى نتمكن من فهم احتياجك والرد عليك.",
+      pwa: "تطبيق ويب تقدمي", native: "وظائف أساسية", config: "إعداد مدعوم", custom: "تطوير مخصص",
+      privacyPara: "لا تُرسل بيانات النموذج إلا بعد موافقتك. عند تفعيل التكامل تُعالج عبر الخادم وتُحفظ في Google Sheet يحدده مالك الموقع، ويجب تقييد الوصول إليها. لا تضع بيانات سرية في النموذج.",
+      privacyRetention: "يحدد مالك الموقع مدة الاحتفاظ وطلبات الحذف وقائمة الأشخاص المصرح لهم. لم يُضبط وجهة تخزين خارجية بعد، ولن يعرض النموذج نجاحًا قبل تأكيد الاستجابة.",
+      privacyContact: "للاستفسار عن معالجة الطلب استخدم رقم الهاتف أو واتساب المقدمين."
+    },
+    en: {
+      navHome: "Home", navServices: "Services", navModules: "Modules", navContact: "Contact",
+      navDemo: "Request a demo", explore: "Explore solutions", servicesTitle: "Our services",
+      modulesTitle: "ERPNext modules", homeEyebrow: "Business systems that grow with you",
+      homeTitle: "Make your operations work together.", homeLead: "We shape and implement ERPNext around the way your business runs—from the first transaction to clearer management insight.",
+      heroLines: ["Every operation,", "growing from", "one root."], heroShimmer: 2,
+      heroLeadLive: "We plant ERPNext at the heart of how your business really works—so sales, stock, finance and people meet in one living system, from the first transaction to the clearest decision.",
+      heroPills: ["Arabic-first", "Clear scope, no surprises", "Role-based training"], scrollCue: "Explore the garden",
+      bentoEyebrow: "Fourteen modules, one system", bentoTitle: "Every part of your company has a root here.", bentoLead: "Pick the area that hurts today and see how it connects to the rest of the business.",
+      whyEyebrow: "Why Digital Roots?", whyTitle: "We build systems people actually enjoy using.", whyLead: "No one-size templates, no inflated promises—just a clear way of working from day one.",
+      principles: [["Start from reality", "We sit with your teams and map the real workflow before any configuration or code."], ["Scope without surprises", "We separate standard ERPNext from configuration and custom development—clearly."], ["Arabic-first", "Content, training and support in Arabic and English, in your team's language."], ["Real adoption", "Role-based training with scenarios from your own work, until the system becomes a habit."]],
+      statLabels: ["ERPNext modules explained", "Connected services", "Languages, end to end"],
+      homeCta: "Discuss your requirements", modulesCta: "Explore modules", servicesCta: "How we can help",
+      homeKicker: "Digital Roots Solutions", homeProof: "Connected operations. Clearer decisions. More capable teams.",
+      journeysEyebrow: "Grounded in real operations", journeysTitle: "Start with the workflow you want to improve.", journeysLead: "Explore practical paths from a day-to-day challenge to the related ERPNext modules, then review each module's scope before deciding.", journeysScope: "Illustrative workflows; availability depends on the release, installed apps and configuration.", journeyModules: "Related modules",
+      sectionModules: "From finance to the shop floor", sectionServices: "From discovery to ongoing support",
+      sectionModulesLead: "Start with the operational challenge, then explore the module that supports the workflow.",
+      sectionServicesLead: "Practical implementation services, from discovery to day-to-day adoption.",
+      readMore: "Explore module", serviceMore: "Explore service", related: "Related links",
+      breadcrumbHome: "Home", breadcrumbModules: "ERPNext modules", breadcrumbServices: "Services",
+      whatItDoes: "What the module does", problemTitle: "The operational problem", featureTitle: "How the features work",
+      workflowTitle: "A real operating workflow", exampleTitle: "Business example", industryTitle: "Relevant industries",
+      connectTitle: "Works with", kpiTitle: "What teams can review", scopeTitle: "Scope: core, configuration or custom?",
+      teamBenefitsTitle: "Benefits for the people using it", management: "For management", operations: "For operations",
+      faqTitle: "Frequently asked questions", screenshotTitle: "ERPNext interface screenshot",
+      screenshotNote: "Screenshot supplied by the client from an ERPNext environment; not generated marketing artwork.",
+      demoTitle: "Start with the workflow you need to improve.", demoLead: "Tell us about the challenge. We can discuss fit and next steps without assumptions.",
+      demoButton: "Request a consultation", close: "Close", themeDark: "Dark theme", themeLight: "Light theme",
+      language: "العربية", menuOpen: "Open menu", menuClose: "Close menu",
+      footerLead: "Digital roots for connected business operations.", footerContact: "Get in touch",
+      fieldRequired: "This field is required.", invalidEmail: "Enter a valid email address.",
+      selectOne: "Choose at least one option.", consentRequired: "Consent is required to continue.",
+      sendRequest: "Send demo request", sending: "Sending your request…", successTitle: "Your request is confirmed.",
+      successBody: "We received your submission.", errorTitle: "Your request was not sent.",
+      errorBody: "We could not connect just now. Your answers are still here—try again or contact us on WhatsApp.",
+      privacy: "Privacy policy", officialDisclaimer: "Features vary by ERPNext/Frappe HR release, installed apps, country and configuration. We verify requirements before finalising a design.",
+      noPage: "Page not found", backHome: "Return home", demoPageTitle: "Request a demo",
+      demoPageIntro: "Just leave your name and number and we will get in touch to arrange a free ERPNext demo around the way you work.",
+      serviceWorkflow: "How we deliver", servicesIntro: "Ten connected services to support implementation and operations—with a clear distinction between standard features and custom work.",
+      modulesIntro: "Fourteen dedicated pages explain the module, workflows and practical use. Availability depends on release, app and configuration.",
+      privacyTitle: "Privacy and data handling", privacyIntro: "We collect demo-request details so we can understand your needs and respond.",
+      pwa: "Progressive web app", native: "Core functionality", config: "Supported configuration", custom: "Custom development",
+      privacyPara: "Your form data is sent only after you consent. Once enabled, the server processes it and writes to a Google Sheet selected by the site owner, with access restricted to authorised people. Do not include confidential data.",
+      privacyRetention: "The site owner must define retention, deletion requests and authorised users. No external storage destination has been configured yet, and the form will not show success before a confirmed response.",
+      privacyContact: "For questions about a submission, use the supplied telephone or WhatsApp number."
+    }
+  }[lang];
+
+  const hues = ["#34d399", "#ffb547", "#a78bfa", "#5cc8ff", "#ff7a59", "#6ee7b7"];
+  // Rooty (روتي): the brand mascot. Transparent cut-outs live in /assets/rooty.
+  const rootySizes = {
+    wave: [900, 843], wave2: [900, 839], run: [900, 616], cubes: [900, 854], welcome: [900, 701], throw: [900, 780],
+    laptop: [900, 788], shield: [900, 768], wrench: [900, 801], meditate: [900, 798], peek: [688, 900], think: [877, 900]
+  };
+  const rootySrc = (pose) => `/assets/rooty/rooty-${pose}.webp`;
+  function rooty(pose, className = "", eager = false) {
+    const [w, h] = rootySizes[pose];
+    return `<img class="rooty ${className}" src="${rootySrc(pose)}" width="${w}" height="${h}" alt="" aria-hidden="true" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+  }
+  const rootyLines = rtl ? [
+    ["wave", "أهلًا! أنا روتي 👋 جذر شركتك الرقمي."],
+    ["think", "عندي فكرة… نبدأ من سير عملك الحقيقي 💡"],
+    ["cubes", "أحب البيانات المرتبة في مكانها الصحيح 📦"],
+    ["laptop", "أربط المبيعات بالمخزون بالمالية… بهدوء ⌨️"],
+    ["meditate", "نطاق واضح = راحة بال. خذ نفسًا 🧘"],
+    ["throw", "تم الإطلاق! احتفال صغير 🎉"],
+    ["run", "يلا بنا؟ اطلب عرضًا توضيحيًا 🚀"]
+  ] : [
+    ["wave", "Hi! I'm Rooty 👋 your company's digital root."],
+    ["think", "I have an idea… let's start from your real workflow 💡"],
+    ["cubes", "I love data that sits exactly where it belongs 📦"],
+    ["laptop", "Linking sales, stock and finance… calmly ⌨️"],
+    ["meditate", "Clear scope = peace of mind. Breathe 🧘"],
+    ["throw", "Go-live! Time for a tiny celebration 🎉"],
+    ["run", "Shall we? Request a demo 🚀"]
+  ];
+  const servicePoses = {
+    implementation: "welcome", customization: "wrench", migration: "cubes", integration: "laptop", deployment: "shield",
+    training: "think", support: "wave2", "online-store": "run", "mobile-apps": "wave", "pwa-apps": "throw"
+  };
+  function mascotScene(pose, artTitle = "") {
+    return `<div class="mascot-scene"><div class="mascot-halo" aria-hidden="true"></div><div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>${rooty(pose, "mascot-hero-img", true)}${artTitle ? `<div class="orb-chip c1" aria-hidden="true"><i></i><span>${esc(artTitle)}</span></div>` : ""}</div>`;
+  }
+  // Tiny synthesized sound kit (no audio files). Only plays after a user gesture.
+  const sound = {
+    ctx: null,
+    on: (() => { try { return localStorage.getItem("drs-sound") !== "off"; } catch { return true; } })(),
+    notes: [523.25, 587.33, 659.25, 783.99, 880, 1046.5],
+    tone(freq, start, length, volume, type = "sine", slide = 1.5) {
+      const ctx = this.ctx, t = ctx.currentTime + start;
+      const osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      osc.frequency.exponentialRampToValueAtTime(freq * slide, t + length * 0.7);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(volume, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + length);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t); osc.stop(t + length + 0.03);
+    },
+    play(kind) {
+      if (!this.on) return;
+      try {
+        this.ctx = this.ctx || new (window.AudioContext || window.webkitAudioContext)();
+        if (this.ctx.state === "suspended") this.ctx.resume();
+        const pick = () => this.notes[Math.floor(Math.random() * 4)];
+        if (kind === "click") { const f = pick(); this.tone(f, 0, 0.16, 0.06); this.tone(f * 2, 0.01, 0.09, 0.015, "triangle"); }
+        if (kind === "hello") [0, 2, 4].forEach((n, i) => this.tone(this.notes[n], i * 0.08, 0.22, 0.07, "sine", 1.06));
+        if (kind === "party") [0, 1, 2, 3, 4, 5].forEach((n, i) => this.tone(this.notes[n], i * 0.07, 0.25, 0.06, i % 2 ? "triangle" : "sine", 1.02));
+        if (kind === "toggle") this.tone(880, 0, 0.12, 0.05, "sine", 0.7);
+      } catch { /* Audio is optional. */ }
+    }
+  };
+  // A burst of leaves, light and binary digits from a point on screen.
+  function burst(x, y, count = 12) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const colors = ["#34d399", "#6ef0b5", "#ffb547", "#a78bfa", "#5cc8ff", "#197b57"];
+    for (let i = 0; i < count; i += 1) {
+      const bit = document.createElement("span");
+      const kind = i % 3;
+      bit.className = `burst-bit burst-${["leaf", "dot", "digit"][kind]}`;
+      if (kind === 2) bit.textContent = Math.random() < 0.5 ? "0" : "1";
+      bit.style.setProperty("--c", colors[i % colors.length]);
+      bit.style.left = `${x}px`; bit.style.top = `${y}px`;
+      document.body.append(bit);
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+      const distance = 40 + Math.random() * 60;
+      bit.animate([
+        { transform: "translate(-50%, -50%) scale(.4) rotate(0deg)", opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(angle) * distance}px), calc(-50% + ${Math.sin(angle) * distance + 20}px)) scale(1) rotate(${Math.random() * 540 - 270}deg)`, opacity: 0 }
+      ], { duration: 650 + Math.random() * 400, easing: "cubic-bezier(.2,.8,.2,1)" }).onfinish = () => bit.remove();
+    }
+  }
+  function ctaBand(eyebrow) {
+    return `<div class="cta-wrap">${rooty("run", "rooty-runner")}<section class="cta-band"><div><p class="eyebrow">${esc(eyebrow)}</p><h2>${labels.demoTitle}</h2><p>${labels.demoLead}</p></div>${linkButton(labels.demoButton, localPath("request-demo"))}</section></div>`;
+  }
+  function routeHref(prefix, itemSlug) {
+    return localPath(`${prefix}/${itemSlug}`);
+  }
+  function card(icon, title, text, href, action, index = 0) {
+    return `<a class="content-card spot" data-tilt href="${esc(href)}" style="--hue:${hues[index % hues.length]}"><span class="card-num" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><span class="card-icon" aria-hidden="true">${iconSvg(icon)}</span><h3>${esc(title)}</h3><p>${esc(text)}</p><span class="text-link">${esc(action)} <span aria-hidden="true">↗</span></span></a>`;
+  }
+  function header() {
+    return `<header class="site-header"><div class="header-inner">
+      <a class="brand" href="${localPath()}" aria-label="${esc(data.brand)} — ${labels.navHome}">
+        <img src="/digital-roots-solutions-logo/svg/logo-horizontal.svg" alt="${esc(data.brand)}" class="brand-light" width="148" height="40">
+        <img src="/digital-roots-solutions-logo/svg/logo-horizontal-dark-bg.svg" alt="" class="brand-dark" width="148" height="40">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="${labels.menuOpen}"><span></span><span></span><span></span></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="${rtl ? "التنقل الرئيسي" : "Main navigation"}">
+        <div class="nav-links">
+          <a href="${localPath()}" ${!currentSuffix ? 'aria-current="page"' : ""}>${labels.navHome}</a>
+          <a href="${localPath("services")}" ${route[0] === "services" ? 'aria-current="page"' : ""}>${labels.navServices}</a>
+          <a href="${localPath("erpnext-modules")}" ${route[0] === "erpnext-modules" ? 'aria-current="page"' : ""}>${labels.navModules}</a>
+          <a href="${localPath("request-demo")}" ${route[0] === "request-demo" ? 'aria-current="page"' : ""}>${labels.navContact}</a>
+        </div>
+        <a class="header-cta" href="${localPath("request-demo")}"><span class="cta-spark" aria-hidden="true"></span>${labels.navDemo}</a>
+        <div class="nav-tools">
+          <button class="sound-toggle" type="button" aria-pressed="${sound.on}" aria-label="${rtl ? "أصوات روتي" : "Rooty sounds"}" title="${rtl ? "تشغيل/إيقاف الأصوات" : "Sound on/off"}"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="snd-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="snd-off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+          <a class="language-toggle" href="${esc(otherLanguagePath)}" lang="${rtl ? "en" : "ar"}" aria-label="${labels.language}">${labels.language}</a>
+          <button class="theme-toggle" type="button" aria-label="${document.documentElement.dataset.theme === "dark" ? labels.themeLight : labels.themeDark}" title="${document.documentElement.dataset.theme === "dark" ? labels.themeLight : labels.themeDark}">
+            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="icon-sun" cx="12" cy="12" r="3.5"></circle><path class="icon-sun" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path><path class="icon-moon" d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg>
+          </button>
+        </div>
+      </nav>
+      <span class="scroll-progress" aria-hidden="true"><i></i></span>
+    </div></header>`;
+  }
+  const whatsappIcon = '<path d="M16 .8A15.1 15.1 0 0 0 3 23.6L1 31l7.6-2A15.1 15.1 0 1 0 16 .8Zm0 27.4a12.2 12.2 0 0 1-6.2-1.7l-.5-.3-4.5 1.2L6 23l-.3-.5A12.2 12.2 0 1 1 16 28.2Zm6.7-9.1c-.4-.2-2.3-1.1-2.7-1.2-.4-.2-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.8-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.2 1.3 3.7 1.5 4c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.2.7.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8 0-.2-.3-.3-.7-.5Z"/>';
+  function footer() {
+    return `<footer class="site-footer"><div class="footer-grid">
+      <div class="footer-brand"><img src="/digital-roots-solutions-logo/svg/logo-horizontal-dark-bg.svg" alt="${esc(data.brand)}" loading="lazy"><p>${labels.footerLead}</p>
+        <div class="footer-social">
+          <a href="${whatsappHref}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true">${whatsappIcon}</svg></a>
+          <a href="${facebookHref}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.5c0-.8.2-1.2 1.4-1.2H17V2.2A21 21 0 0 0 14.6 2C12.2 2 10.6 3.5 10.6 6.1V8H8v3.4h2.6V22H14V11.4h2.7L17 8z"/></svg></a>
+          <a href="${phoneHref}" aria-label="${rtl ? "اتصل بنا" : "Call us"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+        </div>
+      </div>
+      <div><h2>${labels.navServices}</h2><ul>${data.services.slice(0, 5).map((item) => `<li><a href="${routeHref("services", item.slug)}">${esc(choose(item.title))}</a></li>`).join("")}</ul></div>
+      <div><h2>${labels.navModules}</h2><ul>${data.modules.slice(0, 5).map((item) => `<li><a href="${routeHref("erpnext-modules", item.slug)}">${esc(choose(item.title))}</a></li>`).join("")}</ul></div>
+      <div><h2>${labels.footerContact}</h2><ul>
+        <li><a href="${phoneHref}" dir="ltr">${rtl ? "" : "Phone: "}01001935187</a></li>
+        <li><a href="${whatsappHref}" target="_blank" rel="noopener noreferrer">WhatsApp: <span dir="ltr">01551533177</span></a></li>
+        <li><a href="${facebookHref}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="${localPath("privacy")}">${labels.privacy}</a></li>
+      </ul></div>
+    </div><p class="footer-word" aria-hidden="true">Digital Roots</p><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(data.brand)}</span><span>${esc(labels.officialDisclaimer)}</span></div></footer>
+    <a class="whatsapp-float" href="${whatsappHref}" target="_blank" rel="noopener noreferrer" aria-label="${rtl ? "تواصل معنا عبر واتساب" : "Contact us on WhatsApp"}" title="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true">${whatsappIcon}</svg></a>`;
+  }
+  function breadcrumb(items) {
+    return `<nav class="breadcrumbs" aria-label="${rtl ? "مسار التنقل" : "Breadcrumb"}"><ol>${items.map((item, i) => `<li>${item.href && i < items.length - 1 ? `<a href="${esc(item.href)}">${esc(item.label)}</a>` : `<span aria-current="page">${esc(item.label)}</span>`}</li>`).join("")}</ol></nav>`;
+  }
+  function heroIntro(eyebrow, title, intro, actions = "", artMark = "⚙", artTitle = "", artMetric = "") {
+    return `<section class="page-hero"><div class="page-hero-copy"><p class="eyebrow">${esc(eyebrow)}</p><h1>${esc(title)}</h1><p class="hero-lead">${esc(intro)}</p>${actions}</div>${String(artMark).indexOf("rooty:") === 0 ? mascotScene(artMark.slice(6), artTitle || title) : orbScene(artMark, artTitle || title, artMetric)}</section>`;
+  }
+  const iconPaths = {
+    "◈": '<path d="M4 6h16v12H4zM4 10h16M8 15h3"/>',
+    "◎": '<circle cx="12" cy="8" r="3.2"/><path d="M5 20c.6-3.6 3.3-5.5 7-5.5s6.4 1.9 7 5.5"/>',
+    "↗": '<path d="M4 19 10 13l3 3 7-8M15 8h5v5"/>',
+    "⇩": '<path d="M4 7h3l2 9h9l2-6H8M10 20h.01M17 20h.01"/>',
+    "▦": '<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',
+    "⚙": '<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+    "⌑": '<path d="M4 5h6v6H4zM14 5h6v6h-6zM9 15h6v4H9zM7 11v2h10v-2M12 13v2"/>',
+    "♧": '<circle cx="9" cy="8" r="3"/><path d="M3.5 19c.5-3 2.5-4.5 5.5-4.5s5 1.5 5.5 4.5M16 5.5a3 3 0 0 1 0 5.5M17.5 14.8c1.8.5 2.8 1.9 3 4.2"/>',
+    "▣": '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h4"/>',
+    "▤": '<path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6"/>',
+    "◉": '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6zM8.8 12l2.2 2.2 4.2-4.4"/>',
+    "⌁": '<path d="M4 13v-1a8 8 0 0 1 16 0v1M4 13h3v5H4zM17 13h3v5h-3zM17 18c0 1.5-1.5 2.5-4 2.5"/>',
+    "⌘": '<path d="M3 4h2.5L8 15h10l2-8H6.5M10 20h.01M17 20h.01"/>',
+    "⟳": '<path d="M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5"/>',
+    "01": '<path d="M5 4v16M5 5h11l-2 3.5 2 3.5H5"/>',
+    "02": '<path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/>',
+    "03": '<ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3 3 7 3s7-1.3 7-3v-6"/>',
+    "04": '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.3 11 7.4-3.8M8.3 13l7.4 3.8"/>',
+    "05": '<path d="M5 15a4 4 0 0 1 .5-7.9A6 6 0 0 1 17 8a3.5 3.5 0 0 1 .5 7zM12 11v8m0-8-3 3m3-3 3 3"/>',
+    "06": '<path d="m3 9 9-5 9 5-9 5zM7 11.5V16c1.2 1.2 3 2 5 2s3.8-.8 5-2v-4.5M21 9v6"/>',
+    "07": '<path d="M14.5 5.5a4 4 0 0 0-5 5L4 16l4 4 5.5-5.5a4 4 0 0 0 5-5L16 12l-3-1-1-3z"/>',
+    "08": '<path d="M5 8h14l-1.2 12H6.2zM9 8V6.5a3 3 0 0 1 6 0V8M9.5 12.5a2.5 2.5 0 0 0 5 0"/>',
+    "09": '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2M10 5.5h4"/>',
+    "10": '<rect x="2.5" y="4" width="13" height="10" rx="2"/><rect x="15" y="8" width="6.5" height="12" rx="1.5"/><path d="M6 18h6M9 14v4M18.2 17h.01"/>',
+    seed: '<path d="M12 21v-8M12 13c0-4 3-7 8-7 0 5-3 7-8 7ZM12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5Z"/>',
+    scope: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/>',
+    lang: '<path d="M4 5h8M8 3v2M5.5 5c.8 3 3 5.5 6 7M10.5 5c-.8 3.5-3.2 6.5-6.5 8M13 21l4-10 4 10M14.3 18h5.4"/>',
+    heart: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/>',
+    arrow: '<path d="M7 17 17 7M9 7h8v8"/>'
+  };
+  function iconSvg(glyph) {
+    return `<svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${iconPaths[glyph] || iconPaths["⚙"]}</svg>`;
+  }
+  // Inline brand mark: rising bars above, roots below — animated in CSS.
+  const brandMark = '<svg viewBox="5 4 90 104" aria-hidden="true"><rect class="core-bar" x="21" y="32" width="14" height="18" rx="7" fill="#eafff4"/><rect class="core-bar" x="43" y="20" width="14" height="30" rx="7" fill="#eafff4"/><rect class="core-bar" x="65" y="8" width="14" height="42" rx="7" fill="#eafff4"/><path class="core-root" d="M12 56H88M28 56V74M50 56V86M72 56V98" pathLength="60" fill="none" stroke="#b4ffd9" stroke-width="5.5" stroke-linecap="round"/><circle cx="28" cy="74" r="6" fill="#ffcf7a"/><circle cx="50" cy="86" r="6" fill="#ffcf7a"/><circle cx="72" cy="98" r="6" fill="#ffcf7a"/></svg>';
+  function worldScene() {
+    const inner = ["◈", "▦", "↗", "♧"];
+    const outer = ["⇩", "⚙", "⌑", "▣", "◉", "⟳"];
+    const ring = (icons, cls, radius, small = false) => `<div class="orbit ${cls}" aria-hidden="true">${icons.map((icon, i) => `<div class="planet${small ? " planet-sm" : ""}" style="--a:${(360 / icons.length) * i}deg;--r:${radius};--pc:${hues[i % hues.length]}"><span>${iconSvg(icon)}</span></div>`).join("")}</div>`;
+    const code = [["module", "Sales Order"], ["flow", "approve → deliver → invoice"], ["stock", "reserve · pick · ship"], ["ledger", "post → reconcile"]];
+    return `<div class="world" role="img" aria-label="${rtl ? "رسم توضيحي: وحدات ERPNext تدور حول جذر واحد" : "Illustration: ERPNext modules orbiting a single root"}">
+      ${ring(inner, "orbit-1", "30cqi")}
+      ${ring(outer, "orbit-2", "43cqi", true)}
+      <div class="orbit orbit-3" aria-hidden="true"></div>
+      <div class="world-core">${brandMark}</div>
+      <div class="world-card world-code" aria-hidden="true"><div class="bar" style="--i:0"><i></i><i></i><i></i><b>● LIVE</b></div>${code.map((line, i) => `<div style="--i:${i + 1}"><span class="k">${line[0]}</span><span class="p">: </span><span class="s">"${line[1]}"</span></div>`).join("")}</div>
+      <button class="rooty-hero" type="button" aria-label="${rtl ? "روتي، تميمة Digital Roots — اضغط ليتكلم" : "Rooty, the Digital Roots mascot — click to chat"}"><span class="rooty-bubble" aria-live="polite">${esc(rootyLines[0][1])}</span>${rooty("wave", "rooty-hero-img", true)}<span class="rooty-shadow" aria-hidden="true"></span></button>
+      <figure class="world-card world-shot"><img src="/System/Screenshot%202026-10-13%20003139.png" alt="${rtl ? "لقطة مقدمة من العميل لواجهة مشاريع ERPNext" : "Client-supplied screenshot of the ERPNext Projects interface"}" fetchpriority="high"><figcaption><i></i>${rtl ? "واجهة ERPNext فعلية · لقطة من العميل" : "Real ERPNext interface · client-supplied"}</figcaption></figure>
+    </div>`;
+  }
+  function orbScene(mark, artTitle = "", artMetric = "") {
+    return `<div class="orb-scene" role="img" aria-label="${esc(`${rtl ? "رسم توضيحي" : "Illustration"} · ${artTitle}`)}">
+      <div class="orb-ring" aria-hidden="true"></div><div class="orb-ring r2" aria-hidden="true"></div>
+      <div class="orb" aria-hidden="true">${iconSvg(iconPaths[mark] ? mark : "⚙")}</div>
+      <div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="orb-chip c1" aria-hidden="true"><i></i><span>${esc(artTitle)}</span></div>
+      ${artMetric ? `<div class="orb-chip c2" aria-hidden="true"><i></i><span>${esc(artMetric)}</span></div>` : ""}
+    </div>`;
+  }
+  function linkButton(text, href, secondary = false) {
+    return `<a class="button ${secondary ? "button-secondary" : "button-primary"}" data-magnetic href="${esc(href)}"><span>${esc(text)}</span><span class="arrow" aria-hidden="true">→</span></a>`;
+  }
+  function sectionIntro(kicker, heading, text = "", center = false) {
+    return `<div class="section-heading${center ? " center" : ""}"><p class="eyebrow">${esc(kicker)}</p><h2>${esc(heading)}</h2>${text ? `<p>${esc(text)}</p>` : ""}</div>`;
+  }
+  function workflow(flow) {
+    return `<ol class="workflow">${flow.map((step, index) => `<li><span class="workflow-number">${String(index + 1).padStart(2, "0")}</span><span>${esc(step)}</span></li>`).join("")}</ol>`;
+  }
+  function moduleCard(item, index) {
+    return card(item.icon, choose(item.title), choose(item.intro), routeHref("erpnext-modules", item.slug), labels.readMore, index);
+  }
+  function serviceCard(item, index) {
+    return card(item.icon, choose(item.title), choose(item.intro), routeHref("services", item.slug), labels.serviceMore, index);
+  }
+  function journeyCard(item, index) {
+    const steps = choose(item.flow);
+    const relatedModules = item.modules.map((moduleSlug) => {
+      const related = data.modules.find((entry) => entry.slug === moduleSlug);
+      return related ? `<a href="${routeHref("erpnext-modules", related.slug)}">${esc(choose(related.title))} <span aria-hidden="true">↗</span></a>` : "";
+    }).filter(Boolean).join("");
+    return `<article class="journey-card spot" data-tilt><div class="journey-card-head"><span class="journey-index">${String(index + 1).padStart(2, "0")}</span><span class="journey-signal" aria-hidden="true"></span></div><h3>${esc(choose(item.title))}</h3><p class="journey-intro">${esc(choose(item.intro))}</p><ol class="journey-flow">${steps.map((step) => `<li>${esc(step)}</li>`).join("")}</ol><div class="journey-modules"><span>${labels.journeyModules}</span><div>${relatedModules}</div></div></article>`;
+  }
+  function marquee() {
+    const items = data.modules.map((item) => `<a href="${routeHref("erpnext-modules", item.slug)}">${iconSvg(item.icon)}${esc(choose(item.title))}</a>`).join("");
+    return `<div class="marquee" aria-label="${labels.modulesTitle}"><div class="marquee-track">${items}<span aria-hidden="true" style="display:contents">${items.replace(/<a /g, '<a tabindex="-1" ')}</span></div></div>`;
+  }
+  function homePage() {
+    const principleIcons = ["seed", "scope", "lang", "heart"];
+    const pillColors = ["#34d399", "#ffb547", "#a78bfa"];
+    const stats = [data.modules.length, data.services.length, 2];
+    return `<main id="main-content">
+      <section class="home-hero">
+        <div class="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <canvas class="roots-canvas" aria-hidden="true"></canvas>
+        <div class="home-hero-inner">
+          <div class="home-copy">
+            <p class="eyebrow">${labels.homeKicker}</p>
+            <h1 aria-label="${esc(labels.heroLines.join(" "))}">${labels.heroLines.map((line, i) => `<span class="line" aria-hidden="true"><span${i === labels.heroShimmer ? ' class="shimmer"' : ""}>${esc(line)}</span></span>`).join("")}</h1>
+            <p class="home-lead">${labels.heroLeadLive}</p>
+            <div class="hero-actions">${linkButton(labels.homeCta, localPath("request-demo"))}${linkButton(labels.modulesCta, localPath("erpnext-modules"), true)}</div>
+            <ul class="hero-pills">${labels.heroPills.map((pill, i) => `<li><i style="--c:${pillColors[i]}"></i>${esc(pill)}</li>`).join("")}</ul>
+          </div>
+          ${worldScene()}
+        </div>
+        <a class="scroll-cue" href="#journeys"><span aria-hidden="true"></span>${labels.scrollCue}</a>
+      </section>
+      ${marquee()}
+      <section class="section journey-section" id="journeys">${rooty("think", "rooty-deco rooty-think")}${sectionIntro(labels.journeysEyebrow, labels.journeysTitle, labels.journeysLead)}<div class="journey-grid">${data.homeJourneys.map(journeyCard).join("")}</div><p class="journey-scope">${esc(labels.journeysScope)}</p></section>
+      <section class="section section-modules">${rooty("cubes", "rooty-deco rooty-cubes")}${sectionIntro(labels.bentoEyebrow, labels.bentoTitle, labels.bentoLead)}<div class="bento">${data.modules.map(moduleCard).join("")}</div></section>
+      <section class="section principles">${rooty("meditate", "rooty-deco rooty-meditate")}${sectionIntro(labels.whyEyebrow, labels.whyTitle, labels.whyLead, true)}<div class="principle-grid">${labels.principles.map((p, i) => `<article class="principle spot" data-tilt><span class="principle-blob" style="--pc:${hues[i]}">${iconSvg(principleIcons[i])}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></article>`).join("")}</div>
+        <div class="stats-row">${stats.map((n, i) => `<div class="stat"><b data-count="${n}">${n}</b><span>${esc(labels.statLabels[i])}</span></div>`).join("")}</div></section>
+      <section class="section service-section"><div class="service-section-head">${sectionIntro(labels.homeEyebrow, labels.sectionServices, labels.sectionServicesLead)}<div class="service-aside">${rooty("wrench", "rooty-wrench")}<p>${rtl ? "عملياتك مترابطة حين يفهمها الأشخاص الذين ينفذونها." : "Operations connect when the people who run them shape the system."}</p></div></div>
+        <ol class="service-rail">${data.services.map((item, i) => `<li><a href="${routeHref("services", item.slug)}"><span class="rail-num">${String(i + 1).padStart(2, "0")}</span><span class="rail-title">${esc(choose(item.title))}</span><span class="rail-text">${esc(choose(item.intro))}</span><span class="rail-arrow" aria-hidden="true">${iconSvg("arrow")}</span></a></li>`).join("")}</ol></section>
+      <section class="proof-section">${rooty("laptop", "rooty-deco rooty-laptop")}<div class="proof-copy">${sectionIntro(rtl ? "طريقة عملنا" : "Our approach", rtl ? "ابدأ من الواقع. ابنِ ما تحتاجه." : "Start with reality. Build what you need.", rtl ? "نراجع التدفقات والأدوار والبيانات، ثم نحدد ما يغطيه ERPNext وما يحتاج إعدادًا أو تطويرًا." : "We review workflows, roles and data, then distinguish ERPNext capabilities from configuration and custom development.")}${linkButton(labels.homeCta, localPath("request-demo"))}</div><div class="proof-steps"><svg class="process-path" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pg"><stop offset="0" stop-color="#34d399"/><stop offset=".6" stop-color="#ffb547"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M2 5 C 20 -2, 30 12, 50 5 S 80 -2, 98 5" pathLength="1"/></svg>${workflow(rtl ? ["اكتشاف العملية", "تصميم النطاق", "إعداد واختبار", "تدريب وإطلاق"] : ["Discover the process", "Agree the scope", "Configure & test", "Train & launch"])}</div></section>
+      <section class="section screenshot-section">${rooty("peek", "rooty-peek")}${sectionIntro(rtl ? "من ملفاتك" : "From your supplied files", rtl ? "واجهة حقيقية، لا لقطة مولّدة." : "A real interface, not generated art.", rtl ? "استخدمنا لقطات ERPNext التي زودتنا بها كما هي، مع توضيح مصدرها." : "We use your supplied ERPNext screenshots as provided and label them as source material.")}<div class="screenshot-gallery"><figure data-tilt><img loading="lazy" src="/System/Screenshot%202026-10-13%20003139.png" alt="${rtl ? "لقطة حقيقية من لوحة مشاريع ERPNext في الوضع الفاتح" : "Supplied ERPNext projects dashboard screenshot in light mode"}"><figcaption><span class="live-dot"></span>${rtl ? "واجهة المشاريع · لقطة مقدمة من العميل" : "Projects interface · client-supplied screenshot"}</figcaption></figure><figure data-tilt><img loading="lazy" src="/System/Screenshot%202026-10-13%20003050.png" alt="${rtl ? "لقطة حقيقية من واجهة الموارد البشرية ERPNext" : "Supplied screenshot of the ERPNext HR interface"}"><figcaption><span class="live-dot"></span>${rtl ? "واجهة الموارد البشرية · لقطة مقدمة من العميل" : "HR interface · client-supplied screenshot"}</figcaption></figure></div></section>
+      ${ctaBand(labels.homeKicker)}
+    </main>`;
+  }
+  function modulesIndex() {
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.breadcrumbModules }])}${heroIntro(labels.modulesTitle, labels.modulesTitle, labels.modulesIntro, linkButton(labels.demoButton, localPath("request-demo")), "▦", labels.modulesTitle, rtl ? `${data.modules.length} وحدة` : `${data.modules.length} modules`)}<section class="section">${sectionIntro(labels.modulesTitle, rtl ? "اختر مجال العمل" : "Explore by area") }<div class="card-grid module-grid">${data.modules.map(moduleCard).join("")}</div></section><aside class="disclaimer">${esc(labels.officialDisclaimer)}</aside></main>`;
+  }
+  function servicesIndex() {
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.breadcrumbServices }])}${heroIntro(labels.servicesTitle, labels.servicesTitle, labels.servicesIntro, linkButton(labels.demoButton, localPath("request-demo")), "rooty:welcome", labels.servicesTitle, rtl ? `${data.services.length} خدمات` : `${data.services.length} services`)}<section class="section"><div class="card-grid service-grid">${data.services.map(serviceCard).join("")}</div></section></main>`;
+  }
+  function screenshotFor(item) {
+    if (item.slug === "hrms") return "/System/Screenshot%202026-10-13%20003050.png";
+    if (item.slug === "projects") return "/System/Screenshot%202026-10-13%20003139.png";
+    if (["selling", "pos", "stock"].includes(item.slug)) return "/System/WhatsApp%20Image%202026-10-13%20at%2012.44.17%20AM.jpeg";
+    return null;
+  }
+  // Client-supplied mobile screenshots of the employee HR interface.
+  const hrScreens = [
+    ["12.44.32 AM", ["Home", "الرئيسية"], ["Clock in/out, today's working time and quick actions.", "تسجيل الحضور والانصراف وساعات اليوم والإجراءات السريعة."]],
+    ["12.44.31 AM", ["Attendance", "الحضور"], ["A monthly calendar with present, late, leave and absent days.", "تقويم شهري يوضح أيام الحضور والتأخير والإجازة والغياب."]],
+    ["12.44.31 AM(2)", ["Month at a glance", "شهرك في لمحة"], ["Attendance rate, average check-in, leave balance and weekly hours.", "نسبة الحضور ومتوسط الوصول ورصيد الإجازات وساعات الأسبوع."]],
+    ["12.44.31 AM(1)", ["New request", "طلب جديد"], ["Leave, permission, overtime, expenses, advance, shift and attendance requests.", "إجازة، إذن، عمل إضافي، مصروفات، سلفة، وردية وتعديل حضور."]],
+    ["12.44.31 AM(3)", ["Profile", "الملف الشخصي"], ["Employee, company, contact and salary details with language settings.", "بيانات الموظف والشركة والاتصال والراتب مع اختيار اللغة."]]
+  ];
+  function hrPhoneGallery() {
+    return `<section class="content-section hr-phones">${sectionIntro(rtl ? "تطبيق الموظف" : "Employee app", rtl ? "الموارد البشرية في جيب كل موظف" : "HR in every employee's pocket", rtl ? "لقطات حقيقية مقدمة من العميل لواجهة الموظف على الهاتف. اضغط على أي شاشة لتكبيرها." : "Real client-supplied screenshots of the employee mobile interface. Tap any screen to enlarge it.", true)}
+      <div class="phone-rail">${hrScreens.map(([file, title, text], i) => {
+        const src = `/System/${encodeURIComponent(`WhatsApp Image 2026-10-13 at ${file}.jpeg`)}`;
+        return `<figure class="phone" style="--y:${Math.abs(i - 2) * 26}px;--r:${(i - 2) * 2.5}deg"><button class="phone-frame" type="button" data-lightbox="${src}" data-caption="${esc(choose(title))} — ${esc(choose(text))}" aria-label="${esc(rtl ? `تكبير شاشة ${choose(title)}` : `Enlarge the ${choose(title)} screen`)}"><img src="${src}" loading="lazy" width="584" height="1280" alt="${esc(`${choose(title)}: ${choose(text)}`)}"></button><figcaption><b>${esc(choose(title))}</b><span>${esc(choose(text))}</span></figcaption></figure>`;
+      }).join("")}</div>
+      <p class="phones-note">${rtl ? "لقطات مقدمة من العميل؛ تختلف الشاشات والطلبات المتاحة حسب الإصدار والإعداد والتخصيص." : "Client-supplied screenshots; available screens and request types depend on the release, configuration and customization."}</p>
+    </section>`;
+  }
+  function renderModule(item) {
+    const title = choose(item.title);
+    const teamBenefits = choose(data.moduleBenefits[item.slug]);
+    const crumb = [{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.breadcrumbModules, href: localPath("erpnext-modules") }, { label: title }];
+    const features = item.features.map((f, i) => {
+      const pair = f[rtl ? 1 : 0];
+      return `<article class="feature-card"><span class="feature-index">${String(i + 1).padStart(2, "0")}</span><h3>${esc(pair[0])}</h3><p>${esc(pair[1])}</p><span class="feature-dash"></span></article>`;
+    }).join("");
+    const faq = item.faq.map((group) => {
+      const pair = group[rtl ? 1 : 0];
+      return `<details class="faq-item"><summary>${esc(pair[0])}</summary><p>${esc(pair[1])}</p></details>`;
+    }).join("");
+    const image = screenshotFor(item);
+    return `<main id="main-content">${breadcrumb(crumb)}${heroIntro(title, title, choose(item.intro), `<div class="hero-actions">${linkButton(labels.demoButton, localPath("request-demo"))}</div>`, item.icon, title, choose(item.metrics)[0])}
+      <div class="content-wrap">
+        <section class="content-section intro-block">${sectionIntro(labels.whatItDoes, title, choose(item.intro))}<div class="problem-panel"><span class="panel-label">${labels.problemTitle}</span><p>${esc(choose(item.problem))}</p></div></section>
+        <section class="content-section">${sectionIntro(labels.featureTitle, rtl ? "من مهمة واضحة إلى نتيجة يمكن مراجعتها" : "A clear job, a reviewable outcome")}<div class="feature-grid">${features}</div></section>
+        <section class="content-section workflow-section">${sectionIntro(labels.workflowTitle, rtl ? "من خطوة إلى الخطوة التالية" : "From one step to the next")} ${workflow(choose(item.flow))}</section>
+        <section class="content-section example-panel"><div><p class="eyebrow">${labels.exampleTitle}</p><h2>${rtl ? "مثال عملي" : "In practice"}</h2></div><p>${esc(choose(item.example))}</p></section>
+        ${item.slug === "hrms" ? hrPhoneGallery() : ""}
+        ${image ? `<section class="content-section supplied-image-section"><h2>${labels.screenshotTitle}</h2><figure><img src="${image}" loading="lazy" alt="${esc(title)} — ${labels.screenshotTitle}"><figcaption>${labels.screenshotNote}</figcaption></figure></section>` : ""}
+        <section class="content-section split-content"><div>${sectionIntro(labels.industryTitle, rtl ? "سيناريوهات متنوعة" : "Different operating contexts")}<div class="tag-list">${choose(item.industries).map((x) => `<span>${esc(x)}</span>`).join("")}</div></div><div>${sectionIntro(labels.connectTitle, rtl ? "سياق الأعمال المتصل" : "Connected business context")}<div class="tag-list related-tags">${choose(item.connections).map((name) => {
+          const linked = data.modules.find((candidate) => choose(candidate.title) === name || candidate.title.includes(name));
+          return linked ? `<a href="${routeHref("erpnext-modules", linked.slug)}">${esc(name)} ↗</a>` : `<span>${esc(name)}</span>`;
+        }).join("")}</div></div></section>
+        <section class="content-section kpi-section">${sectionIntro(labels.kpiTitle, rtl ? "مؤشرات للنقاش مع فريقك" : "Useful management questions")}<ul class="kpi-list">${choose(item.metrics).map((metric) => `<li><span>↗</span>${esc(metric)}</li>`).join("")}</ul></section>
+        <section class="content-section benefits-section">${sectionIntro(labels.teamBenefitsTitle, rtl ? "رؤية إدارية وتنفيذ أسهل يومًا بيوم" : "Management visibility, smoother daily work")}<div class="benefit-grid"><article><span>${labels.management}</span><p>${esc(teamBenefits[0])}</p></article><article><span>${labels.operations}</span><p>${esc(teamBenefits[1])}</p></article></div></section>
+        <section class="content-section scope-section"><div class="scope-labels"><span>${labels.native}</span><span>${labels.config}</span><span>${labels.custom}</span></div><p>${esc(choose(item.delivery))}</p>${item.slug === "hrms" ? `<div class="hr-request-note"><h3>${rtl ? "طلبات الموظفين وPWA" : "Employee requests & PWA"}</h3><p>${rtl ? "طلبات الإجازة والمصروفات من أنواع الطلبات الموثقة؛ يضبط التسلسل والإشعارات وفق إعداد النظام. لا نفترض دعم كل طلب إذن أو عمل إضافي. ولتطبيق الموظف، نميّز تطبيق Frappe HR للهواتف وبوابة الموظف عن PWA مخصص. نتحقق من الصلاحيات والجلسات وحماية بيانات الموظف؛ ولا نعد بالتثبيت أو العمل دون اتصال ما لم يُنفذ ويُختبر." : "Leave and expense claims are documented request types; approval order and notifications depend on configuration. We do not assume every permission or overtime request exists. We distinguish the Frappe HR mobile app and employee access from a custom PWA. Role access, sessions and employee-data protection must be verified; installation and offline support are not claimed unless implemented and tested."}</p></div>` : ""}</section>
+        ${item.slug === "hrms" ? `<section class="content-section implementation-section">${sectionIntro(rtl ? "اعتبارات التنفيذ" : "Implementation considerations", rtl ? "حوكمة بيانات الموظفين والعمليات" : "Employee data and process readiness")}<ul class="implementation-list">${(rtl ? ["ترحيل ملفات الموظفين والأرصدة الافتتاحية مع مطابقة وموافقة المالكين.", "اعتماد سياسات الإجازات والورديات وتسلسل المراجعة والتنبيهات قبل الإعداد.", "مراجعة هيكل الأجور والبدلات والاستقطاعات والضرائب المحلية مع المالية ومختص البلد.", "تقييد الوصول للرواتب والبيانات الشخصية بحسب الدور، والتحقق من سجل الطلبات.", "تدريب الموظف والمدير وHR على الإرسال والاعتماد والحضور قبل الإطلاق المرحلي.", "تقييم الحاجة إلى أنواع طلبات إضافية أو PWA؛ وتوثيق API والمصادقة والجلسات والحماية قبل أي تطوير."] : ["Migrate employee records and opening balances with reconciliation and data-owner approval.", "Agree leave policies, shifts, approval sequence and notifications before configuration.", "Review salary structures, earnings, deductions and local tax treatment with finance and a country specialist.", "Restrict salary and personal-data access by role and verify the request history available.", "Train employees, managers and HR on submissions, approvals and attendance before a phased rollout.", "Assess extra request types or a PWA separately; document API access, authentication, sessions and safeguards before custom development."]).map((entry) => `<li>${esc(entry)}</li>`).join("")}</ul></section>` : ""}
+        <section class="content-section faq-section">${sectionIntro(labels.faqTitle, rtl ? "إجابات قبل التنفيذ" : "Before implementation")}${faq}</section>
+        <section class="related-section">${sectionIntro(labels.related, rtl ? "واصل استكشاف الحل" : "Continue exploring")}<div class="related-links"><a href="${localPath("services/implementation")}">${rtl ? "تنفيذ ERPNext" : "ERPNext implementation"} ↗</a><a href="${localPath("services/training")}">${rtl ? "تدريب الفرق" : "Team training"} ↗</a><a href="${localPath("request-demo")}">${labels.demoButton} ↗</a></div></section>
+      </div>${ctaBand(title)}
+    </main>`;
+  }
+  function renderService(item) {
+    const title = choose(item.title);
+    const stages = rtl ? item.stagesAr : item.stages;
+    const steps = stages.map((s) => s[0]);
+    const linkedModules = item.modules.map((name) => {
+      const found = data.modules.find((m) => m.title.some((v) => v.toLowerCase() === name.toLowerCase()) || m.slug === name.toLowerCase());
+      return found ? `<a href="${routeHref("erpnext-modules", found.slug)}">${esc(choose(found.title))} ↗</a>` : `<span>${esc(rtl ? ({ Framework: "إطار Frappe", Integrations: "التكاملات" })[name] || name : name)}</span>`;
+    }).join("");
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.breadcrumbServices, href: localPath("services") }, { label: title }])}${heroIntro(labels.breadcrumbServices, title, choose(item.intro), linkButton(labels.demoButton, localPath("request-demo")), servicePoses[item.slug] ? `rooty:${servicePoses[item.slug]}` : item.icon, title)}
+      <div class="content-wrap"><section class="content-section service-detail"><div><p class="eyebrow">${rtl ? "ما الذي سننجزه؟" : "What this service delivers"}</p><h2>${rtl ? "نتيجة واضحة، ونطاق متفق عليه." : "A clear outcome and an agreed scope."}</h2></div><p>${esc(choose(item.detail))}</p></section>
+      <section class="content-section">${sectionIntro(labels.serviceWorkflow, rtl ? "خطوات مترابطة" : "A sequence with checkpoints")} ${workflow(steps)}</section>
+      <section class="content-section service-modules">${sectionIntro(labels.connectTitle, rtl ? "خدمات متصلة بوحدات العمل" : "Related modules")}<div class="related-links">${linkedModules}</div></section>
+      </div>${ctaBand(title)}</main>`;
+  }
+  const formText = rtl ? {
+    name: "اسمك", namePh: "مثال: أحمد محمد", phone: "رقم الهاتف أو واتساب", phonePh: "01xxxxxxxxx",
+    contact: "كيف نتواصل معك؟", whatsappContact: "واتساب", callContact: "مكالمة", emailContact: "بريد إلكتروني",
+    email: "بريدك الإلكتروني", emailPh: "name@company.com",
+    interests: "ما الذي تريد تحسينه؟", optional: "اختياري",
+    interestOptions: ["المبيعات", "المخزون", "المحاسبة", "المشتريات", "الموارد البشرية", "التصنيع", "غير متأكد بعد"],
+    company: "اسم الشركة", companyPh: "اسم شركتك", message: "رسالة قصيرة", messagePh: "اكتب في سطر ما الذي تحتاجه…",
+    more: "إضافة تفاصيل أخرى",
+    consent: "أوافق على استخدام بياناتي للرد على طلبي وفق", invalidPhone: "أدخل رقمًا صحيحًا.",
+    emailNeeded: "أضف بريدك حتى نتواصل معك عبره."
+  } : {
+    name: "Your name", namePh: "e.g. Sara Ahmed", phone: "Phone or WhatsApp", phonePh: "+20 1xx xxx xxxx",
+    contact: "How should we reach you?", whatsappContact: "WhatsApp", callContact: "Phone call", emailContact: "Email",
+    email: "Your email", emailPh: "name@company.com",
+    interests: "What would you like to improve?", optional: "optional",
+    interestOptions: ["Sales", "Stock", "Accounting", "Purchasing", "HR", "Manufacturing", "Not sure yet"],
+    company: "Company name", companyPh: "Your company", message: "Short message", messagePh: "One line about what you need…",
+    more: "Add more details",
+    consent: "I agree to the use of my details to reply to my request under the", invalidPhone: "Enter a valid number.",
+    emailNeeded: "Add your email so we can reply there."
+  };
+  function field(id, control, extraClass = "") {
+    return `<div class="form-field${extraClass}">${control}<span class="field-error" id="${id}-error" aria-live="polite"></span></div>`;
+  }
+  function textInput(id, type, label, placeholder, required, autocomplete, inputmode = "") {
+    return field(id, `<label for="${id}">${esc(label)}${required ? ' <span aria-hidden="true">*</span>' : ` <em>(${esc(formText.optional)})</em>`}</label><input id="${id}" name="${id}" type="${type}" placeholder="${esc(placeholder)}" autocomplete="${autocomplete}"${inputmode ? ` inputmode="${inputmode}"` : ""}${required ? " required" : ""} aria-describedby="${id}-error">`);
+  }
+  function demoPage() {
+    const contactOptions = [["WhatsApp", formText.whatsappContact, true], ["Phone call", formText.callContact], ["Email", formText.emailContact]];
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.demoPageTitle }])}
+      <section class="demo-form-section simple-demo">
+        <div class="form-aside">
+          ${rooty("wave2", "rooty-form")}
+          <p class="eyebrow">${rtl ? "أقل من دقيقة" : "Under a minute"}</p>
+          <h1>${rtl ? "اطلب عرضًا توضيحيًا مجانيًا" : "Request a free demo"}</h1>
+          <p>${rtl ? "اترك اسمك ورقمك فقط، وسنتواصل معك لنفهم احتياجك ونرتب العرض في الوقت المناسب لك." : "Just leave your name and number—we'll get in touch to understand your needs and schedule a demo that suits you."}</p>
+          <ol class="demo-steps">
+            <li><b>1</b><span>${rtl ? "ترسل بياناتك" : "You send your details"}</span></li>
+            <li><b>2</b><span>${rtl ? "نتواصل معك لفهم احتياجك" : "We reach out to understand your needs"}</span></li>
+            <li><b>3</b><span>${rtl ? "عرض توضيحي على سير عملك" : "A demo built around your workflow"}</span></li>
+          </ol>
+          <p class="form-contact-link"><a href="${whatsappHref}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true" width="20" height="20" fill="currentColor">${whatsappIcon}</svg>${rtl ? "أو كلّمنا مباشرة على واتساب" : "Or chat with us on WhatsApp"}</a></p>
+        </div>
+        <form id="demo-form" class="demo-form" novalidate>
+          <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="form-grid">
+            ${textInput("name", "text", formText.name, formText.namePh, true, "name")}
+            ${textInput("phone", "tel", formText.phone, formText.phonePh, true, "tel", "tel")}
+            ${field("contact", `<fieldset id="contact" class="check-fieldset" aria-describedby="contact-error"><legend>${esc(formText.contact)}</legend><div class="check-grid segmented">${contactOptions.map(([value, text, checked]) => `<label class="check-option"><input type="radio" name="contact" value="${value}"${checked ? " checked" : ""}><span>${esc(text)}</span></label>`).join("")}</div></fieldset>`)}
+            <div class="email-reveal" hidden>${textInput("email", "email", formText.email, formText.emailPh, true, "email", "email")}</div>
+            ${field("interests", `<fieldset id="interests" class="check-fieldset"><legend>${esc(formText.interests)} <em>(${esc(formText.optional)})</em></legend><div class="check-grid">${formText.interestOptions.map((op) => `<label class="check-option"><input type="checkbox" name="interests" value="${esc(op)}"><span>${esc(op)}</span></label>`).join("")}</div></fieldset>`)}
+            <details class="more-details">
+              <summary>${esc(formText.more)} <em>(${esc(formText.optional)})</em></summary>
+              <div class="form-grid">
+                ${textInput("company", "text", formText.company, formText.companyPh, false, "organization")}
+                ${field("message", `<label for="message">${esc(formText.message)} <em>(${esc(formText.optional)})</em></label><textarea id="message" name="message" rows="3" maxlength="1200" placeholder="${esc(formText.messagePh)}" aria-describedby="message-error"></textarea>`)}
+              </div>
+            </details>
+            ${field("consent", `<label class="consent-label"><input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error"><span>${esc(formText.consent)} <a href="${localPath("privacy")}">${labels.privacy}</a>.</span></label>`)}
+          </div>
+          <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+          <button class="button button-primary submit-button" type="submit"><span class="submit-label">${labels.sendRequest}</span><span class="submit-spinner" aria-hidden="true"></span></button>
+        </form>
+      </section></main>`;
+  }
+  function privacyPage() {
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.privacy }])}${heroIntro(labels.privacy, labels.privacyTitle, labels.privacyIntro)}<article class="privacy-content"><h2>${rtl ? "ما الذي نجمعه؟" : "What do we collect?"}</h2><p>${labels.privacyPara}</p><h2>${rtl ? "الوصول والاحتفاظ" : "Access and retention"}</h2><p>${labels.privacyRetention}</p><h2>${rtl ? "الاستفسارات" : "Questions"}</h2><p>${labels.privacyContact}</p><p><a href="${phoneHref}">01001935187</a> · <a href="${whatsappHref}" target="_blank" rel="noopener noreferrer">WhatsApp 01551533177</a></p><p class="disclaimer">${esc(labels.officialDisclaimer)}</p></article></main>`;
+  }
+  function notFound() {
+    return `<main id="main-content" class="not-found">${heroIntro(labels.noPage, labels.noPage, rtl ? "تعذر العثور على الصفحة المطلوبة… حتى روتي بحث عنها!" : "We couldn't find that page… even Rooty looked everywhere!", "", "rooty:think")}${linkButton(labels.backHome, localPath())}</main>`;
+  }
+  function updateMeta(title, description) {
+    document.title = `${title} | ${data.brand}`;
+    document.documentElement.lang = lang;
+    document.documentElement.dir = rtl ? "rtl" : "ltr";
+    document.querySelector('meta[name="description"]').content = description;
+    document.querySelector('meta[property="og:title"]').content = document.title;
+    document.querySelector('meta[property="og:description"]').content = description;
+    let ogLocale = document.querySelector('meta[property="og:locale"]');
+    if (!ogLocale) {
+      ogLocale = document.createElement("meta");
+      ogLocale.setAttribute("property", "og:locale");
+      document.head.append(ogLocale);
+    }
+    ogLocale.content = rtl ? "ar_EG" : "en";
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.append(canonical);
+    }
+    canonical.href = new URL(localPath(currentSuffix), location.origin).href;
+    for (const [hreflang, href] of [["ar", `/${currentSuffix ? `${currentSuffix}/` : ""}`], ["en", `/${currentSuffix ? `${currentSuffix}/` : ""}`]]) {
+      let link = document.querySelector(`link[hreflang="${hreflang}"]`);
+      if (!link) {
+        link = document.createElement("link");
+        link.rel = "alternate";
+        link.hreflang = hreflang;
+        document.head.append(link);
+      }
+      link.href = new URL(`/${hreflang}${href}`, location.origin).href;
+    }
+    let ld = document.getElementById("site-structured-data");
+    if (!ld) {
+      ld = document.createElement("script");
+      ld.id = "site-structured-data";
+      ld.type = "application/ld+json";
+      document.head.append(ld);
+    }
+    ld.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      name: data.brand,
+      url: location.origin,
+      telephone: "+201001935187",
+      sameAs: [facebookHref]
+    });
+  }
+  function enhance() {
+    const menuButton = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".primary-nav");
+    menuButton?.addEventListener("click", () => {
+      const open = menuButton.getAttribute("aria-expanded") !== "true";
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.setAttribute("aria-label", open ? labels.menuClose : labels.menuOpen);
+      nav.classList.toggle("is-open", open);
+    });
+    nav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
+      nav.classList.remove("is-open");
+      menuButton?.setAttribute("aria-expanded", "false");
+      menuButton?.setAttribute("aria-label", labels.menuOpen);
+    }));
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav?.classList.contains("is-open")) {
+        nav.classList.remove("is-open");
+        menuButton?.setAttribute("aria-expanded", "false");
+        menuButton?.setAttribute("aria-label", labels.menuOpen);
+        menuButton?.focus();
+      }
+    });
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (!reducedMotion && "IntersectionObserver" in window) {
+      const revealTargets = document.querySelectorAll([
+        ".section-heading",
+        ".journey-card",
+        ".content-card",
+        ".principle",
+        ".stat",
+        ".service-rail li",
+        ".proof-steps",
+        ".feature-card",
+        ".workflow li",
+        ".example-panel",
+        ".screenshot-gallery figure",
+        ".supplied-image-section figure",
+        ".phone",
+        ".related-links > a",
+        ".implementation-list li",
+        ".kpi-list li",
+        ".benefit-grid article",
+        ".faq-item"
+      ].join(","));
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-revealed");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -36px 0px" });
+      revealTargets.forEach((element, index) => {
+        element.classList.add("motion-reveal");
+        element.style.setProperty("--reveal-delay", `${(index % 4) * 80}ms`);
+        revealObserver.observe(element);
+      });
+    }
+    // Count-up for the honest content stats (module/service/language counts).
+    document.querySelectorAll("[data-count]").forEach((counter) => {
+      const target = Number(counter.dataset.count);
+      if (reducedMotion || !("IntersectionObserver" in window)) return;
+      counter.textContent = "0";
+      new IntersectionObserver((entries, observer) => {
+        if (!entries[0].isIntersecting) return;
+        observer.disconnect();
+        const start = performance.now();
+        const tick = (now) => {
+          const t = Math.min(1, (now - start) / 1400);
+          counter.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }, { threshold: 0.6 }).observe(counter);
+    });
+    // Header state, scroll progress and the process path drawing.
+    const siteHeader = document.querySelector(".site-header");
+    const processSteps = document.querySelector(".proof-steps");
+    let scrollQueued = false;
+    const onScroll = () => {
+      scrollQueued = false;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      siteHeader?.classList.toggle("is-scrolled", scrollY > 24);
+      siteHeader?.style.setProperty("--progress", max > 0 ? (scrollY / max).toFixed(4) : "0");
+      if (processSteps) {
+        const rect = processSteps.getBoundingClientRect();
+        const draw = reducedMotion ? 1 : Math.min(1, Math.max(0, (innerHeight - rect.top) / (innerHeight * .6)));
+        processSteps.style.setProperty("--draw", draw.toFixed(3));
+      }
+    };
+    addEventListener("scroll", () => {
+      if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+    if (finePointer && !reducedMotion) {
+      // Spotlight + gentle 3D tilt on cards.
+      document.querySelectorAll(".spot, [data-tilt]").forEach((surface) => {
+        surface.addEventListener("pointermove", (event) => {
+          const rect = surface.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width;
+          const y = (event.clientY - rect.top) / rect.height;
+          surface.style.setProperty("--mx", `${x * 100}%`);
+          surface.style.setProperty("--my", `${y * 100}%`);
+          if (surface.hasAttribute("data-tilt")) {
+            surface.style.setProperty("--rx", `${(0.5 - y) * 7}deg`);
+            surface.style.setProperty("--ry", `${(x - 0.5) * 9}deg`);
+          }
+        });
+        surface.addEventListener("pointerleave", () => {
+          surface.style.setProperty("--rx", "0deg");
+          surface.style.setProperty("--ry", "0deg");
+        });
+      });
+      // Magnetic buttons.
+      document.querySelectorAll("[data-magnetic], .header-cta").forEach((button) => {
+        button.addEventListener("pointermove", (event) => {
+          const rect = button.getBoundingClientRect();
+          button.style.translate = `${(event.clientX - rect.left - rect.width / 2) * 0.18}px ${(event.clientY - rect.top - rect.height / 2) * 0.3}px`;
+        });
+        button.addEventListener("pointerleave", () => { button.style.translate = ""; });
+      });
+    }
+    const canvas = document.querySelector(".roots-canvas");
+    if (canvas) growRoots(canvas, reducedMotion);
+    document.querySelector(".theme-toggle")?.addEventListener("click", (event) => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      const apply = () => {
+        document.documentElement.dataset.theme = next;
+        document.querySelector('meta[name="theme-color"]').content = next === "dark" ? "#04130e" : "#f6f2e8";
+      };
+      try { localStorage.setItem("drs-theme", next); } catch { /* Storage may be unavailable in private browsing. */ }
+      const button = event.currentTarget;
+      button.setAttribute("aria-label", next === "dark" ? labels.themeLight : labels.themeDark);
+      button.title = next === "dark" ? labels.themeLight : labels.themeDark;
+      if (document.startViewTransition && !reducedMotion) {
+        const rect = button.getBoundingClientRect();
+        document.documentElement.style.setProperty("--vt-x", `${rect.left + rect.width / 2}px`);
+        document.documentElement.style.setProperty("--vt-y", `${rect.top + rect.height / 2}px`);
+        document.startViewTransition(apply);
+      } else {
+        apply();
+      }
+    });
+    // Sound toggle.
+    document.querySelector(".sound-toggle")?.addEventListener("click", (event) => {
+      sound.on = !sound.on;
+      event.currentTarget.setAttribute("aria-pressed", String(sound.on));
+      try { localStorage.setItem("drs-sound", sound.on ? "on" : "off"); } catch { /* optional */ }
+      sound.play("toggle");
+    });
+    // Every click plants a little burst of leaves and light, with a soft note.
+    document.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || event.target.closest("input, textarea, select, .rooty-hero")) return;
+      burst(event.clientX, event.clientY, finePointer ? 10 : 7);
+      sound.play("click");
+    });
+    // Rooty in the home hero changes pose and says something new on each click.
+    const hero = document.querySelector(".rooty-hero");
+    if (hero) {
+      let line = 0;
+      const img = hero.querySelector("img");
+      const bubble = hero.querySelector(".rooty-bubble");
+      const preload = () => rootyLines.forEach(([pose]) => { const pre = new Image(); pre.src = rootySrc(pose); });
+      hero.addEventListener("pointerenter", preload, { once: true });
+      hero.addEventListener("focus", preload, { once: true });
+      hero.addEventListener("click", (event) => {
+        line = (line + 1) % rootyLines.length;
+        const [pose, text] = rootyLines[line];
+        img.src = rootySrc(pose);
+        bubble.textContent = text;
+        hero.classList.remove("is-popping"); void hero.offsetWidth; hero.classList.add("is-popping");
+        const rect = img.getBoundingClientRect();
+        burst(event.clientX || rect.left + rect.width / 2, event.clientY || rect.top + rect.height / 3, pose === "throw" ? 26 : 16);
+        sound.play(pose === "throw" ? "party" : "hello");
+      });
+    }
+    // Rooty pops in when his section scrolls into view.
+    const rootyWatch = document.querySelectorAll(".rooty-deco, .rooty-runner, .rooty-peek, .rooty-wrench");
+    if ("IntersectionObserver" in window) {
+      const rootyObserver = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.rootyKids.forEach((kid) => kid.classList.add("is-in")); rootyObserver.unobserve(entry.target); }
+      }), { threshold: 0.2 });
+      // Watch the parent: some Rooty poses start off-screen, waiting to slide in.
+      rootyWatch.forEach((el) => { const host = el.closest("section, .cta-wrap") || el; (host.rootyKids = host.rootyKids || []).push(el); rootyObserver.observe(host); });
+    } else rootyWatch.forEach((el) => el.classList.add("is-in"));
+    // Rooty as the mouse: a precise dot plus a trailing Rooty head that reacts.
+    if (finePointer) {
+      const heads = { idle: "/assets/rooty/cursor-wave-96.png", hover: "/assets/rooty/cursor-peek-96.png", down: "/assets/rooty/cursor-throw-96.png", run: "/assets/rooty/cursor-run-96.png" };
+      Object.values(heads).forEach((src) => { const pre = new Image(); pre.src = src; });
+      const cursor = document.createElement("div");
+      cursor.className = "rooty-cursor";
+      cursor.setAttribute("aria-hidden", "true");
+      cursor.innerHTML = `<i class="rc-dot"></i><span class="rc-head"><img src="${heads.idle}" alt=""></span>`;
+      document.body.append(cursor);
+      document.documentElement.classList.add("has-rooty-cursor");
+      const dot = cursor.querySelector(".rc-dot"), head = cursor.querySelector(".rc-head"), face = head.querySelector("img");
+      let px = -100, py = -100, hx = -100, hy = -100, frame = 0, state = "idle", lastMove = 0;
+      const setFace = (next) => { if (state !== next) { state = next; face.src = heads[next]; } };
+      const tick = () => {
+        const lag = reducedMotion ? 1 : 0.2;
+        hx += (px + 22 - hx) * lag; hy += (py + 22 - hy) * lag;
+        head.style.transform = `translate3d(${hx}px, ${hy}px, 0) rotate(${Math.max(-18, Math.min(18, (px + 22 - hx) * 0.6))}deg)`;
+        frame = Math.abs(px + 22 - hx) + Math.abs(py + 22 - hy) > 0.3 ? requestAnimationFrame(tick) : 0;
+      };
+      addEventListener("pointermove", (event) => {
+        if (event.pointerType !== "mouse") return;
+        px = event.clientX; py = event.clientY;
+        dot.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+        const native = event.target.closest("input:not([type=checkbox]):not([type=radio]), textarea, select, [contenteditable]");
+        cursor.classList.toggle("is-native", Boolean(native));
+        cursor.classList.add("is-visible");
+        const speed = Math.hypot(event.movementX || 0, event.movementY || 0);
+        lastMove = performance.now();
+        if (!cursor.classList.contains("is-down")) {
+          setFace(event.target.closest("a, button, label, summary, [data-lightbox], [role=button]") ? "hover" : speed > 38 ? "run" : "idle");
+        }
+        if (!frame) frame = requestAnimationFrame(tick);
+      }, { passive: true });
+      setInterval(() => { if (state === "run" && performance.now() - lastMove > 260) setFace("idle"); }, 300);
+      addEventListener("pointerdown", (event) => { if (event.pointerType === "mouse") { cursor.classList.add("is-down"); setFace("down"); } });
+      addEventListener("pointerup", () => { cursor.classList.remove("is-down"); setTimeout(() => { if (!cursor.classList.contains("is-down")) setFace("idle"); }, 380); });
+      document.addEventListener("pointerleave", () => cursor.classList.remove("is-visible"));
+    }
+    // Full-size viewer for the phone screenshots.
+    const zoomables = document.querySelectorAll("[data-lightbox]");
+    if (zoomables.length) {
+      const viewer = document.createElement("dialog");
+      viewer.className = "lightbox";
+      viewer.innerHTML = `<button class="lightbox-close" type="button" aria-label="${labels.close}">×</button><figure><img alt=""><figcaption></figcaption></figure>`;
+      document.body.append(viewer);
+      const image = viewer.querySelector("img");
+      zoomables.forEach((trigger) => trigger.addEventListener("click", () => {
+        image.src = trigger.dataset.lightbox;
+        image.alt = trigger.querySelector("img").alt;
+        viewer.querySelector("figcaption").textContent = trigger.dataset.caption;
+        viewer.showModal();
+      }));
+      viewer.addEventListener("click", (event) => {
+        if (event.target === viewer || event.target.closest(".lightbox-close")) viewer.close();
+      });
+    }
+    const form = document.getElementById("demo-form");
+    form?.addEventListener("submit", submitDemoForm);
+    // Ask for an email only when the visitor chooses email as the contact method.
+    form?.addEventListener("change", (event) => {
+      if (event.target.name !== "contact") return;
+      const reveal = form.querySelector(".email-reveal");
+      reveal.hidden = event.target.value !== "Email";
+      if (!reveal.hidden) form.elements.namedItem("email").focus();
+      else setError("email", "");
+    });
+    form?.addEventListener("input", (event) => {
+      if (event.target.getAttribute("aria-invalid") === "true") setError(event.target.name, "");
+    });
+  }
+  // Generative "digital roots": branching glowing lines grow from the edges,
+  // then sparks of light travel along them. Pauses when hidden or off-screen.
+  function growRoots(canvas, reducedMotion) {
+    const ctx = canvas.getContext("2d");
+    const layer = document.createElement("canvas");
+    const lctx = layer.getContext("2d");
+    const hero = canvas.parentElement;
+    const colors = ["110,240,181", "110,240,181", "255,207,122", "167,139,250", "92,200,255"];
+    let width = 0, height = 0, branches = [], paths = [], sparks = [], frame = 0, visible = true, tickCount = 0;
+    // Pre-rendered glow sprites: far cheaper than a new gradient per spark per frame.
+    const sprites = {};
+    colors.forEach((color) => {
+      if (sprites[color]) return;
+      const sprite = document.createElement("canvas");
+      sprite.width = sprite.height = 48;
+      const sctx = sprite.getContext("2d");
+      const glow = sctx.createRadialGradient(24, 24, 0, 24, 24, 24);
+      glow.addColorStop(0, `rgba(${color},.95)`);
+      glow.addColorStop(1, `rgba(${color},0)`);
+      sctx.fillStyle = glow;
+      sctx.fillRect(0, 0, 48, 48);
+      sprites[color] = sprite;
+    });
+    const pointer = { x: -9999, y: -9999 };
+    const makeBranch = (x, y, angle, size, generation) => ({
+      x, y, angle, size, generation, life: 70 + Math.random() * 140, step: 0,
+      color: generation === 0 ? colors[0] : colors[Math.floor(Math.random() * colors.length)],
+      points: [[x, y]]
+    });
+    function reset() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(devicePixelRatio || 1, 1.5);
+      width = rect.width; height = rect.height;
+      for (const c of [canvas, layer]) { c.width = Math.round(width * dpr); c.height = Math.round(height * dpr); }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      lctx.lineCap = "round";
+      branches = []; paths = []; sparks = [];
+      const seeds = Math.max(3, Math.round(width / 240));
+      for (let i = 0; i < seeds; i += 1) {
+        branches.push(makeBranch((i + 0.5) / seeds * width + (Math.random() - 0.5) * 80, height + 4, -Math.PI / 2 + (Math.random() - 0.5) * 0.6, 2.6, 0));
+      }
+      for (let i = 0; i < 2; i += 1) branches.push(makeBranch(Math.random() * width, -4, Math.PI / 2 + (Math.random() - 0.5) * 0.7, 1.8, 0));
+    }
+    function grow() {
+      for (let i = branches.length - 1; i >= 0; i -= 1) {
+        const b = branches[i];
+        b.angle += (Math.random() - 0.5) * 0.28;
+        const nx = b.x + Math.cos(b.angle) * 2.4;
+        const ny = b.y + Math.sin(b.angle) * 2.4;
+        lctx.strokeStyle = `rgba(${b.color},${0.12 + b.size * 0.1})`;
+        lctx.lineWidth = b.size;
+        lctx.beginPath(); lctx.moveTo(b.x, b.y); lctx.lineTo(nx, ny); lctx.stroke();
+        b.x = nx; b.y = ny; b.life -= 1; b.size *= 0.995; b.step += 1;
+        if (b.step % 5 === 0) b.points.push([nx, ny]);
+        if (Math.random() < 0.02 && b.generation < 5 && branches.length < 90) {
+          branches.push(makeBranch(nx, ny, b.angle + (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.6), b.size * 0.75, b.generation + 1));
+        }
+        if (b.life <= 0 || b.size < 0.4 || nx < -40 || nx > width + 40 || ny < -40 || ny > height + 40) {
+          lctx.fillStyle = `rgba(${b.color},.85)`;
+          lctx.beginPath(); lctx.arc(b.x, b.y, 1.6 + b.size, 0, Math.PI * 2); lctx.fill();
+          if (b.points.length > 6) paths.push(b.points);
+          branches.splice(i, 1);
+        }
+      }
+    }
+    function drawSparks() {
+      if (paths.length && sparks.length < Math.min(18, paths.length * 2) && Math.random() < 0.25) {
+        const path = paths[Math.floor(Math.random() * paths.length)];
+        sparks.push({ path, t: 0, speed: 0.15 + Math.random() * 0.35, color: colors[Math.floor(Math.random() * colors.length)] });
+      }
+      for (let i = sparks.length - 1; i >= 0; i -= 1) {
+        const s = sparks[i];
+        s.t += s.speed;
+        const index = Math.floor(s.t);
+        if (index >= s.path.length - 1) { sparks.splice(i, 1); continue; }
+        const [x1, y1] = s.path[index];
+        const [x2, y2] = s.path[index + 1];
+        const f = s.t - index;
+        const x = x1 + (x2 - x1) * f, y = y1 + (y2 - y1) * f;
+        const near = Math.max(0, 1 - Math.hypot(x - pointer.x, y - pointer.y) / 160);
+        const radius = 7 + near * 10;
+        ctx.drawImage(sprites[s.color], x - radius, y - radius, radius * 2, radius * 2);
+      }
+    }
+    function loop() {
+      frame = 0;
+      if (!visible) return;
+      tickCount += 1;
+      // Once the roots have finished growing, 30fps is plenty for the drifting sparks.
+      if (!branches.length && tickCount % 2) { frame = requestAnimationFrame(loop); return; }
+      if (branches.length) { grow(); grow(); }
+      ctx.clearRect(0, 0, width, height);
+      ctx.drawImage(layer, 0, 0, width, height);
+      drawSparks();
+      frame = requestAnimationFrame(loop);
+    }
+    const start = () => { if (!frame && !reducedMotion) frame = requestAnimationFrame(loop); };
+    reset();
+    if (reducedMotion) {
+      let guard = 0;
+      while (branches.length && guard < 2000) { grow(); guard += 1; }
+      ctx.drawImage(layer, 0, 0, width, height);
+      return;
+    }
+    start();
+    new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; if (visible) start(); }).observe(canvas);
+    document.addEventListener("visibilitychange", () => { visible = !document.hidden; if (visible) start(); });
+    let lastWidth = innerWidth, resizeTimer = 0;
+    addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { if (Math.abs(innerWidth - lastWidth) > 40) { lastWidth = innerWidth; reset(); start(); } }, 220);
+    });
+    hero.addEventListener("pointermove", (event) => {
+      const rect = canvas.getBoundingClientRect();
+      pointer.x = event.clientX - rect.left; pointer.y = event.clientY - rect.top;
+    });
+    hero.addEventListener("pointerleave", () => { pointer.x = -9999; pointer.y = -9999; });
+    // Tap or click empty hero space to plant new roots.
+    hero.addEventListener("pointerdown", (event) => {
+      if (event.target.closest("a, button, figure")) return;
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left, y = event.clientY - rect.top;
+      for (let i = 0; i < 5; i += 1) branches.push(makeBranch(x, y, (Math.PI * 2 * i) / 5 + Math.random() * 0.5, 1.8, 1));
+      start();
+    });
+  }
+  function setError(name, message) {
+    const target = document.getElementById(`${name}-error`);
+    if (target) target.textContent = message;
+    const fieldEl = document.getElementById(name);
+    if (fieldEl) fieldEl.setAttribute("aria-invalid", message ? "true" : "false");
+  }
+  async function submitDemoForm(event) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const status = document.getElementById("form-status");
+    const button = form.querySelector(".submit-button");
+    const value = (name) => String(form.elements.namedItem(name)?.value || "").trim();
+    const contact = form.querySelector('input[name="contact"]:checked')?.value || "WhatsApp";
+    for (const name of ["name", "phone", "email", "consent"]) setError(name, "");
+    status.textContent = "";
+    status.className = "form-status";
+    let valid = true;
+    if (!value("name")) { setError("name", labels.fieldRequired); valid = false; }
+    if (!value("phone")) { setError("phone", labels.fieldRequired); valid = false; }
+    else if ((value("phone").match(/\d/g) || []).length < 7 || !/^[+\d\s()-]+$/.test(value("phone"))) { setError("phone", formText.invalidPhone); valid = false; }
+    if (contact === "Email" && !value("email")) { setError("email", formText.emailNeeded); valid = false; }
+    else if (value("email") && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value("email"))) { setError("email", labels.invalidEmail); valid = false; }
+    if (!form.elements.namedItem("consent").checked) { setError("consent", labels.consentRequired); valid = false; }
+    if (!valid) {
+      form.querySelector('[aria-invalid="true"]')?.focus();
+      return;
+    }
+    const payload = {
+      fullName: value("name"),
+      company: value("company"),
+      email: contact === "Email" ? value("email") : "",
+      phone: value("phone"),
+      country: "",
+      industry: "",
+      companySize: "",
+      modules: [...form.querySelectorAll('input[name="interests"]:checked')].map((input) => input.value),
+      services: [],
+      currentSystem: "",
+      challenge: value("message"),
+      contactPreference: contact,
+      preferredLanguage: rtl ? "Arabic" : "English",
+      notes: "",
+      privacyConsent: true
+    };
+    const payloadSignature = JSON.stringify(payload);
+    if (!form.dataset.idempotencyKey || form.dataset.payloadSignature !== payloadSignature) {
+      form.dataset.idempotencyKey = crypto.randomUUID();
+      form.dataset.payloadSignature = payloadSignature;
+    }
+    button.disabled = true;
+    button.classList.add("is-loading");
+    button.querySelector(".submit-label").textContent = labels.sending;
+    try {
+      const response = await fetch("/api/demo-requests", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json",
+          "Idempotency-Key": form.dataset.idempotencyKey
+        },
+        body: JSON.stringify({ ...payload, website: value("website") }),
+        signal: AbortSignal.timeout(15000)
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || !result.success) throw new Error(result.error || "Submission failed");
+      status.className = "form-status is-success";
+      status.innerHTML = `${rooty("throw", "rooty-success")}<strong>${esc(labels.successTitle)}</strong> ${esc(labels.successBody)}${result.submissionId ? `<span class="submission-id">${rtl ? "رقم الطلب" : "Reference"}: ${esc(result.submissionId)}</span>` : ""}`;
+      form.reset();
+      form.querySelector(".email-reveal").hidden = true;
+      const box = button.getBoundingClientRect();
+      burst(box.left + box.width / 2, box.top, 30);
+      sound.play("party");
+      delete form.dataset.idempotencyKey;
+      delete form.dataset.payloadSignature;
+      status.focus?.();
+    } catch {
+      status.className = "form-status is-error";
+      status.textContent = `${labels.errorTitle} ${labels.errorBody}`;
+    } finally {
+      button.disabled = false;
+      button.classList.remove("is-loading");
+      button.querySelector(".submit-label").textContent = labels.sendRequest;
+    }
+  }
+  function render() {
+    let content;
+    let title;
+    let description;
+    if (!currentSuffix) {
+      content = homePage(); title = labels.homeTitle; description = labels.homeLead;
+    } else if (currentSuffix === "erpnext-modules") {
+      content = modulesIndex(); title = labels.modulesTitle; description = labels.modulesIntro;
+    } else if (currentSuffix === "services") {
+      content = servicesIndex(); title = labels.servicesTitle; description = labels.servicesIntro;
+    } else if (currentSuffix === "request-demo") {
+      content = demoPage(); title = labels.demoPageTitle; description = labels.demoPageIntro;
+    } else if (currentSuffix === "privacy") {
+      content = privacyPage(); title = labels.privacyTitle; description = labels.privacyIntro;
+    } else if (module) {
+      content = renderModule(module); title = choose(module.title); description = choose(module.intro);
+    } else if (service) {
+      content = renderService(service); title = choose(service.title); description = choose(service.intro);
+    } else {
+      content = notFound(); title = labels.noPage; description = rtl ? "الصفحة غير موجودة." : "Page not found.";
+    }
+    document.getElementById("app").innerHTML = `${header()}${content}${footer()}`;
+    document.querySelector(".skip-link").textContent = rtl ? "تخطي إلى المحتوى" : "Skip to content";
+    updateMeta(title, description);
+    enhance();
+  }
+  render();
+})();
