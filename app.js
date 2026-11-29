@@ -4,6 +4,9 @@
   const data = window.siteData;
   const pathParts = location.pathname.split("/").filter(Boolean);
   const lang = pathParts[0] === "en" ? "en" : "ar";
+  // Paths outside /ar/ and /en/ only reach the browser as the 404 page.
+  const unprefixed = pathParts[0] !== "ar" && pathParts[0] !== "en";
+  let isNotFound = false;
   const rtl = lang === "ar";
   const t = (ar, en) => rtl ? ar : en;
   const choose = (pair) => pair?.[rtl ? 1 : 0] ?? "";
@@ -34,7 +37,7 @@
       homeTitle: "اجعل عملياتك تعمل معًا.", homeLead: "نصمم وننفذ حلول ERPNext حول واقع أعمالك—من أول عملية وحتى رؤية أوضح للإدارة.",
       heroLines: ["عملياتك كلها", "تنمو من", "جذر واحد."], heroShimmer: 2,
       heroLeadLive: "نزرع ERPNext في قلب طريقة عملك الحقيقية؛ فتلتقي المبيعات والمخزون والمالية والفرق في نظام واحد حيّ—من أول معاملة حتى أوضح قرار.",
-      heroPills: ["عربي أولًا", "نطاق واضح بلا مفاجآت", "تدريب حسب كل دور"], scrollCue: "اكتشف الحديقة",
+      heroPills: ["عربي أولًا", "نطاق واضح بلا مفاجآت", "تدريب حسب كل دور"], scrollCue: "اعرف المزيد",
       bentoEyebrow: "أربع عشرة وحدة، نظام واحد", bentoTitle: "كل جزء من شركتك له جذر هنا.", bentoLead: "اختر المجال الذي يؤلمك اليوم، وشاهد كيف يتصل بباقي العمل.",
       whyEyebrow: "لماذا نحن؟", whyTitle: "نبني أنظمة يحبها من يستخدمها.", whyLead: "لا قوالب جاهزة ولا وعود مبالغ فيها—بل طريقة عمل واضحة من اليوم الأول.",
       principles: [["نبدأ من الواقع", "نجلس مع فرقك ونرسم سير العمل الفعلي قبل أي إعداد أو تطوير."], ["نطاق بلا مفاجآت", "نفصل بوضوح بين ما يقدمه ERPNext قياسيًا وما يحتاج إعدادًا أو تطويرًا مخصصًا."], ["عربي أولًا", "محتوى وتدريب ودعم بالعربية والإنجليزية، بلغة يفهمها فريقك."], ["تبنٍّ حقيقي", "تدريب حسب الدور بسيناريوهات من عملك، حتى يصبح النظام عادة يومية."]],
@@ -52,7 +55,7 @@
       connectTitle: "تعمل مع", kpiTitle: "ما الذي يمكن متابعته؟", scopeTitle: "النطاق: أساسي أم إعداد أم تطوير؟",
       teamBenefitsTitle: "قيمة ملموسة لكل فريق", management: "للإدارة", operations: "لفريق التشغيل",
       faqTitle: "أسئلة شائعة", screenshotTitle: "لقطة من واجهة ERPNext",
-      screenshotNote: "لقطة مقدمة من العميل من بيئة ERPNext؛ ليست واجهة تسويقية مُنشأة.",
+      screenshotNote: "لقطة من نظام ERPNext فعلي، وليست تصميمًا تسويقيًا.",
       demoTitle: "لنبدأ من دورة عملك الفعلية.", demoLead: "شاركنا التحدي؛ ونناقش ملاءمة ERPNext والخطوات التالية دون افتراضات.",
       demoButton: "اطلب استشارة", close: "إغلاق", themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح",
       language: "English", menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة",
@@ -80,7 +83,7 @@
       homeTitle: "Make your operations work together.", homeLead: "We shape and implement ERPNext around the way your business runs—from the first transaction to clearer management insight.",
       heroLines: ["Every operation,", "growing from", "one root."], heroShimmer: 2,
       heroLeadLive: "We plant ERPNext at the heart of how your business really works—so sales, stock, finance and people meet in one living system, from the first transaction to the clearest decision.",
-      heroPills: ["Arabic-first", "Clear scope, no surprises", "Role-based training"], scrollCue: "Explore the garden",
+      heroPills: ["Arabic-first", "Clear scope, no surprises", "Role-based training"], scrollCue: "Learn more",
       bentoEyebrow: "Fourteen modules, one system", bentoTitle: "Every part of your company has a root here.", bentoLead: "Pick the area that hurts today and see how it connects to the rest of the business.",
       whyEyebrow: "Why Digital Roots?", whyTitle: "We build systems people actually enjoy using.", whyLead: "No one-size templates, no inflated promises—just a clear way of working from day one.",
       principles: [["Start from reality", "We sit with your teams and map the real workflow before any configuration or code."], ["Scope without surprises", "We separate standard ERPNext from configuration and custom development—clearly."], ["Arabic-first", "Content, training and support in Arabic and English, in your team's language."], ["Real adoption", "Role-based training with scenarios from your own work, until the system becomes a habit."]],
@@ -98,7 +101,7 @@
       connectTitle: "Works with", kpiTitle: "What teams can review", scopeTitle: "Scope: core, configuration or custom?",
       teamBenefitsTitle: "Benefits for the people using it", management: "For management", operations: "For operations",
       faqTitle: "Frequently asked questions", screenshotTitle: "ERPNext interface screenshot",
-      screenshotNote: "Screenshot supplied by the client from an ERPNext environment; not generated marketing artwork.",
+      screenshotNote: "Screenshot from a live ERPNext system, not a marketing mock-up.",
       demoTitle: "Start with the workflow you need to improve.", demoLead: "Tell us about the challenge. We can discuss fit and next steps without assumptions.",
       demoButton: "Request a consultation", close: "Close", themeDark: "Dark theme", themeLight: "Light theme",
       language: "العربية", menuOpen: "Open menu", menuClose: "Close menu",
@@ -316,7 +319,7 @@
       <div class="world-core">${brandMark}</div>
       <div class="world-card world-code" aria-hidden="true"><div class="bar" style="--i:0"><i></i><i></i><i></i><b>● LIVE</b></div>${code.map((line, i) => `<div style="--i:${i + 1}"><span class="k">${line[0]}</span><span class="p">: </span><span class="s">"${line[1]}"</span></div>`).join("")}</div>
       <button class="rooty-hero" type="button" aria-label="${rtl ? "روتي، تميمة Digital Roots — اضغط ليتكلم" : "Rooty, the Digital Roots mascot — click to chat"}"><span class="rooty-bubble" aria-live="polite">${esc(rootyLines[0][1])}</span>${rooty("wave", "rooty-hero-img", true)}<span class="rooty-shadow" aria-hidden="true"></span></button>
-      <figure class="world-card world-shot"><img src="/System/Screenshot%202026-10-13%20003139.png" alt="${rtl ? "لقطة مقدمة من العميل لواجهة مشاريع ERPNext" : "Client-supplied screenshot of the ERPNext Projects interface"}" fetchpriority="high"><figcaption><i></i>${rtl ? "واجهة ERPNext فعلية · لقطة من العميل" : "Real ERPNext interface · client-supplied"}</figcaption></figure>
+      <figure class="world-card world-shot"><img src="/System/Screenshot%202026-10-13%20003035.png" alt="${rtl ? "الشاشة الرئيسية في ERPNext: أقسام الشركة كلها في مكان واحد" : "ERPNext home screen: every department in one place"}" fetchpriority="high"><figcaption><i></i>${rtl ? "أقسام شركتك كلها في شاشة واحدة" : "Every department on one screen"}</figcaption></figure>
     </div>`;
   }
   function orbScene(mark, artTitle = "", artMetric = "") {
@@ -383,7 +386,7 @@
       <section class="section service-section"><div class="service-section-head">${sectionIntro(labels.homeEyebrow, labels.sectionServices, labels.sectionServicesLead)}<div class="service-aside">${rooty("wrench", "rooty-wrench")}<p>${rtl ? "عملياتك مترابطة حين يفهمها الأشخاص الذين ينفذونها." : "Operations connect when the people who run them shape the system."}</p></div></div>
         <ol class="service-rail">${data.services.map((item, i) => `<li><a href="${routeHref("services", item.slug)}"><span class="rail-num">${String(i + 1).padStart(2, "0")}</span><span class="rail-title">${esc(choose(item.title))}</span><span class="rail-text">${esc(choose(item.intro))}</span><span class="rail-arrow" aria-hidden="true">${iconSvg("arrow")}</span></a></li>`).join("")}</ol></section>
       <section class="proof-section">${rooty("laptop", "rooty-deco rooty-laptop")}<div class="proof-copy">${sectionIntro(rtl ? "طريقة عملنا" : "Our approach", rtl ? "ابدأ من الواقع. ابنِ ما تحتاجه." : "Start with reality. Build what you need.", rtl ? "نراجع التدفقات والأدوار والبيانات، ثم نحدد ما يغطيه ERPNext وما يحتاج إعدادًا أو تطويرًا." : "We review workflows, roles and data, then distinguish ERPNext capabilities from configuration and custom development.")}${linkButton(labels.homeCta, localPath("request-demo"))}</div><div class="proof-steps"><svg class="process-path" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pg"><stop offset="0" stop-color="#34d399"/><stop offset=".6" stop-color="#ffb547"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M2 5 C 20 -2, 30 12, 50 5 S 80 -2, 98 5" pathLength="1"/></svg>${workflow(rtl ? ["اكتشاف العملية", "تصميم النطاق", "إعداد واختبار", "تدريب وإطلاق"] : ["Discover the process", "Agree the scope", "Configure & test", "Train & launch"])}</div></section>
-      <section class="section screenshot-section">${rooty("peek", "rooty-peek")}${sectionIntro(rtl ? "من ملفاتك" : "From your supplied files", rtl ? "واجهة حقيقية، لا لقطة مولّدة." : "A real interface, not generated art.", rtl ? "استخدمنا لقطات ERPNext التي زودتنا بها كما هي، مع توضيح مصدرها." : "We use your supplied ERPNext screenshots as provided and label them as source material.")}<div class="screenshot-gallery"><figure data-tilt><img loading="lazy" src="/System/Screenshot%202026-10-13%20003139.png" alt="${rtl ? "لقطة حقيقية من لوحة مشاريع ERPNext في الوضع الفاتح" : "Supplied ERPNext projects dashboard screenshot in light mode"}"><figcaption><span class="live-dot"></span>${rtl ? "واجهة المشاريع · لقطة مقدمة من العميل" : "Projects interface · client-supplied screenshot"}</figcaption></figure><figure data-tilt><img loading="lazy" src="/System/Screenshot%202026-10-13%20003050.png" alt="${rtl ? "لقطة حقيقية من واجهة الموارد البشرية ERPNext" : "Supplied screenshot of the ERPNext HR interface"}"><figcaption><span class="live-dot"></span>${rtl ? "واجهة الموارد البشرية · لقطة مقدمة من العميل" : "HR interface · client-supplied screenshot"}</figcaption></figure></div></section>
+      <section class="section screenshot-section">${rooty("peek", "rooty-peek")}${sectionIntro(rtl ? "من داخل النظام" : "Inside the system", rtl ? "واجهة حقيقية، لا لقطة مولّدة." : "A real interface, not generated art.", rtl ? "شاشات فعلية من ERPNext بالعربية، كما يراها فريقك كل يوم." : "Actual ERPNext screens in Arabic, as your team sees them every day.")}<div class="screenshot-gallery"><figure data-tilt><img loading="lazy" src="/System/Screenshot%202026-10-13%20003019.png" alt="${rtl ? "الشاشة الرئيسية في ERPNext بأقسام المبيعات والمشتريات والمخازن والتصنيع والمحاسبة" : "ERPNext home screen with selling, buying, stock, manufacturing and accounting"}"><figcaption><span class="live-dot"></span>${rtl ? "الشاشة الرئيسية · المبيعات والمخازن والتصنيع والمحاسبة في مكان واحد" : "Home screen · selling, stock, manufacturing and accounting in one place"}</figcaption></figure><figure data-tilt><img loading="lazy" src="/System/Screenshot%202026-10-13%20003050.png" alt="${rtl ? "قسم الموارد البشرية في ERPNext: الرواتب والإجازات والحضور والمصروفات" : "ERPNext HR workspace: payroll, leave, attendance and expenses"}"><figcaption><span class="live-dot"></span>${rtl ? "الموارد البشرية · الرواتب والإجازات والحضور والمصروفات" : "HR · payroll, leave, attendance and expenses"}</figcaption></figure></div></section>
       ${ctaBand(labels.homeKicker)}
     </main>`;
   }
@@ -399,7 +402,7 @@
     if (["selling", "pos", "stock"].includes(item.slug)) return "/System/WhatsApp%20Image%202026-10-13%20at%2012.44.17%20AM.jpeg";
     return null;
   }
-  // Client-supplied mobile screenshots of the employee HR interface.
+  // Mobile screenshots of the employee HR app.
   const hrScreens = [
     ["12.44.32 AM", ["Home", "الرئيسية"], ["Clock in/out, today's working time and quick actions.", "تسجيل الحضور والانصراف وساعات اليوم والإجراءات السريعة."]],
     ["12.44.31 AM", ["Attendance", "الحضور"], ["A monthly calendar with present, late, leave and absent days.", "تقويم شهري يوضح أيام الحضور والتأخير والإجازة والغياب."]],
@@ -408,12 +411,12 @@
     ["12.44.31 AM(3)", ["Profile", "الملف الشخصي"], ["Employee, company, contact and salary details with language settings.", "بيانات الموظف والشركة والاتصال والراتب مع اختيار اللغة."]]
   ];
   function hrPhoneGallery() {
-    return `<section class="content-section hr-phones">${sectionIntro(rtl ? "تطبيق الموظف" : "Employee app", rtl ? "الموارد البشرية في جيب كل موظف" : "HR in every employee's pocket", rtl ? "لقطات حقيقية مقدمة من العميل لواجهة الموظف على الهاتف. اضغط على أي شاشة لتكبيرها." : "Real client-supplied screenshots of the employee mobile interface. Tap any screen to enlarge it.", true)}
+    return `<section class="content-section hr-phones">${sectionIntro(rtl ? "تطبيق الموظف" : "Employee app", rtl ? "الموارد البشرية في جيب كل موظف" : "HR in every employee's pocket", rtl ? "الموظف يسجّل حضوره ويقدّم طلباته من هاتفه، والمدير يراجعها ويعتمدها. اضغط على أي شاشة لتكبيرها." : "Employees clock in and submit requests from their phones; managers review and approve them. Tap any screen to enlarge it.", true)}
       <div class="phone-rail">${hrScreens.map(([file, title, text], i) => {
         const src = `/System/${encodeURIComponent(`WhatsApp Image 2026-10-13 at ${file}.jpeg`)}`;
         return `<figure class="phone" style="--y:${Math.abs(i - 2) * 26}px;--r:${(i - 2) * 2.5}deg"><button class="phone-frame" type="button" data-lightbox="${src}" data-caption="${esc(choose(title))} — ${esc(choose(text))}" aria-label="${esc(rtl ? `تكبير شاشة ${choose(title)}` : `Enlarge the ${choose(title)} screen`)}"><img src="${src}" loading="lazy" width="584" height="1280" alt="${esc(`${choose(title)}: ${choose(text)}`)}"></button><figcaption><b>${esc(choose(title))}</b><span>${esc(choose(text))}</span></figcaption></figure>`;
       }).join("")}</div>
-      <p class="phones-note">${rtl ? "لقطات مقدمة من العميل؛ تختلف الشاشات والطلبات المتاحة حسب الإصدار والإعداد والتخصيص." : "Client-supplied screenshots; available screens and request types depend on the release, configuration and customization."}</p>
+      <p class="phones-note">${rtl ? "لقطات حقيقية من تطبيق الموظف؛ تُضبط أنواع الطلبات والاعتمادات حسب سياسة شركتك." : "Real screenshots from the employee app; request types and approvals are set to your company policy."}</p>
     </section>`;
   }
   function renderModule(item) {
@@ -533,7 +536,7 @@
     return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.privacy }])}${heroIntro(labels.privacy, labels.privacyTitle, labels.privacyIntro)}<article class="privacy-content"><h2>${rtl ? "ما الذي نجمعه؟" : "What do we collect?"}</h2><p>${labels.privacyPara}</p><h2>${rtl ? "الوصول والاحتفاظ" : "Access and retention"}</h2><p>${labels.privacyRetention}</p><h2>${rtl ? "الاستفسارات" : "Questions"}</h2><p>${labels.privacyContact}</p><p><a href="${phoneHref}">01001935187</a> · <a href="${whatsappHref}" target="_blank" rel="noopener noreferrer">WhatsApp 01551533177</a></p><p class="disclaimer">${esc(labels.officialDisclaimer)}</p></article></main>`;
   }
   function notFound() {
-    return `<main id="main-content" class="not-found">${heroIntro(labels.noPage, labels.noPage, rtl ? "تعذر العثور على الصفحة المطلوبة… حتى روتي بحث عنها!" : "We couldn't find that page… even Rooty looked everywhere!", "", "rooty:think")}${linkButton(labels.backHome, localPath())}</main>`;
+    return `<main id="main-content" class="not-found">${heroIntro(labels.noPage, labels.noPage, rtl ? "الرابط الذي وصلت إليه تغيّر أو كُتب بشكل غير صحيح." : "The link you followed has changed or was mistyped.", "", "rooty:think")}${linkButton(labels.backHome, localPath())}</main>`;
   }
   function updateMeta(title, description) {
     document.title = `${title} | ${data.brand}`;
@@ -548,7 +551,8 @@
       ogLocale.setAttribute("property", "og:locale");
       document.head.append(ogLocale);
     }
-    ogLocale.content = rtl ? "ar_EG" : "en";
+    ogLocale.content = rtl ? "ar_EG" : "en_US";
+    if (isNotFound) return;
     let canonical = document.querySelector('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
@@ -577,7 +581,8 @@
       "@context": "https://schema.org",
       "@type": "Organization",
       name: data.brand,
-      url: location.origin,
+      url: `${location.origin}/`,
+      logo: `${location.origin}/digital-roots-solutions-logo/png/app-icon.png`,
       telephone: "+201001935187",
       sameAs: [facebookHref]
     });
@@ -1053,7 +1058,9 @@
     let content;
     let title;
     let description;
-    if (!currentSuffix) {
+    if (unprefixed && pathParts.length) {
+      isNotFound = true; content = notFound(); title = labels.noPage; description = rtl ? "الصفحة غير موجودة." : "Page not found.";
+    } else if (!currentSuffix) {
       content = homePage(); title = labels.homeTitle; description = labels.homeLead;
     } else if (currentSuffix === "erpnext-modules") {
       content = modulesIndex(); title = labels.modulesTitle; description = labels.modulesIntro;
@@ -1068,12 +1075,13 @@
     } else if (service) {
       content = renderService(service); title = choose(service.title); description = choose(service.intro);
     } else {
-      content = notFound(); title = labels.noPage; description = rtl ? "الصفحة غير موجودة." : "Page not found.";
+      isNotFound = true; content = notFound(); title = labels.noPage; description = rtl ? "الصفحة غير موجودة." : "Page not found.";
     }
     document.getElementById("app").innerHTML = `${header()}${content}${footer()}`;
     document.querySelector(".skip-link").textContent = rtl ? "تخطي إلى المحتوى" : "Skip to content";
     updateMeta(title, description);
-    enhance();
+    // tools/prerender.mjs runs render() in Node to write static HTML; it skips the DOM wiring.
+    if (!window.__PRERENDER__) enhance();
   }
   render();
 })();

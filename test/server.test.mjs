@@ -112,3 +112,47 @@ test("publishes an absolute sitemap only when the production origin is configure
   assert.match(sitemap, /<loc>https:\/\/drs\.example\/ar\/erpnext-modules\/hrms\/<\/loc>/);
   assert.match(sitemap, /hreflang="en" href="https:\/\/drs\.example\/en\/erpnext-modules\/hrms\/"/);
 });
+
+async function withServer(t) {
+  const server = createAppServer();
+  await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
+  t.after(() => new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve())));
+  return `http://127.0.0.1:${server.address().port}`;
+}
+
+test("serves each route's own prerendered HTML with page-specific metadata", async (t) => {
+  const origin = await withServer(t);
+  const ar = await (await fetch(`${origin}/ar/`)).text();
+  const en = await (await fetch(`${origin}/en/`)).text();
+  assert.notEqual(ar, en);
+  assert.match(ar, /<html lang="ar" dir="rtl">/);
+  assert.match(en, /<html lang="en" dir="ltr">/);
+  assert.match(en, /<link rel="canonical" href="https:\/\/digitalroots\.pro\/en\/">/);
+  assert.match(en, /og:image" content="https:\/\/digitalroots\.pro\//);
+  const hr = await (await fetch(`${origin}/ar/erpnext-modules/hrms/`)).text();
+  assert.match(hr, /<h1[\s>]/);
+  assert.doesNotMatch(hr, /لا يوجد تكامل PWA|مقدمة من العميل/);
+});
+
+test("redirects unprefixed links to the visitor's language and 404s unknown paths with the branded page", async (t) => {
+  const origin = await withServer(t);
+  const privacy = await fetch(`${origin}/privacy`, { redirect: "manual" });
+  assert.equal(privacy.status, 301);
+  assert.equal(privacy.headers.get("location"), "/ar/privacy/");
+  const english = await fetch(`${origin}/request-demo`, { redirect: "manual", headers: { "Accept-Language": "en-US,en;q=0.9" } });
+  assert.equal(english.headers.get("location"), "/en/request-demo/");
+  const missing = await fetch(`${origin}/xyz-123`);
+  assert.equal(missing.status, 404);
+  assert.match(await missing.text(), /<h1/);
+});
+
+test("never serves repository internals", async (t) => {
+  const origin = await withServer(t);
+  for (const path of ["/.git/config", "/.git/HEAD", "/server.mjs", "/README.md", "/package.json", "/deploy/digitalroots.service", "/google-apps-script/Code.gs", "/.env.example", "/test/server.test.mjs", "/tools/prerender.mjs", "/404.html"]) {
+    const response = await fetch(`${origin}${path}`);
+    assert.equal(response.status, 404, path);
+    assert.doesNotMatch(await response.text(), /createAppServer|repositoryformatversion|DEMO_HOOK_TOKEN/, path);
+  }
+  assert.equal((await fetch(`${origin}/styles.css`)).status, 200);
+  assert.equal((await fetch(`${origin}/System/Screenshot%202026-10-13%20003019.png`)).status, 200);
+});

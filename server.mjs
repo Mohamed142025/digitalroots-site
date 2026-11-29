@@ -250,6 +250,34 @@ async function forwardToSheets(request, response, body) {
   }
 }
 
+// Only these paths are public. Everything else in the repository (.git, server
+// code, deploy files, README, tests) must never be served.
+const publicFiles = new Set(["/styles.css", "/app.js", "/site-data.js"]);
+const publicDirs = ["/assets/", "/System/", "/digital-roots-solutions-logo/", "/ar/", "/en/"];
+function isPublicPath(pathname) {
+  if (pathname.split("/").some((part) => part.startsWith("."))) return false;
+  return publicFiles.has(pathname) || publicDirs.some((dir) => pathname.startsWith(dir));
+}
+
+// Branded not-found page (prerendered by tools/prerender.mjs) with a real 404 status.
+function sendNotFound(response, lang = "ar") {
+  const page = resolve(root, lang === "en" ? "404-en.html" : "404.html");
+  if (!existsSync(page)) {
+    response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    response.end("Not found");
+    return;
+  }
+  response.writeHead(404, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+  createReadStream(page).pipe(response);
+}
+
+function preferredLanguage(request) {
+  const header = String(request.headers["accept-language"] || "").toLowerCase();
+  const ar = header.indexOf("ar");
+  const en = header.indexOf("en");
+  return en !== -1 && (ar === -1 || en < ar) ? "en" : "ar";
+}
+
 function serveStatic(request, response, pathname, fallbackToApp = false, status = 200) {
   let decoded;
   try {
@@ -269,8 +297,7 @@ function serveStatic(request, response, pathname, fallbackToApp = false, status 
   const isFile = existsSync(filePath) && statSync(filePath).isFile();
   const target = isFile ? filePath : fallbackToApp ? resolve(root, "index.html") : null;
   if (!target || !existsSync(target)) {
-    response.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-    response.end("Not found");
+    sendNotFound(response, decoded.startsWith("/en/") ? "en" : "ar");
     return;
   }
   const ext = extname(target).toLowerCase();
@@ -361,7 +388,29 @@ export function createAppServer() {
       return;
     }
     if (/^\/(?:ar|en)(?:\/|$)/.test(url.pathname)) {
-      serveStatic(request, response, url.pathname, true, localizedRoutes.has(url.pathname) ? 200 : 404);
+      if (!localizedRoutes.has(url.pathname)) {
+        sendNotFound(response, url.pathname.startsWith("/en/") ? "en" : "ar");
+        return;
+      }
+      // Each route has its own prerendered page; fall back to the generic shell if it is missing.
+      const own = `${url.pathname}index.html`;
+      serveStatic(request, response, existsSync(resolve(root, `.${own}`)) ? own : url.pathname, true);
+      return;
+    }
+    // Old or shared links without a language prefix (/privacy, /request-demo, ...):
+    // send them to the visitor's language version when that page exists.
+    const bare = url.pathname.replace(/\/+$/, "");
+    if (bare && !extname(bare)) {
+      const lang = preferredLanguage(request);
+      const candidate = `/${lang}${bare}/`;
+      if (localizedRoutes.has(candidate)) {
+        response.writeHead(301, { Location: `${candidate}${url.search}`, "Cache-Control": "public, max-age=3600", Vary: "Accept-Language" });
+        response.end();
+        return;
+      }
+    }
+    if (!isPublicPath(url.pathname)) {
+      sendNotFound(response, preferredLanguage(request));
       return;
     }
     serveStatic(request, response, url.pathname);
