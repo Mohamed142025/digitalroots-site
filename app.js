@@ -17,6 +17,8 @@
   const currentSuffix = pathParts.slice(1).join("/");
   const otherLanguagePath = `/${rtl ? "en" : "ar"}/${currentSuffix ? `${currentSuffix}/` : ""}`;
   const phoneHref = "tel:+201001935187";
+  // Meta Pixel events (the base code in each page's <head> loads fbq and sends PageView).
+  const track = (event) => { try { window.fbq?.("track", event); } catch {} };
   const whatsappHref = `https://wa.me/201551533177?text=${encodeURIComponent(rtl
     ? "مرحبًا، أود معرفة المزيد عن حلول ERPNext وطلب استشارة."
     : "Hello, I would like to learn more about your ERPNext solutions and request a consultation.")}`;
@@ -72,8 +74,8 @@
       modulesIntro: "أربع عشرة صفحة مستقلة تشرح دور الوحدة وسير العمل والاستخدام الواقعي. التوفر يتبع الإصدار والتطبيق والإعداد.",
       privacyTitle: "الخصوصية وحماية البيانات", privacyIntro: "نجمع بيانات نموذج طلب العرض حتى نتمكن من فهم احتياجك والرد عليك.",
       pwa: "تطبيق ويب تقدمي", native: "وظائف أساسية", config: "إعداد مدعوم", custom: "تطوير مخصص",
-      privacyPara: "لا تُرسل بيانات النموذج إلا بعد موافقتك. عند تفعيل التكامل تُعالج عبر الخادم وتُحفظ في Google Sheet يحدده مالك الموقع، ويجب تقييد الوصول إليها. لا تضع بيانات سرية في النموذج.",
-      privacyRetention: "يحدد مالك الموقع مدة الاحتفاظ وطلبات الحذف وقائمة الأشخاص المصرح لهم. لم يُضبط وجهة تخزين خارجية بعد، ولن يعرض النموذج نجاحًا قبل تأكيد الاستجابة.",
+      privacyPara: "لا تُرسل بيانات النموذج إلا بعد موافقتك، وتُحفظ في سجل خاص لا يطّلع عليه إلا فريقنا المسؤول عن الرد. لا تضع بيانات سرية في النموذج. ونستخدم Meta Pixel لقياس أداء إعلاناتنا على فيسبوك وإنستجرام: يسجّل زيارة الصفحات والضغط على واتساب أو الاتصال وإرسال النموذج، دون إرسال اسمك أو رقمك أو محتوى طلبك إلى Meta.",
+      privacyRetention: "نحتفظ ببيانات طلبك للتواصل معك بخصوصه فقط، ويمكنك طلب حذفها في أي وقت عبر الهاتف أو واتساب.",
       privacyContact: "للاستفسار عن معالجة الطلب استخدم رقم الهاتف أو واتساب المقدمين."
     },
     en: {
@@ -118,8 +120,8 @@
       modulesIntro: "Fourteen dedicated pages explain the module, workflows and practical use. Availability depends on release, app and configuration.",
       privacyTitle: "Privacy and data handling", privacyIntro: "We collect demo-request details so we can understand your needs and respond.",
       pwa: "Progressive web app", native: "Core functionality", config: "Supported configuration", custom: "Custom development",
-      privacyPara: "Your form data is sent only after you consent. Once enabled, the server processes it and writes to a Google Sheet selected by the site owner, with access restricted to authorised people. Do not include confidential data.",
-      privacyRetention: "The site owner must define retention, deletion requests and authorised users. No external storage destination has been configured yet, and the form will not show success before a confirmed response.",
+      privacyPara: "Your form data is sent only after you consent and is kept in a private record that only our response team can access. Do not include confidential data. We use the Meta Pixel to measure our Facebook and Instagram ads: it records page visits, WhatsApp or call clicks and form submissions, without sending your name, number or request details to Meta.",
+      privacyRetention: "We keep your request only to contact you about it, and you can ask us to delete it at any time by phone or WhatsApp.",
       privacyContact: "For questions about a submission, use the supplied telephone or WhatsApp number."
     }
   }[lang];
@@ -588,6 +590,10 @@
     });
   }
   function enhance() {
+    document.addEventListener("click", (event) => {
+      const link = event.target.closest?.('a[href^="https://wa.me/"], a[href^="tel:"]');
+      if (link) track("Contact");
+    });
     const menuButton = document.querySelector(".menu-toggle");
     const nav = document.querySelector(".primary-nav");
     menuButton?.addEventListener("click", () => {
@@ -1036,6 +1042,7 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) throw new Error(result.error || "Submission failed");
       status.className = "form-status is-success";
+      track("Lead");
       status.innerHTML = `${rooty("throw", "rooty-success")}<strong>${esc(labels.successTitle)}</strong> ${esc(labels.successBody)}${result.reference ? `<span class="submission-id">${rtl ? "رقم الطلب" : "Reference"}: ${esc(result.reference)}</span>` : ""}`;
       form.reset();
       form.querySelector(".email-reveal").hidden = true;
