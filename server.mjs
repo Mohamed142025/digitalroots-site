@@ -31,7 +31,9 @@ const stringLimits = {
 };
 // The demo form is intentionally short: only these fields are mandatory.
 const requiredFields = new Set(["fullName", "phone", "contactPreference", "preferredLanguage"]);
-const routeTemplate = readFileSync(resolve(root, "sitemap.xml"), "utf8");
+// The committed sitemap may hold absolute URLs; normalise to path-only templates.
+const routeTemplate = readFileSync(resolve(root, "sitemap.xml"), "utf8")
+  .replace(/(<loc>|href=")https?:\/\/[^/"<]+(?=\/)/g, "$1");
 const localizedRoutes = new Set(
   [...routeTemplate.matchAll(/<loc>(\/[^<]+)<\/loc>/g)].map((match) => match[1])
 );
@@ -79,6 +81,7 @@ export function validateDemoRequest(body) {
     request[key] = cleaned;
   }
   if (body.privacyConsent !== true) return { ok: false, error: "Privacy consent is required." };
+  request.privacyConsent = true;
   return { ok: true, request };
 }
 
@@ -138,6 +141,12 @@ function rateLimited(ip, now = Date.now()) {
     }
   }
   return bucket.count > rateLimit;
+}
+
+// Short customer-facing reference; the sheet keeps the full UUID, whose first 6 characters match.
+function publicReference(id, isoTimestamp) {
+  const day = isoTimestamp.slice(0, 10).replaceAll("-", "");
+  return `DR-${day}-${id.replaceAll("-", "").slice(0, 6).toUpperCase()}`;
 }
 
 async function forwardToSheets(request, response, body) {
@@ -222,7 +231,11 @@ async function forwardToSheets(request, response, body) {
       });
       return;
     }
-    const confirmed = { success: true, submissionId: payload.submissionId };
+    const confirmed = {
+      success: true,
+      submissionId: payload.submissionId,
+      reference: publicReference(payload.submissionId, payload.timestamp)
+    };
     idempotency.set(key, { digest, result: confirmed });
     sendJson(response, 200, confirmed);
   } catch (error) {
@@ -285,9 +298,7 @@ export function createAppServer() {
         response.end("Set PUBLIC_ORIGIN to the production HTTPS site origin before serving the sitemap.");
         return;
       }
-      const sitemapPath = resolve(root, "sitemap.xml");
-      const template = readFileSync(sitemapPath, "utf8");
-      const output = template
+      const output = routeTemplate
         .replaceAll("<loc>/", `<loc>${origin}/`)
         .replaceAll('href="/', `href="${origin}/`);
       response.writeHead(200, { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" });

@@ -56,6 +56,7 @@ function doPost(e) {
       ];
       sheet.appendRow(row);
       cache.put(cacheKey, "1", 21600);
+      notifyByEmail(properties.getProperty("NOTIFY_EMAIL"), request);
       return json({ success: true, submissionId: request.submissionId });
     } finally {
       lock.releaseLock();
@@ -104,6 +105,36 @@ function validate(request) {
   if (request.privacyConsent !== true) return { ok: false, error: "Privacy consent is required." };
   if (!/^[0-9a-f-]{36}$/i.test(request.submissionId)) return { ok: false, error: "Invalid submission reference." };
   return { ok: true };
+}
+
+// Email problems must never fail a submission that is already saved.
+function notifyByEmail(recipient, request) {
+  if (!recipient) return;
+  try {
+    const lines = [
+      ["Name", request.fullName], ["Company", request.company],
+      ["Email", request.email], ["Phone", request.phone],
+      ["Country", request.country], ["Industry", request.industry],
+      ["Company size", request.companySize],
+      ["Modules", request.modules.join(", ")],
+      ["Services", request.services.join(", ")],
+      ["Current system", request.currentSystem],
+      ["Challenge", request.challenge],
+      ["Contact preference", request.contactPreference],
+      ["Language", request.preferredLanguage], ["Notes", request.notes],
+      ["Submission ID", request.submissionId], ["Time", request.timestamp]
+    ].filter(function (line) { return line[1]; })
+     .map(function (line) { return line[0] + ": " + line[1]; });
+    MailApp.sendEmail({
+      to: recipient,
+      subject: "New demo request: " + request.fullName,
+      body: lines.join("\n"),
+      replyTo: request.email || recipient,
+      name: "Digital Roots Website"
+    });
+  } catch (error) {
+    console.error("Notification email failed: " + error.message);
+  }
 }
 
 function safeCell(value) {

@@ -1031,7 +1031,7 @@
       const result = await response.json().catch(() => ({}));
       if (!response.ok || !result.success) throw new Error(result.error || "Submission failed");
       status.className = "form-status is-success";
-      status.innerHTML = `${rooty("throw", "rooty-success")}<strong>${esc(labels.successTitle)}</strong> ${esc(labels.successBody)}${result.submissionId ? `<span class="submission-id">${rtl ? "رقم الطلب" : "Reference"}: ${esc(result.submissionId)}</span>` : ""}`;
+      status.innerHTML = `${rooty("throw", "rooty-success")}<strong>${esc(labels.successTitle)}</strong> ${esc(labels.successBody)}${result.reference ? `<span class="submission-id">${rtl ? "رقم الطلب" : "Reference"}: ${esc(result.reference)}</span>` : ""}`;
       form.reset();
       form.querySelector(".email-reveal").hidden = true;
       const box = button.getBoundingClientRect();

@@ -1,0 +1,19 @@
+[Unit]
+Description=Digital Roots Solutions website
+After=network.target
+
+[Service]
+Type=simple
+User=mosayed
+WorkingDirectory=/home/mosayed/digitalroots-site
+Environment=PORT=3000
+Environment=PUBLIC_ORIGIN=https://digitalroots.pro
+EnvironmentFile=/home/mosayed/.digitalroots.env
+ExecStart=/home/mosayed/.nvm/versions/node/v24.20.0/bin/node server.mjs
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
