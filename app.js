@@ -639,11 +639,11 @@
       ["4", "countries", "Egypt · Saudi Arabia · Libya · Morocco"]
     ];
     const sectors = rtl ? [
-      { title: "الصناعات المختلفة", text: "من دخول الخامات إلى خروج المنتج، تتابع الإنتاج والمخزون والتكلفة في مكان واحد.", fields: ["تصنيع الفلاتر", "تصنيع الشوكولاتة", "التصنيع الغذائي", "تصنيع الملابس"], asks: ["كم تكلفة المنتج الحقيقية؟", "هل الخامات تكفي أوامر التشغيل؟", "أين يزيد الهالك؟"], flow: [["▦", "الخامات"], ["⚙", "التشغيل"], ["◉", "الجودة"], ["▤", "المخزن"], ["◈", "التكلفة"]] },
+      { title: "الصناعات المختلفة", text: "من دخول الخامات إلى خروج المنتج، تتابع الإنتاج والمخزون والتكلفة في مكان واحد.", asks: ["كم تكلفة المنتج الحقيقية؟", "هل الخامات تكفي أوامر التشغيل؟", "أين يزيد الهالك؟"], flow: [["▦", "الخامات"], ["⚙", "التشغيل"], ["◉", "الجودة"], ["▤", "المخزن"], ["◈", "التكلفة"]] },
       { title: "البيع والتجارة", text: "اربط البيع بالمخزون والتحصيل، من عرض السعر إلى السداد.", fields: ["التوزيع", "تجارة الجملة", "نقاط البيع"], asks: ["ما الأصناف الراكدة؟", "من تأخر في السداد؟"], flow: [["▣", "عرض سعر"], ["↗", "بيع"], ["▦", "تسليم"], ["◈", "تحصيل"]] },
       { title: "الخدمات", text: "تابع الاتفاق والتنفيذ والفريق والفواتير في دورة واحدة.", asks: ["ما الذي نُفّذ ولم يُفوتر؟", "هل الفريق محمّل فوق طاقته؟", "أي مشروع تجاوز ميزانيته؟", "متى ينتهي كل عقد؟"], flow: [["▣", "اتفاق"], ["⌑", "تنفيذ"], ["◈", "فاتورة"], ["⌁", "متابعة"]] }
     ] : [
-      { title: "Manufacturing industries", text: "From raw materials to finished products, follow production, stock and cost in one place.", fields: ["Filter manufacturing", "Chocolate manufacturing", "Food manufacturing", "Clothing manufacturing"], asks: ["What does each product really cost?", "Is there enough material for our work orders?", "Where is scrap increasing?"], flow: [["▦", "Materials"], ["⚙", "Production"], ["◉", "Quality"], ["▤", "Stock"], ["◈", "Cost"]] },
+      { title: "Manufacturing industries", text: "From raw materials to finished products, follow production, stock and cost in one place.", asks: ["What does each product really cost?", "Is there enough material for our work orders?", "Where is scrap increasing?"], flow: [["▦", "Materials"], ["⚙", "Production"], ["◉", "Quality"], ["▤", "Stock"], ["◈", "Cost"]] },
       { title: "Sales and trading", text: "Connect sales with stock and collections, from quotation to payment.", fields: ["Distribution", "Wholesale", "Point of sale"], asks: ["Which items are not moving?", "Who is late to pay?"], flow: [["▣", "Quote"], ["↗", "Sale"], ["▦", "Delivery"], ["◈", "Payment"]] },
       { title: "Services", text: "Follow agreements, delivery, teams and billing in one cycle.", asks: ["What is done but not yet billed?", "Is the team overloaded?", "Which project is over budget?", "When does each contract end?"], flow: [["▣", "Agreement"], ["⌑", "Delivery"], ["◈", "Invoice"], ["⌁", "Follow-up"]] }
     ];
@@ -1309,7 +1309,7 @@
       description = rtl ? "روتي بوت ووكيل ذكاء اصطناعي داخل ERPNext: يرد من بيانات شركتك، ويجهّز المسودات بموافقتك، ويقترح القرارات ببحوث العمليات (OR)." : "Rooty is a chatbot and AI agent inside ERPNext. It answers from your data, prepares drafts for your approval and suggests decisions using operations research (OR).";
     } else if (currentSuffix === "about") {
       content = aboutPage(); title = labels.navAbout;
-      description = rtl ? "تعرّف على مؤسس Digital Roots Solutions: خبرة ERP منذ 2019 في تصنيع الأغذية والشوكولاتة والملابس والفلاتر، والتوزيع والجملة ونقاط البيع والخدمات." : "Meet the founder of Digital Roots Solutions: ERP experience since 2019 in food, chocolate, clothing and filter manufacturing, distribution, wholesale, point of sale and services.";
+      description = rtl ? "تعرّف على مؤسس Digital Roots Solutions: خبرة ERP منذ 2019 في الصناعات المختلفة، والتوزيع والجملة ونقاط البيع والخدمات." : "Meet the founder of Digital Roots Solutions: ERP experience since 2019 in manufacturing industries, distribution, wholesale, point of sale and services.";
     } else if (currentSuffix === "privacy") {
       content = privacyPage(); title = labels.privacyTitle; description = labels.privacyIntro;
     } else if (module) {
