@@ -143,9 +143,19 @@ function rateLimited(ip, now = Date.now()) {
   return bucket.count > rateLimit;
 }
 
+// Egypt time as plain text, e.g. "2026-12-01 | 10:47 PM". The separator stops Google Sheets
+// from turning it into a date and swapping day and month in some locales.
+export function sheetTimestamp(date = new Date()) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone: "Africa/Cairo", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", hour12: true
+  }).formatToParts(date).map(({ type, value }) => [type, value]));
+  return `${parts.year}-${parts.month}-${parts.day} | ${parts.hour}:${parts.minute} ${parts.dayPeriod}`;
+}
+
 // Short customer-facing reference; the sheet keeps the full UUID, whose first 6 characters match.
-function publicReference(id, isoTimestamp) {
-  const day = isoTimestamp.slice(0, 10).replaceAll("-", "");
+function publicReference(id, timestamp) {
+  const day = timestamp.slice(0, 10).replaceAll("-", "");
   return `DR-${day}-${id.replaceAll("-", "").slice(0, 6).toUpperCase()}`;
 }
 
@@ -196,7 +206,7 @@ async function forwardToSheets(request, response, body) {
   const payload = {
     ...body,
     submissionId: key,
-    timestamp: new Date().toISOString(),
+    timestamp: sheetTimestamp(),
     hookToken
   };
   try {
@@ -344,8 +354,9 @@ export function createAppServer() {
       response.end(robots);
       return;
     }
-    if (request.method === "GET" && url.pathname === "/") {
-      response.writeHead(302, { Location: "/ar/", "Cache-Control": "no-store" });
+    if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/") {
+      // Keep the query string: ad links carry utm_* and click identifiers.
+      response.writeHead(302, { Location: `/ar/${url.search}`, "Cache-Control": "no-store" });
       response.end();
       return;
     }

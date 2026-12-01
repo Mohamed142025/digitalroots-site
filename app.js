@@ -25,8 +25,8 @@
     try { window.gtag?.("event", gaEvents[event]); } catch {}
   };
   const whatsappHref = `https://wa.me/201551533177?text=${encodeURIComponent(rtl
-    ? "مرحبًا، أود معرفة المزيد عن حلول ERPNext وطلب استشارة."
-    : "Hello, I would like to learn more about your ERPNext solutions and request a consultation.")}`;
+    ? "مرحبًا، أود معرفة المزيد عن حلول ERPNext وحجز ديمو."
+    : "Hello, I would like to learn more about your ERPNext solutions and book a demo.")}`;
   const facebookHref = "https://www.facebook.com/profile.php?id=61584516176930";
   const serviceBase = rtl ? "الخدمات" : "Services";
   const moduleBase = rtl ? "وحدات ERPNext" : "ERPNext modules";
@@ -39,17 +39,17 @@
   const labels = {
     ar: {
       navHome: "الرئيسية", navServices: "الخدمات", navModules: "الوحدات", navContact: "اتصل بنا",
-      navDemo: "اطلب عرضًا توضيحيًا", explore: "استكشف الحلول", servicesTitle: "خدماتنا",
+      navDemo: "احجز ديمو", navAbout: "من نحن", navRooty: "روتي AI", explore: "استكشف الحلول", servicesTitle: "خدماتنا",
       modulesTitle: "وحدات ERPNext", homeEyebrow: "حلول أعمال تنمو معك",
-      homeTitle: "اجعل عملياتك تعمل معًا.", homeLead: "نصمم وننفذ حلول ERPNext حول واقع أعمالك—من أول عملية وحتى رؤية أوضح للإدارة.",
-      heroLines: ["عملياتك كلها", "تنمو من", "جذر واحد."], heroShimmer: 2,
-      heroLeadLive: "نزرع ERPNext في قلب طريقة عملك الحقيقية؛ فتلتقي المبيعات والمخزون والمالية والفرق في نظام واحد حيّ—من أول معاملة حتى أوضح قرار.",
+      homeTitle: "نظام ERP واحد لإدارة شركتك", homeLead: "نصمم وننفذ حلول ERPNext حول واقع أعمالك—من أول عملية وحتى رؤية أوضح للإدارة.",
+      heroLines: ["نظام واحد يدير", "شركتك كلها."], heroShimmer: 1,
+      heroLeadLive: "ننفّذ نظام ERPNext ونطوّره حسب طريقة عملك: المبيعات والمشتريات والمخازن والتصنيع والحسابات والموارد البشرية في مكان واحد، وندرّب فريقك على استخدامه.",
       heroPills: ["عربي أولًا", "نطاق واضح بلا مفاجآت", "تدريب حسب كل دور"], scrollCue: "اعرف المزيد",
       bentoEyebrow: "أربع عشرة وحدة، نظام واحد", bentoTitle: "كل جزء من شركتك له جذر هنا.", bentoLead: "اختر المجال الذي يؤلمك اليوم، وشاهد كيف يتصل بباقي العمل.",
       whyEyebrow: "لماذا نحن؟", whyTitle: "نبني أنظمة يحبها من يستخدمها.", whyLead: "لا قوالب جاهزة ولا وعود مبالغ فيها—بل طريقة عمل واضحة من اليوم الأول.",
       principles: [["نبدأ من الواقع", "نجلس مع فرقك ونرسم سير العمل الفعلي قبل أي إعداد أو تطوير."], ["نطاق بلا مفاجآت", "نفصل بوضوح بين ما يقدمه ERPNext قياسيًا وما يحتاج إعدادًا أو تطويرًا مخصصًا."], ["عربي أولًا", "محتوى وتدريب ودعم بالعربية والإنجليزية، بلغة يفهمها فريقك."], ["تبنٍّ حقيقي", "تدريب حسب الدور بسيناريوهات من عملك، حتى يصبح النظام عادة يومية."]],
       statLabels: ["وحدة ERPNext مشروحة", "خدمات مترابطة", "لغتان بالكامل"],
-      homeCta: "ناقش احتياجاتك", modulesCta: "استكشف الوحدات", servicesCta: "كيف نساعدك",
+      homeCta: "احجز ديمو", modulesCta: "استكشف الوحدات", servicesCta: "كيف نساعدك",
       homeKicker: "Digital Roots Solutions", homeProof: "عمليات مترابطة. قرارات أوضح. فرق أكثر تمكّنًا.",
       journeysEyebrow: "من واقع التشغيل", journeysTitle: "ابدأ من سير العمل الذي تريد تحسينه.", journeysLead: "استكشف أمثلة عملية تربط التحدي اليومي بوحدات ERPNext ذات الصلة، ثم تعرّف على نطاق كل وحدة قبل اتخاذ القرار.", journeysScope: "أمثلة توضيحية؛ يعتمد توفر الخطوات على الإصدار والتطبيقات المثبتة والإعداد.", journeyModules: "الوحدات المرتبطة",
       sectionModules: "من المالية إلى أرض التشغيل", sectionServices: "من التخطيط إلى الدعم",
@@ -64,38 +64,38 @@
       faqTitle: "أسئلة شائعة", screenshotTitle: "لقطة من واجهة ERPNext",
       screenshotNote: "لقطة من نظام ERPNext فعلي، وليست تصميمًا تسويقيًا.",
       demoTitle: "لنبدأ من دورة عملك الفعلية.", demoLead: "شاركنا التحدي؛ ونناقش ملاءمة ERPNext والخطوات التالية دون افتراضات.",
-      demoButton: "اطلب استشارة", close: "إغلاق", themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح",
+      demoButton: "احجز ديمو", close: "إغلاق", themeDark: "الوضع الداكن", themeLight: "الوضع الفاتح",
       language: "English", menuOpen: "فتح القائمة", menuClose: "إغلاق القائمة",
       footerLead: "جذور رقمية لعمليات أعمال مترابطة.", footerContact: "تواصل معنا",
       fieldRequired: "هذا الحقل مطلوب.", invalidEmail: "أدخل بريدًا إلكترونيًا صحيحًا.",
       selectOne: "اختر خيارًا واحدًا على الأقل.", consentRequired: "يجب الموافقة لمتابعة الإرسال.",
-      sendRequest: "إرسال طلب العرض", sending: "جارٍ إرسال طلبك…", successTitle: "وصلنا طلبك.",
+      sendRequest: "احجز الديمو", sending: "جارٍ إرسال طلبك…", successTitle: "وصلنا طلبك.",
       successBody: "تم تأكيد الإرسال.", errorTitle: "لم يتم إرسال الطلب.",
       errorBody: "تعذّر الاتصال الآن. بقيت بياناتك في النموذج؛ حاول مرة أخرى أو تواصل عبر واتساب.",
       privacy: "سياسة الخصوصية", officialDisclaimer: "تختلف الميزات حسب إصدار ERPNext/Frappe HR والتطبيقات المثبتة والبلد والإعداد. نتحقق من المتطلبات قبل اعتماد التصميم.",
-      noPage: "الصفحة غير موجودة", backHome: "العودة للرئيسية", demoPageTitle: "اطلب عرضًا توضيحيًا",
+      noPage: "الصفحة غير موجودة", backHome: "العودة للرئيسية", demoPageTitle: "احجز ديمو",
       demoPageIntro: "اترك اسمك ورقمك فقط، وسنتواصل معك لترتيب عرض توضيحي مجاني لـ ERPNext حول طريقة عملك.",
       serviceWorkflow: "كيف ننفذ العمل", servicesIntro: "عشر خدمات مترابطة لدعم قرار التنفيذ والتشغيل—بوضوح حول ما هو قياسي وما يتطلب تطويرًا.",
       modulesIntro: "أربع عشرة صفحة مستقلة تشرح دور الوحدة وسير العمل والاستخدام الواقعي. التوفر يتبع الإصدار والتطبيق والإعداد.",
-      privacyTitle: "الخصوصية وحماية البيانات", privacyIntro: "نجمع بيانات نموذج طلب العرض حتى نتمكن من فهم احتياجك والرد عليك.",
+      privacyTitle: "الخصوصية وحماية البيانات", privacyIntro: "نجمع البيانات التي ترسلها عبر نماذج الموقع حتى نتمكن من فهم احتياجك والرد عليك.",
       pwa: "تطبيق ويب تقدمي", native: "وظائف أساسية", config: "إعداد مدعوم", custom: "تطوير مخصص",
-      privacyPara: "لا تُرسل بيانات النموذج إلا بعد موافقتك، وتُحفظ في سجل خاص لا يطّلع عليه إلا فريقنا المسؤول عن الرد. لا تضع بيانات سرية في النموذج. ونستخدم Meta Pixel لقياس أداء إعلاناتنا على فيسبوك وإنستجرام وتحسينها، وقد نعرض من خلاله إعلانات لمن زاروا الموقع. يسجّل زيارة الصفحات والضغط على واتساب أو الاتصال وإرسال النموذج، وتصل معه إلى Meta بيانات تقنية مثل عنوان IP ونوع المتصفح ورابط الصفحة ومعرّفات الكوكيز. ولا نرسل عبره اسمك أو رقمك أو محتوى طلبك. ونستخدم Google Analytics لفهم استخدام الموقع: يسجّل الصفحات التي تزورها ومصدر الزيارة وتفاعلك مع الصفحة، مثل التمرير والضغط على الروابط الخارجية وواتساب والاتصال ونجاح إرسال النموذج، ويستخدم الكوكيز وبيانات تقنية مثل نوع الجهاز والمتصفح والموقع الجغرافي التقريبي. ولا نرسل إليه اسمك أو رقمك أو محتوى طلبك.",
+      privacyPara: "لا تُرسل بيانات النموذج إلا بعد موافقتك، وتُحفظ في سجل خاص لا يطّلع عليه إلا فريقنا المسؤول عن الرد. لا تضع بيانات سرية في النموذج. وإذا وصلت إلينا من إعلان أو موقع آخر، نحفظ على جهازك مصدر الزيارة، مثل اسم الحملة أو الموقع الذي جئت منه وأول صفحة زرتها، ولا نستخدمه بعد 30 يومًا. ولا نسجله مع بياناتك إلا إذا أرسلت النموذج. ونستخدم Meta Pixel لقياس أداء إعلاناتنا على فيسبوك وإنستجرام وتحسينها، وقد نعرض من خلاله إعلانات لمن زاروا الموقع. يسجّل زيارة الصفحات والضغط على واتساب أو الاتصال وإرسال النموذج، وتصل معه إلى Meta بيانات تقنية مثل عنوان IP ونوع المتصفح ورابط الصفحة ومعرّفات الكوكيز. ولا نرسل عبره اسمك أو رقمك أو محتوى طلبك. ونستخدم Google Analytics لفهم استخدام الموقع: يسجّل الصفحات التي تزورها ومصدر الزيارة وتفاعلك مع الصفحة، مثل التمرير والضغط على الروابط الخارجية وواتساب والاتصال ونجاح إرسال النموذج، ويستخدم الكوكيز وبيانات تقنية مثل نوع الجهاز والمتصفح والموقع الجغرافي التقريبي. ولا نرسل إليه اسمك أو رقمك أو محتوى طلبك.",
       privacyRetention: "نحتفظ ببيانات طلبك للتواصل معك بخصوصه فقط، ويمكنك طلب حذفها في أي وقت عبر الهاتف أو واتساب.",
       privacyContact: "للاستفسار عن معالجة الطلب استخدم رقم الهاتف أو واتساب المقدمين."
     },
     en: {
       navHome: "Home", navServices: "Services", navModules: "Modules", navContact: "Contact",
-      navDemo: "Request a demo", explore: "Explore solutions", servicesTitle: "Our services",
+      navDemo: "Book a demo", navAbout: "About", navRooty: "Rooty AI", explore: "Explore solutions", servicesTitle: "Our services",
       modulesTitle: "ERPNext modules", homeEyebrow: "Business systems that grow with you",
-      homeTitle: "Make your operations work together.", homeLead: "We shape and implement ERPNext around the way your business runs—from the first transaction to clearer management insight.",
-      heroLines: ["Every operation,", "growing from", "one root."], heroShimmer: 2,
-      heroLeadLive: "We plant ERPNext at the heart of how your business really works—so sales, stock, finance and people meet in one living system, from the first transaction to the clearest decision.",
+      homeTitle: "One ERP system to run your business", homeLead: "We shape and implement ERPNext around the way your business runs—from the first transaction to clearer management insight.",
+      heroLines: ["One system", "to run your", "whole business."], heroShimmer: 2,
+      heroLeadLive: "We implement and tailor ERPNext to the way you work: sales, purchasing, stock, manufacturing, accounting and HR in one place, and we train your team to use it.",
       heroPills: ["Arabic-first", "Clear scope, no surprises", "Role-based training"], scrollCue: "Learn more",
       bentoEyebrow: "Fourteen modules, one system", bentoTitle: "Every part of your company has a root here.", bentoLead: "Pick the area that hurts today and see how it connects to the rest of the business.",
       whyEyebrow: "Why Digital Roots?", whyTitle: "We build systems people actually enjoy using.", whyLead: "No one-size templates, no inflated promises—just a clear way of working from day one.",
       principles: [["Start from reality", "We sit with your teams and map the real workflow before any configuration or code."], ["Scope without surprises", "We separate standard ERPNext from configuration and custom development—clearly."], ["Arabic-first", "Content, training and support in Arabic and English, in your team's language."], ["Real adoption", "Role-based training with scenarios from your own work, until the system becomes a habit."]],
       statLabels: ["ERPNext modules explained", "Connected services", "Languages, end to end"],
-      homeCta: "Discuss your requirements", modulesCta: "Explore modules", servicesCta: "How we can help",
+      homeCta: "Book a demo", modulesCta: "Explore modules", servicesCta: "How we can help",
       homeKicker: "Digital Roots Solutions", homeProof: "Connected operations. Clearer decisions. More capable teams.",
       journeysEyebrow: "Grounded in real operations", journeysTitle: "Start with the workflow you want to improve.", journeysLead: "Explore practical paths from a day-to-day challenge to the related ERPNext modules, then review each module's scope before deciding.", journeysScope: "Illustrative workflows; availability depends on the release, installed apps and configuration.", journeyModules: "Related modules",
       sectionModules: "From finance to the shop floor", sectionServices: "From discovery to ongoing support",
@@ -110,22 +110,22 @@
       faqTitle: "Frequently asked questions", screenshotTitle: "ERPNext interface screenshot",
       screenshotNote: "Screenshot from a live ERPNext system, not a marketing mock-up.",
       demoTitle: "Start with the workflow you need to improve.", demoLead: "Tell us about the challenge. We can discuss fit and next steps without assumptions.",
-      demoButton: "Request a consultation", close: "Close", themeDark: "Dark theme", themeLight: "Light theme",
+      demoButton: "Book a demo", close: "Close", themeDark: "Dark theme", themeLight: "Light theme",
       language: "العربية", menuOpen: "Open menu", menuClose: "Close menu",
       footerLead: "Digital roots for connected business operations.", footerContact: "Get in touch",
       fieldRequired: "This field is required.", invalidEmail: "Enter a valid email address.",
       selectOne: "Choose at least one option.", consentRequired: "Consent is required to continue.",
-      sendRequest: "Send demo request", sending: "Sending your request…", successTitle: "Your request is confirmed.",
+      sendRequest: "Book my demo", sending: "Sending your request…", successTitle: "Your request is confirmed.",
       successBody: "We received your submission.", errorTitle: "Your request was not sent.",
       errorBody: "We could not connect just now. Your answers are still here—try again or contact us on WhatsApp.",
       privacy: "Privacy policy", officialDisclaimer: "Features vary by ERPNext/Frappe HR release, installed apps, country and configuration. We verify requirements before finalising a design.",
-      noPage: "Page not found", backHome: "Return home", demoPageTitle: "Request a demo",
+      noPage: "Page not found", backHome: "Return home", demoPageTitle: "Book a demo",
       demoPageIntro: "Just leave your name and number and we will get in touch to arrange a free ERPNext demo around the way you work.",
       serviceWorkflow: "How we deliver", servicesIntro: "Ten connected services to support implementation and operations—with a clear distinction between standard features and custom work.",
       modulesIntro: "Fourteen dedicated pages explain the module, workflows and practical use. Availability depends on release, app and configuration.",
-      privacyTitle: "Privacy and data handling", privacyIntro: "We collect demo-request details so we can understand your needs and respond.",
+      privacyTitle: "Privacy and data handling", privacyIntro: "We collect the details you send through our forms so we can understand your needs and respond.",
       pwa: "Progressive web app", native: "Core functionality", config: "Supported configuration", custom: "Custom development",
-      privacyPara: "Your form data is sent only after you consent and is kept in a private record that only our response team can access. Do not include confidential data. We use the Meta Pixel to measure and improve our Facebook and Instagram ads, and may use it to show ads to people who visited this site. It records page visits, WhatsApp or call clicks and form submissions, and Meta also receives technical data such as your IP address, browser type, page address and cookie identifiers. We do not send your name, number or request details through it. We use Google Analytics to understand how the site is used: it records the pages you visit, where your visit came from and how you interact with the page, such as scrolling, clicks on external links, WhatsApp or call links, and successful form submissions. It uses cookies and technical data such as device and browser type and approximate location. We do not send it your name, number or request details.",
+      privacyPara: "Your form data is sent only after you consent and is kept in a private record that only our response team can access. Do not include confidential data. If you reach us from an ad or another site, we save the source of your visit on your device, such as the campaign name or referring site and the first page you visited, and do not use it after 30 days. We record it with your details only if you submit a form. We use the Meta Pixel to measure and improve our Facebook and Instagram ads, and may use it to show ads to people who visited this site. It records page visits, WhatsApp or call clicks and form submissions, and Meta also receives technical data such as your IP address, browser type, page address and cookie identifiers. We do not send your name, number or request details through it. We use Google Analytics to understand how the site is used: it records the pages you visit, where your visit came from and how you interact with the page, such as scrolling, clicks on external links, WhatsApp or call links, and successful form submissions. It uses cookies and technical data such as device and browser type and approximate location. We do not send it your name, number or request details.",
       privacyRetention: "We keep your request only to contact you about it, and you can ask us to delete it at any time by phone or WhatsApp.",
       privacyContact: "For questions about a submission, use the supplied telephone or WhatsApp number."
     }
@@ -149,7 +149,7 @@
     ["laptop", "أربط المبيعات بالمخزون بالمالية… بهدوء ⌨️"],
     ["meditate", "نطاق واضح = راحة بال. خذ نفسًا 🧘"],
     ["throw", "تم الإطلاق! احتفال صغير 🎉"],
-    ["run", "يلا بنا؟ اطلب عرضًا توضيحيًا 🚀"]
+    ["run", "يلا بنا؟ احجز ديمو 🚀"]
   ] : [
     ["wave", "Hi! I'm Rooty 👋 your company's digital root."],
     ["think", "I have an idea… let's start from your real workflow 💡"],
@@ -157,7 +157,7 @@
     ["laptop", "Linking sales, stock and finance… calmly ⌨️"],
     ["meditate", "Clear scope = peace of mind. Breathe 🧘"],
     ["throw", "Go-live! Time for a tiny celebration 🎉"],
-    ["run", "Shall we? Request a demo 🚀"]
+    ["run", "Shall we? Book a demo 🚀"]
   ];
   const servicePoses = {
     implementation: "welcome", customization: "wrench", migration: "cubes", integration: "laptop", deployment: "shield",
@@ -237,6 +237,8 @@
           <a href="${localPath()}" ${!currentSuffix ? 'aria-current="page"' : ""}>${labels.navHome}</a>
           <a href="${localPath("services")}" ${route[0] === "services" ? 'aria-current="page"' : ""}>${labels.navServices}</a>
           <a href="${localPath("erpnext-modules")}" ${route[0] === "erpnext-modules" ? 'aria-current="page"' : ""}>${labels.navModules}</a>
+          <a href="${localPath("rooty")}" ${route[0] === "rooty" ? 'aria-current="page"' : ""}>${labels.navRooty}</a>
+          <a href="${localPath("about")}" ${route[0] === "about" ? 'aria-current="page"' : ""}>${labels.navAbout}</a>
           <a href="${localPath("request-demo")}" ${route[0] === "request-demo" ? 'aria-current="page"' : ""}>${labels.navContact}</a>
         </div>
         <a class="header-cta" href="${localPath("request-demo")}"><span class="cta-spark" aria-hidden="true"></span>${labels.navDemo}</a>
@@ -267,6 +269,8 @@
         <li><a href="${phoneHref}" dir="ltr">${rtl ? "" : "Phone: "}01001935187</a></li>
         <li><a href="${whatsappHref}" target="_blank" rel="noopener noreferrer">WhatsApp: <span dir="ltr">01551533177</span></a></li>
         <li><a href="${facebookHref}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="${localPath("rooty")}">${labels.navRooty}</a></li>
+        <li><a href="${localPath("about")}">${labels.navAbout}</a></li>
         <li><a href="${localPath("privacy")}">${labels.privacy}</a></li>
       </ul></div>
     </div><p class="footer-word" aria-hidden="true">Digital Roots</p><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(data.brand)}</span><span>${esc(labels.officialDisclaimer)}</span></div></footer>
@@ -325,7 +329,7 @@
       <div class="orbit orbit-3" aria-hidden="true"></div>
       <div class="world-core">${brandMark}</div>
       <div class="world-card world-code" aria-hidden="true"><div class="bar" style="--i:0"><i></i><i></i><i></i><b>● LIVE</b></div>${code.map((line, i) => `<div style="--i:${i + 1}"><span class="k">${line[0]}</span><span class="p">: </span><span class="s">"${line[1]}"</span></div>`).join("")}</div>
-      <button class="rooty-hero" type="button" aria-label="${rtl ? "روتي، تميمة Digital Roots — اضغط ليتكلم" : "Rooty, the Digital Roots mascot — click to chat"}"><span class="rooty-bubble" aria-live="polite">${esc(rootyLines[0][1])}</span>${rooty("wave", "rooty-hero-img", true)}<span class="rooty-shadow" aria-hidden="true"></span></button>
+      <button class="rooty-hero" type="button" aria-label="${rtl ? "روتي، تميمة Digital Roots — اضغط لتغيير جملته" : "Rooty, the Digital Roots mascot — click for another line"}"><span class="rooty-bubble" aria-live="polite">${esc(rootyLines[0][1])}</span>${rooty("wave", "rooty-hero-img", true)}<span class="rooty-shadow" aria-hidden="true"></span></button>
       <figure class="world-card world-shot"><img src="/System/Screenshot%202026-10-13%20003035.png" alt="${rtl ? "الشاشة الرئيسية في ERPNext: أقسام الشركة كلها في مكان واحد" : "ERPNext home screen: every department in one place"}" fetchpriority="high"><figcaption><i></i>${rtl ? "أقسام شركتك كلها في شاشة واحدة" : "Every department on one screen"}</figcaption></figure>
     </div>`;
   }
@@ -387,6 +391,8 @@
       </section>
       ${marquee()}
       <section class="section journey-section" id="journeys">${rooty("think", "rooty-deco rooty-think")}${sectionIntro(labels.journeysEyebrow, labels.journeysTitle, labels.journeysLead)}<div class="journey-grid">${data.homeJourneys.map(journeyCard).join("")}</div><p class="journey-scope">${esc(labels.journeysScope)}</p></section>
+      ${callbackSection()}
+      ${rootyTeaser()}
       <section class="section section-modules">${rooty("cubes", "rooty-deco rooty-cubes")}${sectionIntro(labels.bentoEyebrow, labels.bentoTitle, labels.bentoLead)}<div class="bento">${data.modules.map(moduleCard).join("")}</div></section>
       <section class="section principles">${rooty("meditate", "rooty-deco rooty-meditate")}${sectionIntro(labels.whyEyebrow, labels.whyTitle, labels.whyLead, true)}<div class="principle-grid">${labels.principles.map((p, i) => `<article class="principle spot" data-tilt><span class="principle-blob" style="--pc:${hues[i]}">${iconSvg(principleIcons[i])}</span><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></article>`).join("")}</div>
         <div class="stats-row">${stats.map((n, i) => `<div class="stat"><b data-count="${n}">${n}</b><span>${esc(labels.statLabels[i])}</span></div>`).join("")}</div></section>
@@ -508,7 +514,7 @@
         <div class="form-aside">
           ${rooty("wave2", "rooty-form")}
           <p class="eyebrow">${rtl ? "أقل من دقيقة" : "Under a minute"}</p>
-          <h1>${rtl ? "اطلب عرضًا توضيحيًا مجانيًا" : "Request a free demo"}</h1>
+          <h1>${rtl ? "احجز ديمو مجاني" : "Book a free demo"}</h1>
           <p>${rtl ? "اترك اسمك ورقمك فقط، وسنتواصل معك لنفهم احتياجك ونرتب العرض في الوقت المناسب لك." : "Just leave your name and number—we'll get in touch to understand your needs and schedule a demo that suits you."}</p>
           <ol class="demo-steps">
             <li><b>1</b><span>${rtl ? "ترسل بياناتك" : "You send your details"}</span></li>
@@ -538,6 +544,117 @@
           <button class="button button-primary submit-button" type="submit"><span class="submit-label">${labels.sendRequest}</span><span class="submit-spinner" aria-hidden="true"></span></button>
         </form>
       </section></main>`;
+  }
+  // Short "call me back" form on the home page. It shares submitDemoForm with the demo page,
+  // so only one form with id="demo-form" may exist per page.
+  function callbackSection() {
+    return `<section class="section callback-section" id="callback"><div class="callback-card">
+        <div class="callback-copy"><p class="eyebrow">${rtl ? "مكالمة تعارف" : "A quick call"}</p><h2>${rtl ? "سيب رقمك ونكلمك" : "Leave your number, we'll call you"}</h2><p>${rtl ? "اسمك ورقمك فقط. نكلمك لنفهم احتياجك ونجاوب على أسئلتك." : "Just your name and number. We'll call to understand what you need and answer your questions."}</p></div>
+        <form id="demo-form" class="callback-form" data-contact="Phone call" data-form-name="Quick callback" novalidate>
+          <div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+          <div class="callback-fields">
+            ${textInput("name", "text", formText.name, formText.namePh, true, "name")}
+            ${textInput("phone", "tel", rtl ? "رقم الهاتف" : "Phone number", formText.phonePh, true, "tel", "tel")}
+          </div>
+          ${field("consent", `<label class="consent-label"><input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error"><span>${esc(formText.consent)} <a href="${localPath("privacy")}">${labels.privacy}</a>.</span></label>`)}
+          <div id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1"></div>
+          <button class="button button-primary submit-button" type="submit"><span class="submit-label">${rtl ? "كلموني" : "Call me back"}</span><span class="submit-spinner" aria-hidden="true"></span></button>
+        </form>
+      </div></section>`;
+  }
+  // Every claim below matches a feature in the roots_ai app. Do not add savings or accuracy figures.
+  const rootyRoles = rtl ? [
+    ["بوت محادثة", "اسأله بالعربية أو الإنجليزية، ويرد من بيانات شركتك وتقاريرها حسب صلاحياتك."],
+    ["وكيل ذكاء اصطناعي", "يجهّز مسودات مثل الفواتير والأوامر، ويعرضها عليك أولًا، ولا ينفّذها إلا بعد موافقتك."],
+    ["بحوث العمليات (OR)", "يحسب اقتراحات للإنتاج والمخزون والمدفوعات بنماذج رياضية، ويوضح سبب كل اقتراح."]
+  ] : [
+    ["Chatbot", "Ask in Arabic or English. It answers from your company's data and reports, within your permissions."],
+    ["AI agent", "It prepares drafts such as invoices and orders, shows them to you first, and acts only after you confirm."],
+    ["Operations research (OR)", "It uses mathematical models to suggest production, stock and payment decisions, with the reasons behind each one."]
+  ];
+  const rootyIcons = ["lang", "scope", "seed"];
+  function rootyRoleCards() {
+    return `<div class="rooty-roles">${rootyRoles.map(([title, text], i) => `<article class="principle"><span class="principle-blob" style="--pc:${hues[i]}">${iconSvg(rootyIcons[i])}</span><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join("")}</div>`;
+  }
+  function rootyTeaser() {
+    return `<section class="section rooty-teaser"><div class="rooty-teaser-head">${sectionIntro(rtl ? "روتي · Roots AI" : "Rooty · Roots AI", rtl ? "روتي: بوت ووكيل ذكاء اصطناعي داخل ERPNext" : "Rooty: a chatbot and AI agent inside ERPNext", rtl ? "يرد على أسئلتك، ويجهّز المسودات، ويقترح قرارات محسوبة ببحوث العمليات (OR)." : "It answers questions, prepares drafts and suggests decisions calculated with operations research (OR).")}${rooty("laptop", "rooty-teaser-img")}</div>
+      ${rootyRoleCards()}<div class="section-foot">${linkButton(rtl ? "اعرف روتي بيعمل إيه" : "See what Rooty can do", localPath("rooty"))}</div></section>`;
+  }
+  function rootyPage() {
+    const models = rtl ? [
+      ["خطة الإنتاج الأسبوعية", "تختار كميات المنتجات لتعظيم هامش المساهمة حسب المتاح.", "برمجة خطية بأعداد صحيحة · HiGHS"],
+      ["جدولة أوامر الإنتاج", "ترتّب العمليات على محطات العمل لتقليل الأوامر المتأخرة.", "البرمجة بالقيود · OR-Tools CP-SAT"],
+      ["نقل المخزون", "يقترح النقل من مخزن فيه فائض إلى مخزن فيه نقص قبل الشراء.", "مسألة النقل · OR-Tools"],
+      ["مدفوعات الموردين", "يقترح ما يُدفع الآن وما يُؤجل عندما لا تكفي السيولة.", "مسألة الحقيبة · HiGHS"],
+      ["عدد الموظفين المطلوب", "يقدّر عدد موظفي الكاشير والدعم لتقليل انتظار العملاء.", "نظرية الطوابير · Erlang C"],
+      ["توقع السيولة", "يعرض نطاقًا متوقعًا للسيولة خلال 13 أسبوعًا.", "محاكاة Monte Carlo"]
+    ] : [
+      ["Weekly production plan", "Chooses product quantities to maximise contribution margin within what is available.", "Mixed-integer programming · HiGHS"],
+      ["Production scheduling", "Orders operations across workstations to reduce late work orders.", "Constraint programming · OR-Tools CP-SAT"],
+      ["Stock transfers", "Suggests moving stock from a warehouse with excess to one that is short before buying more.", "Transportation problem · OR-Tools"],
+      ["Supplier payments", "Suggests what to pay now and what to move when cash is short.", "Knapsack problem · HiGHS"],
+      ["Staffing levels", "Estimates cashier and support staffing to reduce customer waiting.", "Queueing theory · Erlang C"],
+      ["Cash forecast", "Shows an expected range for cash over the next 13 weeks.", "Monte Carlo simulation"]
+    ];
+    const abilities = rtl
+      ? ["الإجابة من المستندات والتقارير", "شرح الشاشة المفتوحة أمامك", "تجهيز مسودات الفواتير والأوامر وأوامر التشغيل", "استيراد البيانات من Excel وCSV", "قراءة الصور", "التحدث والاستماع"]
+      : ["Answer from documents and reports", "Explain the screen you are on", "Prepare draft invoices, orders and work orders", "Import Excel and CSV data", "Read pictures", "Speak and listen"];
+    const limits = rtl ? [
+      ["صلاحياتك كما هي", "إجابات المحادثة تلتزم بصلاحيات المستخدم في النظام."],
+      ["الموافقة لك", "يعرض التغيير أولًا، ولا ينفّذه إلا بعد تأكيدك. والمستندات الجديدة تُحفظ كمسودات دون اعتماد."],
+      ["الاقتراح ليس ضمانًا", "تعتمد جودة الاقتراحات على بياناتك وإعدادات النظام، والقرار النهائي لفريقك."],
+      ["كيف تُعالج البيانات؟", "تعتمد المحادثة على خدمة ذكاء اصطناعي خارجية تُحدد عند الإعداد. أما توصيات القرارات فتُحسب بقواعد ونماذج رياضية، لا بنموذج لغوي."]
+    ] : [
+      ["Your permissions apply", "Chat answers follow the user's permissions in the system."],
+      ["You approve", "It shows each change first and acts only after you confirm. New documents are saved as drafts and are not submitted."],
+      ["Suggestions, not guarantees", "Their quality depends on your data and setup, and your team makes the final decision."],
+      ["How is data processed?", "Chat uses an external AI service chosen during setup. Decision recommendations are calculated with rules and mathematical models, not a language model."]
+    ];
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.navRooty }])}${heroIntro("Roots AI", rtl ? "روتي: وكيل ذكاء اصطناعي داخل ERPNext" : "Rooty: an AI agent inside ERPNext", rtl ? "بوت يرد من بيانات شركتك، ووكيل يجهّز المسودات، وبحوث عمليات (OR) تساعدك على اتخاذ القرار." : "A chatbot that answers from your company's data, an agent that prepares drafts, and operations research (OR) that supports your decisions.", linkButton(labels.demoButton, localPath("request-demo")), "rooty:laptop", "Rooty · Roots AI")}
+      <section class="section">${sectionIntro(rtl ? "ثلاثة أدوار" : "Three roles", rtl ? "بوت، ووكيل، وبحوث عمليات" : "Chatbot, agent and operations research")}${rootyRoleCards()}</section>
+      <section class="section rooty-tint">${sectionIntro(rtl ? "الوكيل خطوة بخطوة" : "How the agent works", rtl ? "روتي يجهّز، وأنت توافق" : "Rooty prepares, you approve")}${workflow(rtl ? ["تطلب بالعربية أو الإنجليزية", "يقرأ البيانات المسموحة لك", "يعرض المسودة أو التغيير", "تؤكد قبل التنفيذ"] : ["Ask in Arabic or English", "It reads data you can access", "It shows the draft or change", "You confirm before it acts"])}
+        <ul class="rooty-abilities">${abilities.map((text) => `<li>${esc(text)}</li>`).join("")}</ul></section>
+      <section class="section">${sectionIntro(rtl ? "بحوث العمليات · OR" : "Operations research · OR", rtl ? "اقتراحات محسوبة، ليست تخمينًا" : "Calculated suggestions, not guesswork", rtl ? "بحوث العمليات تستخدم الرياضيات لمقارنة البدائل ضمن قيود عملك، مثل الوقت والمواد والسيولة. ومعها أدوات تحليل وتوقع أخرى." : "Operations research uses mathematics to compare options within limits such as time, materials and cash. Rooty pairs it with other analysis and forecasting tools.")}
+        <div class="rooty-models">${models.map(([title, text, method]) => `<article class="principle"><h3>${esc(title)}</h3><p>${esc(text)}</p><small>${esc(method)}</small></article>`).join("")}</div></section>
+      <section class="section rooty-tint">${sectionIntro(rtl ? "بوضوح" : "Good to know", rtl ? "أنت المتحكم" : "You stay in control")}
+        <div class="rooty-limits">${limits.map(([title, text]) => `<article class="principle"><h3>${esc(title)}</h3><p>${esc(text)}</p></article>`).join("")}</div>
+        <p class="about-note">${rtl ? "روتي على هذا الموقع شخصية تعريفية. المساعد نفسه يعمل داخل ERPNext، وتختلف المزايا المتاحة حسب التطبيقات والبيانات والإعداد." : "On this website, Rooty is a mascot. The assistant itself runs inside ERPNext, and available features depend on your apps, data and setup."}</p></section>
+      ${ctaBand("Rooty · Roots AI")}
+    </main>`;
+  }
+  function aboutPage() {
+    const n = (value) => `<bdi dir="ltr">${value}</bdi>`;
+    const stats = rtl ? [
+      ["2019", "بداية العمل في تنفيذ وتطوير مشروعات ERP والتجارة الإلكترونية", ""],
+      ["+20", "مشروعًا في القطاع الطبي", "مصر · ليبيا · المغرب"],
+      ["+25", "مشروعًا منفّذًا في صناعات مختلفة", "مصر · السعودية"],
+      ["+35", "مشروعًا تمت إدارتها في صناعات مختلفة", ""]
+    ] : [
+      ["2019", "Started implementing and developing ERP and e-commerce projects", ""],
+      ["20+", "healthcare projects", "Egypt · Libya · Morocco"],
+      ["25+", "projects implemented across different industries", "Egypt · Saudi Arabia"],
+      ["35+", "projects managed across different industries", ""]
+    ];
+    const trained = rtl
+      ? [["+500", "من التمريض"], ["+250", "طبيب"], ["+220", "متخصص مبيعات"], ["+170", "محاسب"]]
+      : [["500+", "nurses"], ["250+", "doctors"], ["220+", "sales specialists"], ["170+", "accountants"]];
+    const founder = rtl ? "محمد سيد" : "Mohamed Sayed";
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.navAbout }])}
+      <section class="about-hero">
+        <figure class="about-photo"><img src="/assets/team/mohamed-sayed-1000.webp" srcset="/assets/team/mohamed-sayed-560.webp 560w, /assets/team/mohamed-sayed-1000.webp 1000w" sizes="(max-width: 920px) 90vw, 480px" width="1000" height="1250" fetchpriority="high" alt="${rtl ? "محمد سيد، مؤسس Digital Roots Solutions" : "Mohamed Sayed, founder of Digital Roots Solutions"}"></figure>
+        <div class="about-copy"><p class="eyebrow">${labels.navAbout}</p>
+          <h1>${rtl ? "خبرة عملية في أنظمة ERP منذ 2019" : "Hands-on ERP experience since 2019"}</h1>
+          <p class="about-founder"><b>${founder}</b><span>${rtl ? "مؤسس Digital Roots Solutions" : "Founder, Digital Roots Solutions"}</span></p>
+          <p>${rtl ? "خبرة في تنفيذ وتطوير مشروعات ERP والتجارة الإلكترونية، شملت القطاع الطبي في مصر وليبيا والمغرب، وصناعات مختلفة في مصر والسعودية. من التنفيذ والتطوير إلى إدارة المشروعات وتدريب الفرق على استخدام النظام." : "Experience implementing and developing ERP and e-commerce projects, covering healthcare in Egypt, Libya and Morocco, and a range of industries in Egypt and Saudi Arabia: from implementation and development to managing projects and training teams to use the system."}</p>
+          <div class="hero-actions">${linkButton(labels.demoButton, localPath("request-demo"))}</div></div>
+      </section>
+      <section class="section about-numbers">${sectionIntro(rtl ? "الخبرة بالأرقام" : "Experience in numbers", rtl ? "مشروعات في أكثر من قطاع ودولة" : "Projects across sectors and countries")}
+        <div class="about-stats">${stats.map(([value, text, place]) => `<article class="stat about-stat"><b>${n(value)}</b><span>${esc(text)}</span>${place ? `<small>${esc(place)}</small>` : ""}</article>`).join("")}</div></section>
+      <section class="section about-training">${sectionIntro(rtl ? "تدريب الفرق" : "Team training", rtl ? "أكثر من 1,140 متدرب" : "More than 1,140 people trained", rtl ? "تدريب لكل فريق حسب دوره وشغله اليومي على النظام." : "Training for each team based on its role and daily work in the system.", true)}
+        <div class="about-trained">${trained.map(([value, text]) => `<article class="principle"><b>${n(value)}</b><span>${esc(text)}</span></article>`).join("")}</div>
+        <p class="about-note">${rtl ? "الأرقام تمثل الخبرة المهنية للمؤسس منذ 2019." : "Figures represent the founder's professional experience since 2019."}</p></section>
+      ${ctaBand(labels.homeKicker)}
+    </main>`;
   }
   function privacyPage() {
     return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.privacy }])}${heroIntro(labels.privacy, labels.privacyTitle, labels.privacyIntro)}<article class="privacy-content"><h2>${rtl ? "ما الذي نجمعه؟" : "What do we collect?"}</h2><p>${labels.privacyPara}</p><h2>${rtl ? "الوصول والاحتفاظ" : "Access and retention"}</h2><p>${labels.privacyRetention}</p><h2>${rtl ? "الاستفسارات" : "Questions"}</h2><p>${labels.privacyContact}</p><p><a href="${phoneHref}">01001935187</a> · <a href="${whatsappHref}" target="_blank" rel="noopener noreferrer">WhatsApp 01551533177</a></p><p class="disclaimer">${esc(labels.officialDisclaimer)}</p></article></main>`;
@@ -594,7 +711,46 @@
       sameAs: [facebookHref]
     });
   }
+  // Where the visitor came from: the latest tagged link (utm_*), otherwise the first external
+  // site. Kept on the device, ignored after 30 days, and sent only with a submitted form.
+  // Click identifiers such as fbclid are never stored.
+  const sourceKey = "drs-source";
+  const sourceMaxAge = 30 * 24 * 60 * 60 * 1000;
+  const sourceFields = [["utm_source", "Source"], ["utm_medium", "Medium"], ["utm_campaign", "Campaign"], ["utm_content", "Ad"], ["utm_term", "Term"]];
+  const cleanSource = (text) => String(text || "").replace(/[^\p{L}\p{M}\p{N} _.+/-]/gu, " ").replace(/\s+/g, " ").trim().slice(0, 100);
+  function readSource() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(sourceKey));
+      if (saved && Date.now() - saved.at < sourceMaxAge) return saved;
+      localStorage.removeItem(sourceKey);
+    } catch {}
+    return null;
+  }
+  function captureSource() {
+    try {
+      const query = new URLSearchParams(location.search);
+      const found = {};
+      for (const [param, label] of sourceFields) {
+        const text = cleanSource(query.get(param));
+        if (text) found[label] = text;
+      }
+      if (!Object.keys(found).length) {
+        if (readSource() || !document.referrer) return;
+        const host = new URL(document.referrer).hostname;
+        if (!host || host === location.hostname) return;
+        found.Referrer = cleanSource(host);
+      }
+      found["Landing page"] = cleanSource(location.pathname);
+      localStorage.setItem(sourceKey, JSON.stringify({ at: Date.now(), found }));
+    } catch {}
+  }
+  function sourceNotes(formName) {
+    const found = readSource()?.found || { Source: "Direct or unknown" };
+    return [["Form", formName], ...Object.entries(found)]
+      .map(([label, text]) => `${cleanSource(label)}: ${cleanSource(text)}`).join(" | ").slice(0, 1000);
+  }
   function enhance() {
+    captureSource();
     document.addEventListener("click", (event) => {
       const link = event.target.closest?.('a[href^="https://wa.me/"], a[href^="tel:"]');
       if (link) track("Contact");
@@ -992,8 +1148,9 @@
     const form = event.currentTarget;
     const status = document.getElementById("form-status");
     const button = form.querySelector(".submit-button");
+    const idleLabel = button.querySelector(".submit-label").textContent;
     const value = (name) => String(form.elements.namedItem(name)?.value || "").trim();
-    const contact = form.querySelector('input[name="contact"]:checked')?.value || "WhatsApp";
+    const contact = form.querySelector('input[name="contact"]:checked')?.value || form.dataset.contact || "WhatsApp";
     for (const name of ["name", "phone", "email", "consent"]) setError(name, "");
     status.textContent = "";
     status.className = "form-status";
@@ -1022,7 +1179,7 @@
       challenge: value("message"),
       contactPreference: contact,
       preferredLanguage: rtl ? "Arabic" : "English",
-      notes: "",
+      notes: sourceNotes(form.dataset.formName || "Demo page"),
       privacyConsent: true
     };
     const payloadSignature = JSON.stringify(payload);
@@ -1050,7 +1207,8 @@
       track("Lead");
       status.innerHTML = `${rooty("throw", "rooty-success")}<strong>${esc(labels.successTitle)}</strong> ${esc(labels.successBody)}${result.reference ? `<span class="submission-id">${rtl ? "رقم الطلب" : "Reference"}: ${esc(result.reference)}</span>` : ""}`;
       form.reset();
-      form.querySelector(".email-reveal").hidden = true;
+      const emailField = form.querySelector(".email-reveal");
+      if (emailField) emailField.hidden = true;
       const box = button.getBoundingClientRect();
       burst(box.left + box.width / 2, box.top, 30);
       sound.play("party");
@@ -1063,7 +1221,7 @@
     } finally {
       button.disabled = false;
       button.classList.remove("is-loading");
-      button.querySelector(".submit-label").textContent = labels.sendRequest;
+      button.querySelector(".submit-label").textContent = idleLabel;
     }
   }
   function render() {
@@ -1080,6 +1238,12 @@
       content = servicesIndex(); title = labels.servicesTitle; description = labels.servicesIntro;
     } else if (currentSuffix === "request-demo") {
       content = demoPage(); title = labels.demoPageTitle; description = labels.demoPageIntro;
+    } else if (currentSuffix === "rooty") {
+      content = rootyPage(); title = rtl ? "روتي: وكيل ذكاء اصطناعي داخل ERPNext" : "Rooty: an AI agent inside ERPNext";
+      description = rtl ? "روتي بوت ووكيل ذكاء اصطناعي داخل ERPNext: يرد من بيانات شركتك، ويجهّز المسودات بموافقتك، ويقترح القرارات ببحوث العمليات (OR)." : "Rooty is a chatbot and AI agent inside ERPNext. It answers from your data, prepares drafts for your approval and suggests decisions using operations research (OR).";
+    } else if (currentSuffix === "about") {
+      content = aboutPage(); title = labels.navAbout;
+      description = rtl ? "تعرّف على مؤسس Digital Roots Solutions: خبرة منذ 2019 في تنفيذ وتطوير مشروعات ERP للقطاع الطبي وصناعات مختلفة في مصر ودول عربية." : "Meet the founder of Digital Roots Solutions: ERP implementation and development since 2019 in healthcare and other industries across Egypt and the region.";
     } else if (currentSuffix === "privacy") {
       content = privacyPage(); title = labels.privacyTitle; description = labels.privacyIntro;
     } else if (module) {

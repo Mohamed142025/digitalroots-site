@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createAppServer, validateDemoRequest } from "../server.mjs";
+import { createAppServer, sheetTimestamp, validateDemoRequest } from "../server.mjs";
 
 const validRequest = {
   fullName: "Amina Hassan",
@@ -155,4 +155,28 @@ test("never serves repository internals", async (t) => {
   }
   assert.equal((await fetch(`${origin}/styles.css`)).status, 200);
   assert.equal((await fetch(`${origin}/System/Screenshot%202026-10-13%20003019.png`)).status, 200);
+});
+
+test("keeps campaign parameters on the root redirect and serves the about page", async (t) => {
+  const origin = await withServer(t);
+  const root = await fetch(`${origin}/?utm_source=facebook&fbclid=abc`, { redirect: "manual" });
+  assert.equal(root.headers.get("location"), "/ar/?utm_source=facebook&fbclid=abc");
+  for (const lang of ["ar", "en"]) {
+    const about = await fetch(`${origin}/${lang}/about/`);
+    assert.equal(about.status, 200);
+    assert.match(await about.text(), /mohamed-sayed-1000\.webp/);
+  }
+  assert.equal((await fetch(`${origin}/assets/team/mohamed-sayed-1000.webp`)).status, 200);
+});
+
+test("writes sheet times in Egypt time, including summer time and the next day", () => {
+  assert.equal(sheetTimestamp(new Date("2026-12-01T20:47:49.537Z")), "2026-12-01 | 10:47 PM");
+  assert.equal(sheetTimestamp(new Date("2026-12-01T22:05:00Z")), "2026-12-02 | 12:05 AM");
+  assert.equal(sheetTimestamp(new Date("2026-07-01T09:00:00Z")), "2026-07-01 | 12:00 PM");
+});
+
+test("serves the Rooty page in both languages", async (t) => {
+  const origin = await withServer(t);
+  assert.match(await (await fetch(`${origin}/ar/rooty/`)).text(), /بحوث العمليات/);
+  assert.match(await (await fetch(`${origin}/en/rooty/`)).text(), /Operations research/);
 });

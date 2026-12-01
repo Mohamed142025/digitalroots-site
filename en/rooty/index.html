@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f2e8">
+  <title>Rooty: an AI agent inside ERPNext | Digital Roots Solutions</title>
+  <meta name="description" content="Rooty is a chatbot and AI agent inside ERPNext. It answers from your data, prepares drafts for your approval and suggests decisions using operations research (OR).">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Digital Roots Solutions">
+  <meta property="og:title" content="Rooty: an AI agent inside ERPNext | Digital Roots Solutions">
+  <meta property="og:description" content="Rooty is a chatbot and AI agent inside ERPNext. It answers from your data, prepares drafts for your approval and suggests decisions using operations research (OR).">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://digitalroots.pro/assets/og/og-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://digitalroots.pro/en/rooty/">
+  <link rel="canonical" href="https://digitalroots.pro/en/rooty/">
+  <link rel="alternate" hreflang="ar" href="https://digitalroots.pro/ar/rooty/">
+  <link rel="alternate" hreflang="en" href="https://digitalroots.pro/en/rooty/">
+  <link rel="alternate" hreflang="x-default" href="https://digitalroots.pro/ar/rooty/">
+  <script type="application/ld+json" id="site-structured-data">{"@context":"https://schema.org","@type":"Organization","name":"Digital Roots Solutions","url":"https://digitalroots.pro/","logo":"https://digitalroots.pro/digital-roots-solutions-logo/png/app-icon.png","telephone":"+201001935187","sameAs":["https://www.facebook.com/profile.php?id=61584516176930"]}</script>
+  <link rel="icon" href="/digital-roots-solutions-logo/svg/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/digital-roots-solutions-logo/png/apple-touch-icon-180.png">
+  <script>if (location.pathname === "/") location.replace("/ar/" + location.search + location.hash);</script>
+  <script>
+    try {
+      const theme = localStorage.getItem("drs-theme");
+      const resolvedTheme = theme === "dark" || theme === "light"
+        ? theme
+        : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = resolvedTheme;
+      document.querySelector('meta[name="theme-color"]').content = resolvedTheme === "dark" ? "#04130e" : "#f6f2e8";
+    } catch { document.documentElement.dataset.theme = "light"; }
+  </script>
+  <script>try { if (sessionStorage.getItem("drs-splash")) document.documentElement.classList.add("no-splash"); } catch {}</script>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CR1FXTMR56"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CR1FXTMR56');
+  </script>
+  <!-- End Google Analytics -->
+  <!-- Meta Pixel -->
+  <script>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    // No automatic events (button clicks, page metadata): only the events this site sends. Must precede init.
+    fbq('set', 'autoConfig', false, '1917977262900039');
+    fbq('init', '1917977262900039');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1917977262900039&ev=PageView&noscript=1"></noscript>
+  <!-- End Meta Pixel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Readex+Pro:wght@300;400;500;600;700&display=swap">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/site-data.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div id="splash" aria-hidden="true">
+    <div class="splash-core">
+      <svg class="splash-mark" viewBox="5 4 90 104" aria-hidden="true">
+        <rect x="21" y="32" width="14" height="18" rx="7" fill="#6ef0b5"/><rect x="43" y="20" width="14" height="30" rx="7" fill="#6ef0b5"/><rect x="65" y="8" width="14" height="42" rx="7" fill="#6ef0b5"/>
+        <path d="M12 56H88M28 56V74M50 56V86M72 56V98" fill="none" stroke="#34d399" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="28" cy="74" r="6" fill="#ffb547"/><circle cx="50" cy="86" r="6" fill="#ffb547"/><circle cx="72" cy="98" r="6" fill="#ffb547"/>
+      </svg>
+      <div class="splash-word">Digital Roots</div>
+    </div>
+  </div>
+  <div id="app"><header class="site-header"><div class="header-inner">
+      <a class="brand" href="/en/" aria-label="Digital Roots Solutions — Home">
+        <img src="/digital-roots-solutions-logo/svg/logo-horizontal.svg" alt="Digital Roots Solutions" class="brand-light" width="148" height="40">
+        <img src="/digital-roots-solutions-logo/svg/logo-horizontal-dark-bg.svg" alt="" class="brand-dark" width="148" height="40">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="/en/" >Home</a>
+          <a href="/en/services/" >Services</a>
+          <a href="/en/erpnext-modules/" >Modules</a>
+          <a href="/en/rooty/" aria-current="page">Rooty AI</a>
+          <a href="/en/about/" >About</a>
+          <a href="/en/request-demo/" >Contact</a>
+        </div>
+        <a class="header-cta" href="/en/request-demo/"><span class="cta-spark" aria-hidden="true"></span>Book a demo</a>
+        <div class="nav-tools">
+          <button class="sound-toggle" type="button" aria-pressed="true" aria-label="Rooty sounds" title="Sound on/off"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="snd-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="snd-off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
+          <a class="language-toggle" href="/ar/rooty/" lang="ar" aria-label="العربية">العربية</a>
+          <button class="theme-toggle" type="button" aria-label="Dark theme" title="Dark theme">
+            <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="icon-sun" cx="12" cy="12" r="3.5"></circle><path class="icon-sun" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path><path class="icon-moon" d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg>
+          </button>
+        </div>
+      </nav>
+      <span class="scroll-progress" aria-hidden="true"><i></i></span>
+    </div></header><main id="main-content"><nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/en/">Home</a></li><li><span aria-current="page">Rooty AI</span></li></ol></nav><section class="page-hero"><div class="page-hero-copy"><p class="eyebrow">Roots AI</p><h1>Rooty: an AI agent inside ERPNext</h1><p class="hero-lead">A chatbot that answers from your company&#39;s data, an agent that prepares drafts, and operations research (OR) that supports your decisions.</p><a class="button button-primary" data-magnetic href="/en/request-demo/"><span>Book a demo</span><span class="arrow" aria-hidden="true">→</span></a></div><div class="mascot-scene"><div class="mascot-halo" aria-hidden="true"></div><div class="sparkles" aria-hidden="true"><i></i><i></i><i></i><i></i></div><img class="rooty mascot-hero-img" src="/assets/rooty/rooty-laptop.webp" width="900" height="788" alt="" aria-hidden="true" decoding="async" fetchpriority="high"><div class="orb-chip c1" aria-hidden="true"><i></i><span>Rooty · Roots AI</span></div></div></section>
+      <section class="section"><div class="section-heading"><p class="eyebrow">Three roles</p><h2>Chatbot, agent and operations research</h2></div><div class="rooty-roles"><article class="principle"><span class="principle-blob" style="--pc:#34d399"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h8M8 3v2M5.5 5c.8 3 3 5.5 6 7M10.5 5c-.8 3.5-3.2 6.5-6.5 8M13 21l4-10 4 10M14.3 18h5.4"/></svg></span><h3>Chatbot</h3><p>Ask in Arabic or English. It answers from your company&#39;s data and reports, within your permissions.</p></article><article class="principle"><span class="principle-blob" style="--pc:#ffb547"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><h3>AI agent</h3><p>It prepares drafts such as invoices and orders, shows them to you first, and acts only after you confirm.</p></article><article class="principle"><span class="principle-blob" style="--pc:#a78bfa"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21v-8M12 13c0-4 3-7 8-7 0 5-3 7-8 7ZM12 15c0-3-2.5-5.5-7-5.5 0 4 2.5 5.5 7 5.5Z"/></svg></span><h3>Operations research (OR)</h3><p>It uses mathematical models to suggest production, stock and payment decisions, with the reasons behind each one.</p></article></div></section>
+      <section class="section rooty-tint"><div class="section-heading"><p class="eyebrow">How the agent works</p><h2>Rooty prepares, you approve</h2></div><ol class="workflow"><li><span class="workflow-number">01</span><span>Ask in Arabic or English</span></li><li><span class="workflow-number">02</span><span>It reads data you can access</span></li><li><span class="workflow-number">03</span><span>It shows the draft or change</span></li><li><span class="workflow-number">04</span><span>You confirm before it acts</span></li></ol>
+        <ul class="rooty-abilities"><li>Answer from documents and reports</li><li>Explain the screen you are on</li><li>Prepare draft invoices, orders and work orders</li><li>Import Excel and CSV data</li><li>Read pictures</li><li>Speak and listen</li></ul></section>
+      <section class="section"><div class="section-heading"><p class="eyebrow">Operations research · OR</p><h2>Calculated suggestions, not guesswork</h2><p>Operations research uses mathematics to compare options within limits such as time, materials and cash. Rooty pairs it with other analysis and forecasting tools.</p></div>
+        <div class="rooty-models"><article class="principle"><h3>Weekly production plan</h3><p>Chooses product quantities to maximise contribution margin within what is available.</p><small>Mixed-integer programming · HiGHS</small></article><article class="principle"><h3>Production scheduling</h3><p>Orders operations across workstations to reduce late work orders.</p><small>Constraint programming · OR-Tools CP-SAT</small></article><article class="principle"><h3>Stock transfers</h3><p>Suggests moving stock from a warehouse with excess to one that is short before buying more.</p><small>Transportation problem · OR-Tools</small></article><article class="principle"><h3>Supplier payments</h3><p>Suggests what to pay now and what to move when cash is short.</p><small>Knapsack problem · HiGHS</small></article><article class="principle"><h3>Staffing levels</h3><p>Estimates cashier and support staffing to reduce customer waiting.</p><small>Queueing theory · Erlang C</small></article><article class="principle"><h3>Cash forecast</h3><p>Shows an expected range for cash over the next 13 weeks.</p><small>Monte Carlo simulation</small></article></div></section>
+      <section class="section rooty-tint"><div class="section-heading"><p class="eyebrow">Good to know</p><h2>You stay in control</h2></div>
+        <div class="rooty-limits"><article class="principle"><h3>Your permissions apply</h3><p>Chat answers follow the user&#39;s permissions in the system.</p></article><article class="principle"><h3>You approve</h3><p>It shows each change first and acts only after you confirm. New documents are saved as drafts and are not submitted.</p></article><article class="principle"><h3>Suggestions, not guarantees</h3><p>Their quality depends on your data and setup, and your team makes the final decision.</p></article><article class="principle"><h3>How is data processed?</h3><p>Chat uses an external AI service chosen during setup. Decision recommendations are calculated with rules and mathematical models, not a language model.</p></article></div>
+        <p class="about-note">On this website, Rooty is a mascot. The assistant itself runs inside ERPNext, and available features depend on your apps, data and setup.</p></section>
+      <div class="cta-wrap"><img class="rooty rooty-runner" src="/assets/rooty/rooty-run.webp" width="900" height="616" alt="" aria-hidden="true" decoding="async" loading="lazy"><section class="cta-band"><div><p class="eyebrow">Rooty · Roots AI</p><h2>Start with the workflow you need to improve.</h2><p>Tell us about the challenge. We can discuss fit and next steps without assumptions.</p></div><a class="button button-primary" data-magnetic href="/en/request-demo/"><span>Book a demo</span><span class="arrow" aria-hidden="true">→</span></a></section></div>
+    </main><footer class="site-footer"><div class="footer-grid">
+      <div class="footer-brand"><img src="/digital-roots-solutions-logo/svg/logo-horizontal-dark-bg.svg" alt="Digital Roots Solutions" loading="lazy"><p>Digital roots for connected business operations.</p>
+        <div class="footer-social">
+          <a href="https://wa.me/201551533177?text=Hello%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20ERPNext%20solutions%20and%20book%20a%20demo." target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3 23.6L1 31l7.6-2A15.1 15.1 0 1 0 16 .8Zm0 27.4a12.2 12.2 0 0 1-6.2-1.7l-.5-.3-4.5 1.2L6 23l-.3-.5A12.2 12.2 0 1 1 16 28.2Zm6.7-9.1c-.4-.2-2.3-1.1-2.7-1.2-.4-.2-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.8-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.2 1.3 3.7 1.5 4c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.2.7.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8 0-.2-.3-.3-.7-.5Z"/></svg></a>
+          <a href="https://www.facebook.com/profile.php?id=61584516176930" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.5c0-.8.2-1.2 1.4-1.2H17V2.2A21 21 0 0 0 14.6 2C12.2 2 10.6 3.5 10.6 6.1V8H8v3.4h2.6V22H14V11.4h2.7L17 8z"/></svg></a>
+          <a href="tel:+201001935187" aria-label="Call us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
+        </div>
+      </div>
+      <div><h2>Services</h2><ul><li><a href="/en/services/implementation/">ERPNext Implementation</a></li><li><a href="/en/services/customization/">Customization</a></li><li><a href="/en/services/migration/">Data Migration</a></li><li><a href="/en/services/integration/">Systems Integration</a></li><li><a href="/en/services/deployment/">Deployment &amp; Hosting</a></li></ul></div>
+      <div><h2>Modules</h2><ul><li><a href="/en/erpnext-modules/accounting/">Accounting</a></li><li><a href="/en/erpnext-modules/crm/">CRM</a></li><li><a href="/en/erpnext-modules/selling/">Selling</a></li><li><a href="/en/erpnext-modules/buying/">Buying</a></li><li><a href="/en/erpnext-modules/stock/">Stock</a></li></ul></div>
+      <div><h2>Get in touch</h2><ul>
+        <li><a href="tel:+201001935187" dir="ltr">Phone: 01001935187</a></li>
+        <li><a href="https://wa.me/201551533177?text=Hello%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20ERPNext%20solutions%20and%20book%20a%20demo." target="_blank" rel="noopener noreferrer">WhatsApp: <span dir="ltr">01551533177</span></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61584516176930" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="/en/rooty/">Rooty AI</a></li>
+        <li><a href="/en/about/">About</a></li>
+        <li><a href="/en/privacy/">Privacy policy</a></li>
+      </ul></div>
+    </div><p class="footer-word" aria-hidden="true">Digital Roots</p><div class="footer-bottom"><span>© 2026 Digital Roots Solutions</span><span>Features vary by ERPNext/Frappe HR release, installed apps, country and configuration. We verify requirements before finalising a design.</span></div></footer>
+    <a class="whatsapp-float" href="https://wa.me/201551533177?text=Hello%2C%20I%20would%20like%20to%20learn%20more%20about%20your%20ERPNext%20solutions%20and%20book%20a%20demo." target="_blank" rel="noopener noreferrer" aria-label="Contact us on WhatsApp" title="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3 23.6L1 31l7.6-2A15.1 15.1 0 1 0 16 .8Zm0 27.4a12.2 12.2 0 0 1-6.2-1.7l-.5-.3-4.5 1.2L6 23l-.3-.5A12.2 12.2 0 1 1 16 28.2Zm6.7-9.1c-.4-.2-2.3-1.1-2.7-1.2-.4-.2-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.8-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.2 1.3 3.7 1.5 4c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.2.7.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8 0-.2-.3-.3-.7-.5Z"/></svg></a></div>
+  <script>
+    (() => {
+      const splash = document.getElementById("splash");
+      const done = () => { splash.classList.add("is-done"); try { sessionStorage.setItem("drs-splash", "1"); } catch {} setTimeout(() => splash.remove(), 800); };
+      if (document.documentElement.classList.contains("no-splash")) return splash.remove();
+      const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 1300;
+      addEventListener("load", () => setTimeout(done, delay));
+      setTimeout(done, 3200);
+    })();
+  </script>
+</body>
+</html>

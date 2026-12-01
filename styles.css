@@ -863,3 +863,67 @@ html.has-rooty-cursor select { cursor: default !important; }
 @media (prefers-reduced-motion: reduce) {
   .rooty-deco, .rooty-runner, .rooty-peek, .service-aside .rooty-wrench { opacity: 1 !important; transform: none !important; translate: 0 0 !important; }
 }
+
+/* ---------- Call-back form (home) ---------- */
+.callback-section { padding-block: 0 clamp(70px, 8vw, 110px); }
+.callback-card { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: clamp(28px, 5vw, 70px); padding: clamp(26px, 4.5vw, 60px); border: 1px solid var(--line); border-radius: 36px; background: var(--surface-solid); box-shadow: var(--shadow); }
+.callback-copy h2 { margin-block-end: 14px; font-size: clamp(28px, 3.4vw, 46px); text-wrap: balance; }
+.callback-copy > p:last-child { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.85; }
+.callback-form { position: relative; min-width: 0; }
+.callback-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.callback-form .submit-button { width: 100%; }
+.callback-form .form-status:empty { min-height: 0; margin-block: 0 8px; }
+
+/* ---------- About ---------- */
+.about-hero { width: min(1260px, calc(100% - 40px)); display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); align-items: center; gap: clamp(30px, 6vw, 90px); margin: 30px auto 0; }
+.about-photo { margin: 0; overflow: hidden; border-radius: 36px; box-shadow: var(--shadow-lg); }
+.about-photo img { width: 100%; height: auto; }
+.about-copy h1 { margin-block-end: 24px; font-size: clamp(34px, 4.4vw, 60px); text-wrap: balance; }
+.about-copy > p:not(.eyebrow, .about-founder) { max-width: 600px; margin-block-end: 28px; color: var(--muted); font-size: 17px; line-height: 1.95; }
+.about-founder { display: grid; gap: 2px; margin-block-end: 18px; padding-inline-start: 16px; border-inline-start: 4px solid var(--mint); }
+.about-founder b { font-size: 22px; }
+.about-founder span { color: var(--muted); font-size: 15px; }
+.about-numbers { padding-block-end: clamp(40px, 5vw, 70px); }
+.about-stats, .about-trained { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.about-stat { display: grid; align-content: start; gap: 12px; }
+.about-stat b { font-size: clamp(36px, 4vw, 54px); }
+.about-stat b bdi { background: inherit; -webkit-background-clip: text; background-clip: text; }
+.about-stat span { color: var(--ink); line-height: 1.7; }
+.about-stat small { color: var(--muted); font-size: 13px; }
+.about-training { background: var(--bg-2); }
+.about-trained .principle { display: grid; gap: 6px; text-align: center; }
+.about-trained b { color: var(--accent); font-family: var(--mono); font-size: clamp(30px, 3.4vw, 46px); line-height: 1.2; }
+.about-trained span { color: var(--muted); font-size: 16px; }
+.about-note { margin: 28px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
+@media (max-width: 920px) {
+  .callback-card, .about-hero { grid-template-columns: minmax(0, 1fr); }
+  .about-photo { max-width: 480px; }
+  .about-stats, .about-trained { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .callback-fields, .about-stats { grid-template-columns: minmax(0, 1fr); }
+  .callback-card { border-radius: 28px; }
+}
+
+/* ---------- Rooty AI ---------- */
+.rooty-roles, .rooty-models { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.rooty-limits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.rooty-teaser, .rooty-tint { background: var(--bg-2); }
+.rooty-teaser-head { display: flex; align-items: center; justify-content: space-between; gap: 30px; margin-block-end: 30px; }
+.rooty-teaser-head .section-heading { margin: 0; }
+.rooty-teaser-img { flex: 0 0 auto; width: clamp(150px, 20vw, 260px); height: auto; }
+.rooty-models .principle { display: flex; flex-direction: column; }
+.rooty-models small { margin-block-start: auto; padding-block-start: 18px; color: var(--accent); font-size: 13px; font-weight: 600; }
+.rooty-abilities { display: flex; flex-wrap: wrap; gap: 10px; margin: 34px 0 0; padding: 0; list-style: none; }
+.rooty-abilities li { padding: 10px 18px; border: 1px solid var(--line-strong); border-radius: 999px; background: var(--surface-solid); font-size: 15px; }
+@media (max-width: 920px) { .rooty-roles, .rooty-models { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .rooty-roles, .rooty-models, .rooty-limits { grid-template-columns: minmax(0, 1fr); }
+  .rooty-teaser-head { flex-direction: column; align-items: flex-start; }
+}
+@media (min-width: 921px) and (max-width: 1180px) {
+  .nav-links a { padding-inline: 7px; font-size: 13px; white-space: nowrap; }
+  .header-cta { padding-inline: 12px; }
+  .header-inner { gap: 10px; }
+  .primary-nav { gap: 6px; }
+}
