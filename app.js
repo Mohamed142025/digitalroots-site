@@ -17,8 +17,13 @@
   const currentSuffix = pathParts.slice(1).join("/");
   const otherLanguagePath = `/${rtl ? "en" : "ar"}/${currentSuffix ? `${currentSuffix}/` : ""}`;
   const phoneHref = "tel:+201001935187";
-  // Meta Pixel events (the base code in each page's <head> loads fbq and sends PageView).
-  const track = (event) => { try { window.fbq?.("track", event); } catch {} };
+  // Meta Pixel and Google Analytics events. The base code in each page's <head> loads both
+  // and sends the page view. No form values are passed to either.
+  const gaEvents = { Lead: "generate_lead", Contact: "contact" };
+  const track = (event) => {
+    try { window.fbq?.("track", event); } catch {}
+    try { window.gtag?.("event", gaEvents[event]); } catch {}
+  };
   const whatsappHref = `https://wa.me/201551533177?text=${encodeURIComponent(rtl
     ? "مرحبًا، أود معرفة المزيد عن حلول ERPNext وطلب استشارة."
     : "Hello, I would like to learn more about your ERPNext solutions and request a consultation.")}`;
@@ -74,7 +79,7 @@
       modulesIntro: "أربع عشرة صفحة مستقلة تشرح دور الوحدة وسير العمل والاستخدام الواقعي. التوفر يتبع الإصدار والتطبيق والإعداد.",
       privacyTitle: "الخصوصية وحماية البيانات", privacyIntro: "نجمع بيانات نموذج طلب العرض حتى نتمكن من فهم احتياجك والرد عليك.",
       pwa: "تطبيق ويب تقدمي", native: "وظائف أساسية", config: "إعداد مدعوم", custom: "تطوير مخصص",
-      privacyPara: "لا تُرسل بيانات النموذج إلا بعد موافقتك، وتُحفظ في سجل خاص لا يطّلع عليه إلا فريقنا المسؤول عن الرد. لا تضع بيانات سرية في النموذج. ونستخدم Meta Pixel لقياس أداء إعلاناتنا على فيسبوك وإنستجرام وتحسينها، وقد نعرض من خلاله إعلانات لمن زاروا الموقع. يسجّل زيارة الصفحات والضغط على واتساب أو الاتصال وإرسال النموذج، وتصل معه إلى Meta بيانات تقنية مثل عنوان IP ونوع المتصفح ورابط الصفحة ومعرّفات الكوكيز. ولا نرسل عبره اسمك أو رقمك أو محتوى طلبك.",
+      privacyPara: "لا تُرسل بيانات النموذج إلا بعد موافقتك، وتُحفظ في سجل خاص لا يطّلع عليه إلا فريقنا المسؤول عن الرد. لا تضع بيانات سرية في النموذج. ونستخدم Meta Pixel لقياس أداء إعلاناتنا على فيسبوك وإنستجرام وتحسينها، وقد نعرض من خلاله إعلانات لمن زاروا الموقع. يسجّل زيارة الصفحات والضغط على واتساب أو الاتصال وإرسال النموذج، وتصل معه إلى Meta بيانات تقنية مثل عنوان IP ونوع المتصفح ورابط الصفحة ومعرّفات الكوكيز. ولا نرسل عبره اسمك أو رقمك أو محتوى طلبك. ونستخدم Google Analytics لفهم استخدام الموقع: يسجّل الصفحات التي تزورها ومصدر الزيارة وتفاعلك مع الصفحة، مثل التمرير والضغط على الروابط الخارجية وواتساب والاتصال ونجاح إرسال النموذج، ويستخدم الكوكيز وبيانات تقنية مثل نوع الجهاز والمتصفح والموقع الجغرافي التقريبي. ولا نرسل إليه اسمك أو رقمك أو محتوى طلبك.",
       privacyRetention: "نحتفظ ببيانات طلبك للتواصل معك بخصوصه فقط، ويمكنك طلب حذفها في أي وقت عبر الهاتف أو واتساب.",
       privacyContact: "للاستفسار عن معالجة الطلب استخدم رقم الهاتف أو واتساب المقدمين."
     },
@@ -120,7 +125,7 @@
       modulesIntro: "Fourteen dedicated pages explain the module, workflows and practical use. Availability depends on release, app and configuration.",
       privacyTitle: "Privacy and data handling", privacyIntro: "We collect demo-request details so we can understand your needs and respond.",
       pwa: "Progressive web app", native: "Core functionality", config: "Supported configuration", custom: "Custom development",
-      privacyPara: "Your form data is sent only after you consent and is kept in a private record that only our response team can access. Do not include confidential data. We use the Meta Pixel to measure and improve our Facebook and Instagram ads, and may use it to show ads to people who visited this site. It records page visits, WhatsApp or call clicks and form submissions, and Meta also receives technical data such as your IP address, browser type, page address and cookie identifiers. We do not send your name, number or request details through it.",
+      privacyPara: "Your form data is sent only after you consent and is kept in a private record that only our response team can access. Do not include confidential data. We use the Meta Pixel to measure and improve our Facebook and Instagram ads, and may use it to show ads to people who visited this site. It records page visits, WhatsApp or call clicks and form submissions, and Meta also receives technical data such as your IP address, browser type, page address and cookie identifiers. We do not send your name, number or request details through it. We use Google Analytics to understand how the site is used: it records the pages you visit, where your visit came from and how you interact with the page, such as scrolling, clicks on external links, WhatsApp or call links, and successful form submissions. It uses cookies and technical data such as device and browser type and approximate location. We do not send it your name, number or request details.",
       privacyRetention: "We keep your request only to contact you about it, and you can ask us to delete it at any time by phone or WhatsApp.",
       privacyContact: "For questions about a submission, use the supplied telephone or WhatsApp number."
     }
