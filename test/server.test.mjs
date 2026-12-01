@@ -1,5 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { request as httpRequest } from "node:http";
+import { readFileSync } from "node:fs";
 import { createAppServer, sheetTimestamp, validateDemoRequest } from "../server.mjs";
 
 const validRequest = {
@@ -179,4 +181,37 @@ test("serves the Rooty page in both languages", async (t) => {
   const origin = await withServer(t);
   assert.match(await (await fetch(`${origin}/ar/rooty/`)).text(), /بحوث العمليات/);
   assert.match(await (await fetch(`${origin}/en/rooty/`)).text(), /Operations research/);
+});
+
+test("every internal link on every page opens", async (t) => {
+  const origin = await withServer(t);
+  const routes = [...readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8").matchAll(/<loc>https?:\/\/[^/]+([^<]+)/g)].map((m) => m[1]);
+  const links = new Set(routes);
+  for (const route of routes) {
+    const page = await (await fetch(`${origin}${route}`)).text();
+    for (const [, href] of page.matchAll(/<(?:a|img)[^>]+(?:href|src)="(\/[^"#?]*)/g)) links.add(href);
+    for (const [, json] of page.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) JSON.parse(json);
+  }
+  for (const link of links) {
+    const response = await fetch(`${origin}${link}`);
+    await response.arrayBuffer();
+    assert.equal(response.status, 200, link);
+  }
+});
+
+test("compresses scripts, revalidates them, and answers HEAD for robots", async (t) => {
+  const origin = await withServer(t);
+  const script = await fetch(`${origin}/app.js`, { headers: { "Accept-Encoding": "gzip" } });
+  assert.equal(script.headers.get("content-encoding"), "gzip");
+  assert.equal(await script.text(), readFileSync(new URL("../app.js", import.meta.url), "utf8"));
+  const again = await fetch(`${origin}/app.js`, { headers: { "If-None-Match": script.headers.get("etag") } });
+  assert.equal(again.status, 304);
+  const oldOrigin = process.env.PUBLIC_ORIGIN;
+  process.env.PUBLIC_ORIGIN = "https://drs.example";
+  t.after(() => { if (oldOrigin === undefined) delete process.env.PUBLIC_ORIGIN; else process.env.PUBLIC_ORIGIN = oldOrigin; });
+  assert.equal((await fetch(`${origin}/robots.txt`, { method: "HEAD" })).status, 200);
+  const redirect = await new Promise((resolve, reject) => httpRequest(`${origin}/ar/about/?utm_source=x`, { headers: { Host: "www.drs.example" } }, resolve).on("error", reject).end());
+  redirect.resume();
+  assert.equal(redirect.statusCode, 301);
+  assert.equal(redirect.headers.location, "https://drs.example/ar/about/?utm_source=x");
 });

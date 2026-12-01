@@ -330,7 +330,7 @@
       <div class="world-core">${brandMark}</div>
       <div class="world-card world-code" aria-hidden="true"><div class="bar" style="--i:0"><i></i><i></i><i></i><b>● LIVE</b></div>${code.map((line, i) => `<div style="--i:${i + 1}"><span class="k">${line[0]}</span><span class="p">: </span><span class="s">"${line[1]}"</span></div>`).join("")}</div>
       <button class="rooty-hero" type="button" aria-label="${rtl ? "روتي، تميمة Digital Roots — اضغط لتغيير جملته" : "Rooty, the Digital Roots mascot — click for another line"}"><span class="rooty-bubble" aria-live="polite">${esc(rootyLines[0][1])}</span>${rooty("wave", "rooty-hero-img", true)}<span class="rooty-shadow" aria-hidden="true"></span></button>
-      <figure class="world-card world-shot"><img src="/System/Screenshot%202026-10-13%20003035.png" alt="${rtl ? "الشاشة الرئيسية في ERPNext: أقسام الشركة كلها في مكان واحد" : "ERPNext home screen: every department in one place"}" fetchpriority="high"><figcaption><i></i>${rtl ? "أقسام شركتك كلها في شاشة واحدة" : "Every department on one screen"}</figcaption></figure>
+      <figure class="world-card world-shot"><img src="/assets/screens/erpnext-home-dark-640.webp" alt="${rtl ? "الشاشة الرئيسية في ERPNext: أقسام الشركة كلها في مكان واحد" : "ERPNext home screen: every department in one place"}" fetchpriority="high"><figcaption><i></i>${rtl ? "أقسام شركتك كلها في شاشة واحدة" : "Every department on one screen"}</figcaption></figure>
     </div>`;
   }
   function orbScene(mark, artTitle = "", artMetric = "") {
@@ -399,7 +399,7 @@
       <section class="section service-section"><div class="service-section-head">${sectionIntro(labels.homeEyebrow, labels.sectionServices, labels.sectionServicesLead)}<div class="service-aside">${rooty("wrench", "rooty-wrench")}<p>${rtl ? "عملياتك مترابطة حين يفهمها الأشخاص الذين ينفذونها." : "Operations connect when the people who run them shape the system."}</p></div></div>
         <ol class="service-rail">${data.services.map((item, i) => `<li><a href="${routeHref("services", item.slug)}"><span class="rail-num">${String(i + 1).padStart(2, "0")}</span><span class="rail-title">${esc(choose(item.title))}</span><span class="rail-text">${esc(choose(item.intro))}</span><span class="rail-arrow" aria-hidden="true">${iconSvg("arrow")}</span></a></li>`).join("")}</ol></section>
       <section class="proof-section">${rooty("laptop", "rooty-deco rooty-laptop")}<div class="proof-copy">${sectionIntro(rtl ? "طريقة عملنا" : "Our approach", rtl ? "ابدأ من الواقع. ابنِ ما تحتاجه." : "Start with reality. Build what you need.", rtl ? "نراجع التدفقات والأدوار والبيانات، ثم نحدد ما يغطيه ERPNext وما يحتاج إعدادًا أو تطويرًا." : "We review workflows, roles and data, then distinguish ERPNext capabilities from configuration and custom development.")}${linkButton(labels.homeCta, localPath("request-demo"))}</div><div class="proof-steps"><svg class="process-path" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pg"><stop offset="0" stop-color="#34d399"/><stop offset=".6" stop-color="#ffb547"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs><path d="M2 5 C 20 -2, 30 12, 50 5 S 80 -2, 98 5" pathLength="1"/></svg>${workflow(rtl ? ["اكتشاف العملية", "تصميم النطاق", "إعداد واختبار", "تدريب وإطلاق"] : ["Discover the process", "Agree the scope", "Configure & test", "Train & launch"])}</div></section>
-      <section class="section screenshot-section">${rooty("peek", "rooty-peek")}${sectionIntro(rtl ? "من داخل النظام" : "Inside the system", rtl ? "واجهة حقيقية، لا لقطة مولّدة." : "A real interface, not generated art.", rtl ? "شاشات فعلية من ERPNext بالعربية، كما يراها فريقك كل يوم." : "Actual ERPNext screens in Arabic, as your team sees them every day.")}<div class="screenshot-gallery"><figure data-tilt><img loading="lazy" src="/System/Screenshot%202026-10-13%20003019.png" alt="${rtl ? "الشاشة الرئيسية في ERPNext بأقسام المبيعات والمشتريات والمخازن والتصنيع والمحاسبة" : "ERPNext home screen with selling, buying, stock, manufacturing and accounting"}"><figcaption><span class="live-dot"></span>${rtl ? "الشاشة الرئيسية · المبيعات والمخازن والتصنيع والمحاسبة في مكان واحد" : "Home screen · selling, stock, manufacturing and accounting in one place"}</figcaption></figure><figure data-tilt><img loading="lazy" src="/System/Screenshot%202026-10-13%20003050.png" alt="${rtl ? "قسم الموارد البشرية في ERPNext: الرواتب والإجازات والحضور والمصروفات" : "ERPNext HR workspace: payroll, leave, attendance and expenses"}"><figcaption><span class="live-dot"></span>${rtl ? "الموارد البشرية · الرواتب والإجازات والحضور والمصروفات" : "HR · payroll, leave, attendance and expenses"}</figcaption></figure></div></section>
+      <section class="section screenshot-section">${rooty("peek", "rooty-peek")}${sectionIntro(rtl ? "من داخل النظام" : "Inside the system", rtl ? "واجهة حقيقية، لا لقطة مولّدة." : "A real interface, not generated art.", rtl ? "شاشات فعلية من ERPNext بالعربية، كما يراها فريقك كل يوم." : "Actual ERPNext screens in Arabic, as your team sees them every day.")}<div class="screenshot-gallery"><figure data-tilt><img loading="lazy" src="/assets/screens/erpnext-home-light.webp" alt="${rtl ? "الشاشة الرئيسية في ERPNext بأقسام المبيعات والمشتريات والمخازن والتصنيع والمحاسبة" : "ERPNext home screen with selling, buying, stock, manufacturing and accounting"}"><figcaption><span class="live-dot"></span>${rtl ? "الشاشة الرئيسية · المبيعات والمخازن والتصنيع والمحاسبة في مكان واحد" : "Home screen · selling, stock, manufacturing and accounting in one place"}</figcaption></figure><figure data-tilt><img loading="lazy" src="/assets/screens/erpnext-hr-workspace.webp" alt="${rtl ? "قسم الموارد البشرية في ERPNext: الرواتب والإجازات والحضور والمصروفات" : "ERPNext HR workspace: payroll, leave, attendance and expenses"}"><figcaption><span class="live-dot"></span>${rtl ? "الموارد البشرية · الرواتب والإجازات والحضور والمصروفات" : "HR · payroll, leave, attendance and expenses"}</figcaption></figure></div></section>
       ${ctaBand(labels.homeKicker)}
     </main>`;
   }
@@ -410,8 +410,8 @@
     return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.breadcrumbServices }])}${heroIntro(labels.servicesTitle, labels.servicesTitle, labels.servicesIntro, linkButton(labels.demoButton, localPath("request-demo")), "rooty:welcome", labels.servicesTitle, rtl ? `${data.services.length} خدمات` : `${data.services.length} services`)}<section class="section"><div class="card-grid service-grid">${data.services.map(serviceCard).join("")}</div></section></main>`;
   }
   function screenshotFor(item) {
-    if (item.slug === "hrms") return "/System/Screenshot%202026-10-13%20003050.png";
-    if (item.slug === "projects") return "/System/Screenshot%202026-10-13%20003139.png";
+    if (item.slug === "hrms") return "/assets/screens/erpnext-hr-workspace.webp";
+    if (item.slug === "projects") return "/assets/screens/erpnext-projects-dashboard.webp";
     if (["selling", "pos", "stock"].includes(item.slug)) return "/System/WhatsApp%20Image%202026-10-13%20at%2012.44.17%20AM.jpeg";
     return null;
   }
@@ -717,8 +717,40 @@
   function notFound() {
     return `<main id="main-content" class="not-found">${heroIntro(labels.noPage, labels.noPage, rtl ? "الرابط الذي وصلت إليه تغيّر أو كُتب بشكل غير صحيح." : "The link you followed has changed or was mistyped.", "", "rooty:think")}${linkButton(labels.backHome, localPath())}</main>`;
   }
+  // Search titles: [English, Arabic], worded the way people search. Visible headings do not change.
+  const searchTitles = {
+    "": ["ERP system for companies and factories in Egypt", "نظام ERP لإدارة الشركات والمصانع في مصر"],
+    "services": ["ERPNext implementation and development services", "خدمات تنفيذ وتطوير ERPNext"],
+    "erpnext-modules": ["ERPNext modules for your business", "وحدات نظام ERPNext للشركات"],
+    "request-demo": ["Book a free ERPNext demo", "احجز ديمو مجاني لنظام ERPNext"],
+    "about": ["About us: ERP experience since 2019", "من نحن: خبرة في أنظمة ERP منذ 2019"],
+    "erpnext-modules/accounting": ["Accounting software on ERPNext", "برنامج محاسبة للشركات على ERPNext"],
+    "erpnext-modules/crm": ["CRM for customers and sales opportunities", "نظام CRM لإدارة العملاء وفرص البيع"],
+    "erpnext-modules/selling": ["Sales and quotation management software", "برنامج إدارة المبيعات وعروض الأسعار"],
+    "erpnext-modules/buying": ["Purchasing and supplier management software", "برنامج إدارة المشتريات والموردين"],
+    "erpnext-modules/stock": ["Warehouse and inventory management software", "برنامج إدارة المخازن والمخزون"],
+    "erpnext-modules/manufacturing": ["Manufacturing ERP for production management", "نظام ERP للمصانع وإدارة الإنتاج"],
+    "erpnext-modules/projects": ["Project and cost management software", "برنامج إدارة المشاريع والتكاليف"],
+    "erpnext-modules/hrms": ["HR, attendance and payroll software", "برنامج موارد بشرية وحضور ورواتب"],
+    "erpnext-modules/pos": ["Point of sale connected to your stock", "برنامج نقاط بيع مرتبط بالمخزون"],
+    "erpnext-modules/assets": ["Fixed asset management software", "برنامج إدارة الأصول الثابتة"],
+    "erpnext-modules/quality": ["Quality inspection and management system", "نظام إدارة الجودة والفحص"],
+    "erpnext-modules/support": ["Customer service and ticketing system", "نظام خدمة العملاء وتذاكر الدعم"],
+    "erpnext-modules/e-commerce": ["Online sales connected to your ERP", "تجارة إلكترونية مرتبطة بنظام ERP"],
+    "erpnext-modules/maintenance": ["Maintenance management software", "برنامج إدارة الصيانة الدورية"],
+    "services/implementation": ["ERPNext implementation in Egypt", "تنفيذ نظام ERPNext للشركات في مصر"],
+    "services/customization": ["ERPNext customization and development", "تخصيص وتطوير نظام ERPNext"],
+    "services/migration": ["Data migration to ERPNext", "نقل وترحيل البيانات إلى ERPNext"],
+    "services/integration": ["ERPNext integration with other systems", "ربط ERPNext بالأنظمة الأخرى"],
+    "services/deployment": ["ERPNext hosting and deployment", "استضافة وتشغيل نظام ERPNext"],
+    "services/training": ["ERPNext training for your team", "تدريب الموظفين على نظام ERPNext"],
+    "services/support": ["ERPNext technical support", "دعم فني لنظام ERPNext"],
+    "services/online-store": ["Online store connected to ERPNext", "إنشاء متجر إلكتروني مرتبط بـ ERPNext"],
+    "services/mobile-apps": ["Mobile app development for businesses", "تطوير تطبيقات موبايل للشركات"],
+    "services/pwa-apps": ["PWA development for businesses", "تطوير تطبيقات PWA للشركات"]
+  };
   function updateMeta(title, description) {
-    document.title = `${title} | ${data.brand}`;
+    document.title = `${title} | Digital Roots`;
     document.documentElement.lang = lang;
     document.documentElement.dir = rtl ? "rtl" : "ltr";
     document.querySelector('meta[name="description"]').content = description;
@@ -749,7 +781,9 @@
       }
       link.href = new URL(`/${hreflang}${href}`, location.origin).href;
     }
+    // Prerendered pages already carry fuller structured data; keep it.
     let ld = document.getElementById("site-structured-data");
+    if (ld?.textContent) return;
     if (!ld) {
       ld = document.createElement("script");
       ld.id = "site-structured-data";
@@ -1321,7 +1355,7 @@
     }
     document.getElementById("app").innerHTML = `${header()}${content}${footer()}`;
     document.querySelector(".skip-link").textContent = rtl ? "تخطي إلى المحتوى" : "Skip to content";
-    updateMeta(title, description);
+    updateMeta((!isNotFound && choose(searchTitles[currentSuffix])) || title, description);
     // tools/prerender.mjs runs render() in Node to write static HTML; it skips the DOM wiring.
     if (!window.__PRERENDER__) enhance();
   }

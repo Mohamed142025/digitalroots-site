@@ -2,6 +2,7 @@ import { createServer as createHttpServer } from "node:http";
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { extname, resolve, sep } from "node:path";
 import { createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(fileURLToPath(new URL(".", import.meta.url)));
@@ -260,6 +261,10 @@ async function forwardToSheets(request, response, body) {
   }
 }
 
+const imageTypes = new Set([".png", ".jpg", ".jpeg", ".webp"]);
+const gzipTypes = new Set([".js", ".css", ".svg"]);
+const gzipCache = new Map();
+
 // Only these paths are public. Everything else in the repository (.git, server
 // code, deploy files, README, tests) must never be served.
 const publicFiles = new Set(["/styles.css", "/app.js", "/site-data.js"]);
@@ -311,24 +316,55 @@ function serveStatic(request, response, pathname, fallbackToApp = false, status 
     return;
   }
   const ext = extname(target).toLowerCase();
+  const { size, mtimeMs } = statSync(target);
+  const etag = `W/"${size.toString(16)}-${Math.round(mtimeMs).toString(16)}"`;
+  // Pages, scripts and styles are revalidated on every visit, so a deploy shows at once.
+  const cacheControl = imageTypes.has(ext) ? "public, max-age=604800" : "no-cache";
+  if (status === 200 && request.headers["if-none-match"] === etag) {
+    response.writeHead(304, { ETag: etag, "Cache-Control": cacheControl, Vary: "Accept-Encoding" });
+    response.end();
+    return;
+  }
+  const gzip = gzipTypes.has(ext) && /\bgzip\b/.test(String(request.headers["accept-encoding"] || ""));
   response.writeHead(status, {
     "Content-Type": mime[ext] || "application/octet-stream",
+    "Cache-Control": cacheControl,
+    ETag: etag,
+    Vary: "Accept-Encoding",
+    ...(gzip ? { "Content-Encoding": "gzip" } : {}),
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Frame-Options": "DENY",
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()"
   });
+  if (gzip) {
+    let cached = gzipCache.get(target);
+    if (cached?.etag !== etag) {
+      cached = { etag, body: gzipSync(readFileSync(target)) };
+      gzipCache.set(target, cached);
+    }
+    response.end(cached.body);
+    return;
+  }
   createReadStream(target).pipe(response);
 }
 
 export function createAppServer() {
   return createHttpServer(async (request, response) => {
     const url = new URL(request.url || "/", "http://localhost");
+    // One address per page: www goes to the main domain.
+    const mainOrigin = publicOrigin();
+    if (mainOrigin && (request.method === "GET" || request.method === "HEAD")
+      && String(request.headers.host || "").toLowerCase() === `www.${new URL(mainOrigin).host}`) {
+      response.writeHead(301, { Location: `${mainOrigin}${url.pathname}${url.search}`, "Cache-Control": "public, max-age=3600" });
+      response.end();
+      return;
+    }
     if (request.method === "GET" && url.pathname === "/api/health") {
       sendJson(response, 200, { ok: true, sheetsConfigured: Boolean(process.env.GOOGLE_APPS_SCRIPT_URL && process.env.DEMO_HOOK_TOKEN) });
       return;
     }
-    if (request.method === "GET" && url.pathname === "/sitemap.xml") {
+    if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/sitemap.xml") {
       const origin = publicOrigin();
       if (!origin) {
         response.writeHead(503, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });
@@ -342,7 +378,7 @@ export function createAppServer() {
       response.end(output);
       return;
     }
-    if (request.method === "GET" && url.pathname === "/robots.txt") {
+    if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/robots.txt") {
       const origin = publicOrigin();
       if (!origin) {
         response.writeHead(503, { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" });

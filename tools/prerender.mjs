@@ -18,6 +18,8 @@ const shell = readFileSync(resolve(root, "tools/shell.html"), "utf8");
 
 const escAttr = (value) => String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
+const unescapeHtml = (value) => value.replace(/&quot;/g, "\"").replace(/&#39;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+
 // Minimal element stand-in: records the properties app.js sets.
 function element(tag = "div") {
   const attrs = {};
@@ -102,21 +104,48 @@ function page(pathname, { canonicalPath, alternates = true, noindex = false } = 
     tags.push(`<link rel="alternate" hreflang="en" href="${ORIGIN}/en/${suffix}">`);
     tags.push(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}/ar/${suffix}">`);
   }
-  tags.push(`<script type="application/ld+json" id="site-structured-data">${JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Digital Roots Solutions",
-    url: `${ORIGIN}/`,
-    logo: `${ORIGIN}/digital-roots-solutions-logo/png/app-icon.png`,
-    telephone: "+201001935187",
-    sameAs: ["https://www.facebook.com/profile.php?id=61584516176930"]
-  })}</script>`);
+  const orgId = `${ORIGIN}/#organization`;
+  const graph = [
+    {
+      "@type": "Organization", "@id": orgId, name: "Digital Roots Solutions", alternateName: "Digital Roots",
+      url: `${ORIGIN}/`, logo: `${ORIGIN}/digital-roots-solutions-logo/png/app-icon.png`,
+      telephone: "+201001935187", areaServed: { "@type": "Country", name: "Egypt" },
+      founder: { "@type": "Person", name: rtl ? "محمد سيد" : "Mohamed Sayed" },
+      contactPoint: { "@type": "ContactPoint", telephone: "+201001935187", contactType: "sales", availableLanguage: ["ar", "en"] },
+      sameAs: ["https://www.facebook.com/profile.php?id=61584516176930"]
+    },
+    { "@type": "WebSite", "@id": `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: "Digital Roots", publisher: { "@id": orgId } }
+  ];
+  if (canonicalPath) {
+    const pageUrl = `${ORIGIN}${canonicalPath}`;
+    // The trail mirrors the breadcrumb that visitors see.
+    const trail = body.match(/<nav class="breadcrumbs"[\s\S]*?<\/nav>/)?.[0] ?? "";
+    const crumbs = [...trail.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map(([, item]) => ({
+      name: unescapeHtml(item.replace(/<[^>]+>/g, "").trim()), href: item.match(/href="([^"]+)"/)?.[1]
+    }));
+    if (crumbs.length > 1) {
+      graph.push({
+        "@type": "BreadcrumbList",
+        itemListElement: crumbs.map(({ name, href }, index) => ({
+          "@type": "ListItem", position: index + 1, name, item: href ? `${ORIGIN}${href}` : pageUrl
+        }))
+      });
+    }
+    if (/^services\/./.test(suffix)) {
+      graph.push({
+        "@type": "Service", name: crumbs.at(-1).name, description, url: pageUrl,
+        provider: { "@id": orgId }, areaServed: { "@type": "Country", name: "Egypt" }
+      });
+    }
+  }
+  const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
+  tags.push(`<script type="application/ld+json" id="site-structured-data">${ld}</script>`);
   return shell
     .replace("{{LANG}}", lang)
     .replace("{{DIR}}", rtl ? "rtl" : "ltr")
-    .replace("{{HEAD}}", tags.filter(Boolean).join("\n  "))
+    .replace("{{HEAD}}", () => tags.filter(Boolean).join("\n  "))
     .replace("{{SKIP}}", escAttr(skip))
-    .replace("{{APP}}", body);
+    .replace("{{APP}}", () => body);
 }
 
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
