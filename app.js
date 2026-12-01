@@ -74,7 +74,7 @@
       modulesIntro: "أربع عشرة صفحة مستقلة تشرح دور الوحدة وسير العمل والاستخدام الواقعي. التوفر يتبع الإصدار والتطبيق والإعداد.",
       privacyTitle: "الخصوصية وحماية البيانات", privacyIntro: "نجمع بيانات نموذج طلب العرض حتى نتمكن من فهم احتياجك والرد عليك.",
       pwa: "تطبيق ويب تقدمي", native: "وظائف أساسية", config: "إعداد مدعوم", custom: "تطوير مخصص",
-      privacyPara: "لا تُرسل بيانات النموذج إلا بعد موافقتك، وتُحفظ في سجل خاص لا يطّلع عليه إلا فريقنا المسؤول عن الرد. لا تضع بيانات سرية في النموذج. ونستخدم Meta Pixel لقياس أداء إعلاناتنا على فيسبوك وإنستجرام: يسجّل زيارة الصفحات والضغط على واتساب أو الاتصال وإرسال النموذج، دون إرسال اسمك أو رقمك أو محتوى طلبك إلى Meta.",
+      privacyPara: "لا تُرسل بيانات النموذج إلا بعد موافقتك، وتُحفظ في سجل خاص لا يطّلع عليه إلا فريقنا المسؤول عن الرد. لا تضع بيانات سرية في النموذج. ونستخدم Meta Pixel لقياس أداء إعلاناتنا على فيسبوك وإنستجرام وتحسينها، وقد نعرض من خلاله إعلانات لمن زاروا الموقع. يسجّل زيارة الصفحات والضغط على واتساب أو الاتصال وإرسال النموذج، وتصل معه إلى Meta بيانات تقنية مثل عنوان IP ونوع المتصفح ورابط الصفحة ومعرّفات الكوكيز. ولا نرسل عبره اسمك أو رقمك أو محتوى طلبك.",
       privacyRetention: "نحتفظ ببيانات طلبك للتواصل معك بخصوصه فقط، ويمكنك طلب حذفها في أي وقت عبر الهاتف أو واتساب.",
       privacyContact: "للاستفسار عن معالجة الطلب استخدم رقم الهاتف أو واتساب المقدمين."
     },
@@ -120,7 +120,7 @@
       modulesIntro: "Fourteen dedicated pages explain the module, workflows and practical use. Availability depends on release, app and configuration.",
       privacyTitle: "Privacy and data handling", privacyIntro: "We collect demo-request details so we can understand your needs and respond.",
       pwa: "Progressive web app", native: "Core functionality", config: "Supported configuration", custom: "Custom development",
-      privacyPara: "Your form data is sent only after you consent and is kept in a private record that only our response team can access. Do not include confidential data. We use the Meta Pixel to measure our Facebook and Instagram ads: it records page visits, WhatsApp or call clicks and form submissions, without sending your name, number or request details to Meta.",
+      privacyPara: "Your form data is sent only after you consent and is kept in a private record that only our response team can access. Do not include confidential data. We use the Meta Pixel to measure and improve our Facebook and Instagram ads, and may use it to show ads to people who visited this site. It records page visits, WhatsApp or call clicks and form submissions, and Meta also receives technical data such as your IP address, browser type, page address and cookie identifiers. We do not send your name, number or request details through it.",
       privacyRetention: "We keep your request only to contact you about it, and you can ask us to delete it at any time by phone or WhatsApp.",
       privacyContact: "For questions about a submission, use the supplied telephone or WhatsApp number."
     }
