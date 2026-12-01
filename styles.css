@@ -899,7 +899,7 @@ html.has-rooty-cursor select { cursor: default !important; }
 .about-stats { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: -72px clamp(16px, 3vw, 44px) 0; padding: 26px 0; border: 1px solid var(--line); border-radius: 28px; background: var(--surface-solid); box-shadow: var(--shadow); }
 .about-stats > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 8px; padding-inline: clamp(16px, 2vw, 30px); }
 .about-stats > div + div { border-inline-start: 1px solid var(--line-strong); }
-.about-stats dd { margin: 0; color: var(--accent); font-size: clamp(34px, 3.7vw, 52px); font-weight: 700; line-height: 1.1; }
+.about-stats dd { margin: 0; color: var(--accent); font-size: clamp(34px, 3.7vw, 52px); font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
 .about-stats dt { font-size: 16px; font-weight: 600; }
 .about-stats small { display: block; margin-block-start: 2px; color: var(--muted); font-size: 13px; font-weight: 400; }
 .about-note { margin: 18px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
@@ -911,6 +911,14 @@ html.has-rooty-cursor select { cursor: default !important; }
 .about-tile-copy > p { margin-block-end: 22px; color: var(--muted); font-size: 16px; line-height: 1.85; }
 .about-asks { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
 .about-asks li { padding-inline-start: 16px; border-inline-start: 3px solid var(--mint); font-size: 18px; font-weight: 600; line-height: 1.6; }
+.about-tile-side { display: grid; gap: 34px; min-width: 0; }
+.about-fields p { margin-block-end: 12px; color: var(--muted); font-size: 14px; }
+.about-fields ul { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.about-fields li { padding: 8px 18px; border-radius: 999px; background: color-mix(in srgb, var(--mint) 20%, transparent); font-size: 16px; font-weight: 600; }
+.about-tile.is-lead .about-tile-side { gap: 46px; }
+.about-tile.is-lead .about-fields p { color: #c9e3d6; }
+.about-tile.is-lead .about-fields ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.about-tile.is-lead .about-fields li { display: grid; place-items: center; padding: 16px 12px; border: 1px solid rgba(142, 245, 196, .4); border-radius: 18px; background: rgba(142, 245, 196, .1); color: #fff; font-size: clamp(16px, 1.6vw, 21px); text-align: center; }
 .about-flow { display: flex; margin: 0; padding: 0; list-style: none; }
 .about-flow li { position: relative; flex: 1 1 0; display: grid; justify-items: center; align-content: start; gap: 10px; min-width: 0; font-size: 13px; font-weight: 500; text-align: center; }
 .about-flow li + li::before { position: absolute; inset-block-start: 25px; inset-inline-start: calc(-50% + 30px); width: calc(100% - 60px); height: 2px; background: repeating-linear-gradient(90deg, var(--mint) 0 6px, transparent 6px 12px); content: ""; }

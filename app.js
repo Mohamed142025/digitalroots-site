@@ -639,13 +639,13 @@
       ["4", "countries", "Egypt · Saudi Arabia · Libya · Morocco"]
     ];
     const sectors = rtl ? [
-      { title: "الصناعات المختلفة", text: "من دخول الخامات إلى خروج المنتج، تتابع الإنتاج والمخزون والتكلفة في مكان واحد.", asks: ["كم تكلفة المنتج الحقيقية؟", "هل الخامات تكفي أوامر التشغيل؟", "أين يزيد الهالك؟"], flow: [["▦", "الخامات"], ["⚙", "التشغيل"], ["◉", "الجودة"], ["▤", "المخزن"], ["◈", "التكلفة"]] },
-      { title: "البيع والتجارة", text: "اربط البيع بالمخزون والتحصيل، من عرض السعر إلى السداد.", asks: ["ما الأصناف الراكدة؟", "من تأخر في السداد؟"], flow: [["▣", "عرض سعر"], ["↗", "بيع"], ["▦", "تسليم"], ["◈", "تحصيل"]] },
-      { title: "الخدمات", text: "تابع الاتفاق والتنفيذ والفريق والفواتير في دورة واحدة.", asks: ["ما الذي نُفّذ ولم يُفوتر؟", "هل الفريق محمّل فوق طاقته؟"], flow: [["▣", "اتفاق"], ["⌑", "تنفيذ"], ["◈", "فاتورة"], ["⌁", "متابعة"]] }
+      { title: "الصناعات المختلفة", text: "من دخول الخامات إلى خروج المنتج، تتابع الإنتاج والمخزون والتكلفة في مكان واحد.", fields: ["تصنيع الفلاتر", "تصنيع الشوكولاتة", "التصنيع الغذائي", "تصنيع الملابس"], asks: ["كم تكلفة المنتج الحقيقية؟", "هل الخامات تكفي أوامر التشغيل؟", "أين يزيد الهالك؟"], flow: [["▦", "الخامات"], ["⚙", "التشغيل"], ["◉", "الجودة"], ["▤", "المخزن"], ["◈", "التكلفة"]] },
+      { title: "البيع والتجارة", text: "اربط البيع بالمخزون والتحصيل، من عرض السعر إلى السداد.", fields: ["التوزيع", "تجارة الجملة", "نقاط البيع"], asks: ["ما الأصناف الراكدة؟", "من تأخر في السداد؟"], flow: [["▣", "عرض سعر"], ["↗", "بيع"], ["▦", "تسليم"], ["◈", "تحصيل"]] },
+      { title: "الخدمات", text: "تابع الاتفاق والتنفيذ والفريق والفواتير في دورة واحدة.", asks: ["ما الذي نُفّذ ولم يُفوتر؟", "هل الفريق محمّل فوق طاقته؟", "أي مشروع تجاوز ميزانيته؟", "متى ينتهي كل عقد؟"], flow: [["▣", "اتفاق"], ["⌑", "تنفيذ"], ["◈", "فاتورة"], ["⌁", "متابعة"]] }
     ] : [
-      { title: "Manufacturing industries", text: "From raw materials to finished products, follow production, stock and cost in one place.", asks: ["What does each product really cost?", "Is there enough material for our work orders?", "Where is scrap increasing?"], flow: [["▦", "Materials"], ["⚙", "Production"], ["◉", "Quality"], ["▤", "Stock"], ["◈", "Cost"]] },
-      { title: "Sales and trading", text: "Connect sales with stock and collections, from quotation to payment.", asks: ["Which items are not moving?", "Who is late to pay?"], flow: [["▣", "Quote"], ["↗", "Sale"], ["▦", "Delivery"], ["◈", "Payment"]] },
-      { title: "Services", text: "Follow agreements, delivery, teams and billing in one cycle.", asks: ["What is done but not yet billed?", "Is the team overloaded?"], flow: [["▣", "Agreement"], ["⌑", "Delivery"], ["◈", "Invoice"], ["⌁", "Follow-up"]] }
+      { title: "Manufacturing industries", text: "From raw materials to finished products, follow production, stock and cost in one place.", fields: ["Filter manufacturing", "Chocolate manufacturing", "Food manufacturing", "Clothing manufacturing"], asks: ["What does each product really cost?", "Is there enough material for our work orders?", "Where is scrap increasing?"], flow: [["▦", "Materials"], ["⚙", "Production"], ["◉", "Quality"], ["▤", "Stock"], ["◈", "Cost"]] },
+      { title: "Sales and trading", text: "Connect sales with stock and collections, from quotation to payment.", fields: ["Distribution", "Wholesale", "Point of sale"], asks: ["Which items are not moving?", "Who is late to pay?"], flow: [["▣", "Quote"], ["↗", "Sale"], ["▦", "Delivery"], ["◈", "Payment"]] },
+      { title: "Services", text: "Follow agreements, delivery, teams and billing in one cycle.", asks: ["What is done but not yet billed?", "Is the team overloaded?", "Which project is over budget?", "When does each contract end?"], flow: [["▣", "Agreement"], ["⌑", "Delivery"], ["◈", "Invoice"], ["⌁", "Follow-up"]] }
     ];
     const departments = rtl ? [
       ["⚙", "الإنتاج والتشغيل", "أوامر التشغيل وصرف الخامات وتسجيل الإنتاج"],
@@ -682,6 +682,8 @@
       ["Train and go live", "Each team learns its role, then you start."]
     ];
     const flow = (items) => `<ol class="about-flow">${items.map(([icon, text]) => `<li><span>${iconSvg(icon)}</span>${esc(text)}</li>`).join("")}</ol>`;
+    // Only fields the founder has confirmed working in.
+    const fields = (items) => items ? `<div class="about-fields"><p>${rtl ? "من خبرة المؤسس" : "From the founder's experience"}</p><ul>${items.map((text) => `<li>${esc(text)}</li>`).join("")}</ul></div>` : "";
     return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.navAbout }])}
       <section class="about-hero">
         <div class="about-panel">
@@ -692,11 +694,11 @@
           <figure class="about-photo"><img src="/assets/team/mohamed-sayed-1000.webp" srcset="/assets/team/mohamed-sayed-560.webp 560w, /assets/team/mohamed-sayed-1000.webp 1000w" sizes="(max-width: 920px) 100vw, 600px" width="1000" height="1250" fetchpriority="high" alt="${rtl ? "محمد سيد، مؤسس Digital Roots Solutions" : "Mohamed Sayed, founder of Digital Roots Solutions"}">
             <figcaption><b>${founder}</b><span>${rtl ? "مؤسس Digital Roots Solutions" : "Founder, Digital Roots Solutions"}</span><small>${rtl ? "خبرة في مشروعات ERP والتجارة الإلكترونية منذ 2019" : "ERP and e-commerce projects since 2019"}</small></figcaption></figure>
         </div>
-        <dl class="about-stats">${stats.map(([value, text, note]) => `<div><dt>${esc(text)}<small>${esc(note)}</small></dt><dd>${n(value)}</dd></div>`).join("")}</dl>
+        <dl class="about-stats">${stats.map(([value, text, note]) => `<div><dt>${esc(text)}<small>${esc(note)}</small></dt><dd><bdi dir="ltr" data-count="${value.replace(/\D/g, "")}">${value}</bdi></dd></div>`).join("")}</dl>
         <p class="about-note">${rtl ? "الأرقام تمثل الخبرة المهنية للمؤسس منذ 2019." : "Figures represent the founder's professional experience since 2019."}</p>
       </section>
       <section class="section about-sectors">${sectionIntro(rtl ? "القطاعات" : "Sectors", rtl ? "نبدأ من الأسئلة التي تشغلك." : "We start with the questions that matter to you.", rtl ? "لكل قطاع دورة عمل مختلفة. هذه أمثلة لأسئلة نجهّز النظام ليساعدك على إجابتها." : "Every sector works differently. These are examples of questions we set up the system to help you answer.")}
-        <div class="about-tiles">${sectors.map((item, i) => `<article class="about-tile${i ? "" : " is-lead"}"><div class="about-tile-copy"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p><ul class="about-asks">${item.asks.map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div>${flow(item.flow)}</article>`).join("")}</div>
+        <div class="about-tiles">${sectors.map((item, i) => `<article class="about-tile${i ? "" : " is-lead"}"><div class="about-tile-copy"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p><ul class="about-asks">${item.asks.map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div><div class="about-tile-side">${fields(item.fields)}${flow(item.flow)}</div></article>`).join("")}</div>
         <ul class="about-more">
           <li>${iconSvg("⌘")}<span><b>${rtl ? "التجارة الإلكترونية" : "E-commerce"}</b>${rtl ? "ربط المتجر بالطلبات والمخزون والحسابات" : "Connecting the store to orders, stock and accounts"}</span></li>
           <li>${iconSvg("heart")}<span><b>${rtl ? "القطاع الطبي" : "Healthcare"}</b>${rtl ? "أكثر من 20 مشروعًا في مصر وليبيا والمغرب" : "More than 20 projects in Egypt, Libya and Morocco"}</span></li>
@@ -869,21 +871,29 @@
         revealObserver.observe(element);
       });
     }
-    // Count-up for the honest content stats (module/service/language counts).
+    // Count up once, when the number is first seen. Signs and separators ("+1,140") stay in
+    // place, the final text is restored exactly, and counting waits for the splash screen.
     document.querySelectorAll("[data-count]").forEach((counter) => {
       const target = Number(counter.dataset.count);
       if (reducedMotion || !("IntersectionObserver" in window)) return;
-      counter.textContent = "0";
-      new IntersectionObserver((entries, observer) => {
-        if (!entries[0].isIntersecting) return;
-        observer.disconnect();
+      const finalText = counter.textContent;
+      const show = (value) => finalText.replace(/[\d,]+/, finalText.includes(",") ? value.toLocaleString("en-US") : String(value));
+      counter.textContent = show(0);
+      const run = () => {
+        const splash = document.getElementById("splash");
+        if (splash && !splash.classList.contains("is-done")) { setTimeout(run, 100); return; }
         const start = performance.now();
         const tick = (now) => {
-          const t = Math.min(1, (now - start) / 1400);
-          counter.textContent = String(Math.round(target * (1 - Math.pow(1 - t, 3))));
+          const t = Math.min(1, Math.max(0, now - start) / 1300);
+          counter.textContent = t < 1 ? show(Math.round(target * (1 - Math.pow(1 - t, 3)))) : finalText;
           if (t < 1) requestAnimationFrame(tick);
         };
         requestAnimationFrame(tick);
+      };
+      new IntersectionObserver((entries, observer) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        run();
       }, { threshold: 0.6 }).observe(counter);
     });
     // Header state, scroll progress and the process path drawing.
@@ -1299,7 +1309,7 @@
       description = rtl ? "روتي بوت ووكيل ذكاء اصطناعي داخل ERPNext: يرد من بيانات شركتك، ويجهّز المسودات بموافقتك، ويقترح القرارات ببحوث العمليات (OR)." : "Rooty is a chatbot and AI agent inside ERPNext. It answers from your data, prepares drafts for your approval and suggests decisions using operations research (OR).";
     } else if (currentSuffix === "about") {
       content = aboutPage(); title = labels.navAbout;
-      description = rtl ? "تعرّف على مؤسس Digital Roots Solutions: خبرة منذ 2019 في مشروعات ERP للصناعات المختلفة والبيع والتجارة والخدمات وقطاعات أخرى." : "Meet the founder of Digital Roots Solutions: ERP experience since 2019 across manufacturing industries, sales, trading, services and other sectors.";
+      description = rtl ? "تعرّف على مؤسس Digital Roots Solutions: خبرة ERP منذ 2019 في تصنيع الأغذية والشوكولاتة والملابس والفلاتر، والتوزيع والجملة ونقاط البيع والخدمات." : "Meet the founder of Digital Roots Solutions: ERP experience since 2019 in food, chocolate, clothing and filter manufacturing, distribution, wholesale, point of sale and services.";
     } else if (currentSuffix === "privacy") {
       content = privacyPage(); title = labels.privacyTitle; description = labels.privacyIntro;
     } else if (module) {
