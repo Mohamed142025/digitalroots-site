@@ -622,38 +622,91 @@
       ${ctaBand("Rooty · Roots AI")}
     </main>`;
   }
+  // Project and trainee figures are the founder's own. The department list describes the
+  // training we offer, not past trainees, so it carries no figures.
   function aboutPage() {
     const n = (value) => `<bdi dir="ltr">${value}</bdi>`;
-    const stats = rtl ? [
-      ["2019", "بداية العمل في تنفيذ وتطوير مشروعات ERP والتجارة الإلكترونية", ""],
-      ["+20", "مشروعًا في القطاع الطبي", "مصر · ليبيا · المغرب"],
-      ["+25", "مشروعًا منفّذًا في صناعات مختلفة", "مصر · السعودية"],
-      ["+35", "مشروعًا تمت إدارتها في صناعات مختلفة", ""]
-    ] : [
-      ["2019", "Started implementing and developing ERP and e-commerce projects", ""],
-      ["20+", "healthcare projects", "Egypt · Libya · Morocco"],
-      ["25+", "projects implemented across different industries", "Egypt · Saudi Arabia"],
-      ["35+", "projects managed across different industries", ""]
-    ];
-    const trained = rtl
-      ? [["+500", "من التمريض"], ["+250", "طبيب"], ["+220", "متخصص مبيعات"], ["+170", "محاسب"]]
-      : [["500+", "nurses"], ["250+", "doctors"], ["220+", "sales specialists"], ["170+", "accountants"]];
     const founder = rtl ? "محمد سيد" : "Mohamed Sayed";
+    const stats = rtl ? [
+      ["+35", "مشروعًا تمت إدارته", "صناعات مختلفة"],
+      ["+25", "مشروعًا تم تنفيذه", "صناعات مختلفة · مصر والسعودية"],
+      ["+1,140", "متدرب", "من فرق وتخصصات مختلفة"],
+      ["4", "دول", "مصر · السعودية · ليبيا · المغرب"]
+    ] : [
+      ["35+", "projects managed", "Different industries"],
+      ["25+", "projects implemented", "Different industries · Egypt and Saudi Arabia"],
+      ["1,140+", "people trained", "Different teams and specialisms"],
+      ["4", "countries", "Egypt · Saudi Arabia · Libya · Morocco"]
+    ];
+    const sectors = rtl ? [
+      { title: "الصناعات المختلفة", text: "من دخول الخامات إلى خروج المنتج، تتابع الإنتاج والمخزون والتكلفة في مكان واحد.", asks: ["كم تكلفة المنتج الحقيقية؟", "هل الخامات تكفي أوامر التشغيل؟", "أين يزيد الهالك؟"], flow: [["▦", "الخامات"], ["⚙", "التشغيل"], ["◉", "الجودة"], ["▤", "المخزن"], ["◈", "التكلفة"]] },
+      { title: "البيع والتجارة", text: "اربط البيع بالمخزون والتحصيل، من عرض السعر إلى السداد.", asks: ["ما الأصناف الراكدة؟", "من تأخر في السداد؟"], flow: [["▣", "عرض سعر"], ["↗", "بيع"], ["▦", "تسليم"], ["◈", "تحصيل"]] },
+      { title: "الخدمات", text: "تابع الاتفاق والتنفيذ والفريق والفواتير في دورة واحدة.", asks: ["ما الذي نُفّذ ولم يُفوتر؟", "هل الفريق محمّل فوق طاقته؟"], flow: [["▣", "اتفاق"], ["⌑", "تنفيذ"], ["◈", "فاتورة"], ["⌁", "متابعة"]] }
+    ] : [
+      { title: "Manufacturing industries", text: "From raw materials to finished products, follow production, stock and cost in one place.", asks: ["What does each product really cost?", "Is there enough material for our work orders?", "Where is scrap increasing?"], flow: [["▦", "Materials"], ["⚙", "Production"], ["◉", "Quality"], ["▤", "Stock"], ["◈", "Cost"]] },
+      { title: "Sales and trading", text: "Connect sales with stock and collections, from quotation to payment.", asks: ["Which items are not moving?", "Who is late to pay?"], flow: [["▣", "Quote"], ["↗", "Sale"], ["▦", "Delivery"], ["◈", "Payment"]] },
+      { title: "Services", text: "Follow agreements, delivery, teams and billing in one cycle.", asks: ["What is done but not yet billed?", "Is the team overloaded?"], flow: [["▣", "Agreement"], ["⌑", "Delivery"], ["◈", "Invoice"], ["⌁", "Follow-up"]] }
+    ];
+    const departments = rtl ? [
+      ["⚙", "الإنتاج والتشغيل", "أوامر التشغيل وصرف الخامات وتسجيل الإنتاج"],
+      ["↗", "المبيعات", "عروض الأسعار وأوامر البيع ومتابعة العملاء"],
+      ["▦", "المخازن", "الاستلام والصرف والتحويل والجرد"],
+      ["◈", "الحسابات والمالية", "الفواتير والتحصيل والقيود والتقارير"],
+      ["⇩", "المشتريات", "طلبات وأوامر الشراء ومتابعة الموردين"],
+      ["◉", "الجودة", "الفحص وتسجيل النتائج والمرفوضات"],
+      ["⟳", "الصيانة", "مواعيد الصيانة والزيارات والأعطال"],
+      ["♧", "الموارد البشرية", "الحضور والإجازات والرواتب"],
+      ["⌁", "خدمة العملاء", "تسجيل الطلبات ومتابعتها حتى الحل"],
+      ["⌑", "الإدارة", "متابعة المؤشرات وقراءة التقارير"]
+    ] : [
+      ["⚙", "Production", "Work orders, material issue and output"],
+      ["↗", "Sales", "Quotations, sales orders and customer follow-up"],
+      ["▦", "Warehouses", "Receipts, issues, transfers and stock counts"],
+      ["◈", "Accounting and finance", "Invoices, collections, entries and reports"],
+      ["⇩", "Purchasing", "Purchase requests, orders and supplier follow-up"],
+      ["◉", "Quality", "Inspections, results and rejected items"],
+      ["⟳", "Maintenance", "Schedules, visits and breakdowns"],
+      ["♧", "Human resources", "Attendance, leave and payroll"],
+      ["⌁", "Customer service", "Logging requests and following them to resolution"],
+      ["⌑", "Management", "Tracking indicators and reading reports"]
+    ];
+    const steps = rtl ? [
+      ["نفهم دورة العمل", "نراجع الخطوات والأدوار والبيانات مع فريقك."],
+      ["نتفق على النطاق", "نوضح ما يقدمه ERPNext وما يحتاج إعدادًا أو تطويرًا."],
+      ["نجهّز ونختبر", "نضبط النظام ونختبره على حالات من شغلك."],
+      ["ندرّب ونبدأ", "يتدرب كل فريق على دوره، ثم يبدأ التشغيل."]
+    ] : [
+      ["Understand the work", "We review steps, roles and data with your team."],
+      ["Agree the scope", "We show what ERPNext covers and what needs setup or development."],
+      ["Set up and test", "We configure the system and test it with cases from your work."],
+      ["Train and go live", "Each team learns its role, then you start."]
+    ];
+    const flow = (items) => `<ol class="about-flow">${items.map(([icon, text]) => `<li><span>${iconSvg(icon)}</span>${esc(text)}</li>`).join("")}</ol>`;
     return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: labels.navAbout }])}
       <section class="about-hero">
-        <figure class="about-photo"><img src="/assets/team/mohamed-sayed-1000.webp" srcset="/assets/team/mohamed-sayed-560.webp 560w, /assets/team/mohamed-sayed-1000.webp 1000w" sizes="(max-width: 920px) 90vw, 480px" width="1000" height="1250" fetchpriority="high" alt="${rtl ? "محمد سيد، مؤسس Digital Roots Solutions" : "Mohamed Sayed, founder of Digital Roots Solutions"}"></figure>
-        <div class="about-copy"><p class="eyebrow">${labels.navAbout}</p>
-          <h1>${rtl ? "خبرة عملية في أنظمة ERP منذ 2019" : "Hands-on ERP experience since 2019"}</h1>
-          <p class="about-founder"><b>${founder}</b><span>${rtl ? "مؤسس Digital Roots Solutions" : "Founder, Digital Roots Solutions"}</span></p>
-          <p>${rtl ? "خبرة في تنفيذ وتطوير مشروعات ERP والتجارة الإلكترونية، شملت القطاع الطبي في مصر وليبيا والمغرب، وصناعات مختلفة في مصر والسعودية. من التنفيذ والتطوير إلى إدارة المشروعات وتدريب الفرق على استخدام النظام." : "Experience implementing and developing ERP and e-commerce projects, covering healthcare in Egypt, Libya and Morocco, and a range of industries in Egypt and Saudi Arabia: from implementation and development to managing projects and training teams to use the system."}</p>
-          <div class="hero-actions">${linkButton(labels.demoButton, localPath("request-demo"))}</div></div>
+        <div class="about-panel">
+          <div class="about-copy"><p class="eyebrow">${labels.navAbout}</p>
+            <h1>${rtl ? "نفهم شغلك قبل أن نبني نظامك." : "We learn how you work before we build your system."}</h1>
+            <p class="about-lead">${rtl ? "كيف تُصنع منتجاتك؟ كيف تبيع وتقدّم خدماتك؟ وأين يتعطل العمل؟ نبدأ من هنا، ثم ننفّذ النظام وندرّب فريقك عليه." : "How do you make, sell and deliver? Where does work get stuck? We start there, then implement the system and train your team to use it."}</p>
+            <div class="hero-actions">${linkButton(labels.demoButton, localPath("request-demo"))}<a class="button button-secondary" href="${whatsappHref}" target="_blank" rel="noopener noreferrer">${rtl ? "كلّمنا على واتساب" : "Chat on WhatsApp"}</a></div></div>
+          <figure class="about-photo"><img src="/assets/team/mohamed-sayed-1000.webp" srcset="/assets/team/mohamed-sayed-560.webp 560w, /assets/team/mohamed-sayed-1000.webp 1000w" sizes="(max-width: 920px) 100vw, 600px" width="1000" height="1250" fetchpriority="high" alt="${rtl ? "محمد سيد، مؤسس Digital Roots Solutions" : "Mohamed Sayed, founder of Digital Roots Solutions"}">
+            <figcaption><b>${founder}</b><span>${rtl ? "مؤسس Digital Roots Solutions" : "Founder, Digital Roots Solutions"}</span><small>${rtl ? "خبرة في مشروعات ERP والتجارة الإلكترونية منذ 2019" : "ERP and e-commerce projects since 2019"}</small></figcaption></figure>
+        </div>
+        <dl class="about-stats">${stats.map(([value, text, note]) => `<div><dt>${esc(text)}<small>${esc(note)}</small></dt><dd>${n(value)}</dd></div>`).join("")}</dl>
+        <p class="about-note">${rtl ? "الأرقام تمثل الخبرة المهنية للمؤسس منذ 2019." : "Figures represent the founder's professional experience since 2019."}</p>
       </section>
-      <section class="section about-numbers">${sectionIntro(rtl ? "الخبرة بالأرقام" : "Experience in numbers", rtl ? "مشروعات في أكثر من قطاع ودولة" : "Projects across sectors and countries")}
-        <div class="about-stats">${stats.map(([value, text, place]) => `<article class="stat about-stat"><b>${n(value)}</b><span>${esc(text)}</span>${place ? `<small>${esc(place)}</small>` : ""}</article>`).join("")}</div></section>
-      <section class="section about-training">${sectionIntro(rtl ? "تدريب الفرق" : "Team training", rtl ? "أكثر من 1,140 متدرب" : "More than 1,140 people trained", rtl ? "تدريب لكل فريق حسب دوره وشغله اليومي على النظام." : "Training for each team based on its role and daily work in the system.", true)}
-        <div class="about-trained">${trained.map(([value, text]) => `<article class="principle"><b>${n(value)}</b><span>${esc(text)}</span></article>`).join("")}</div>
-        <p class="about-note">${rtl ? "الأرقام تمثل الخبرة المهنية للمؤسس منذ 2019." : "Figures represent the founder's professional experience since 2019."}</p></section>
-      ${ctaBand(labels.homeKicker)}
+      <section class="section about-sectors">${sectionIntro(rtl ? "القطاعات" : "Sectors", rtl ? "نبدأ من الأسئلة التي تشغلك." : "We start with the questions that matter to you.", rtl ? "لكل قطاع دورة عمل مختلفة. هذه أمثلة لأسئلة نجهّز النظام ليساعدك على إجابتها." : "Every sector works differently. These are examples of questions we set up the system to help you answer.")}
+        <div class="about-tiles">${sectors.map((item, i) => `<article class="about-tile${i ? "" : " is-lead"}"><div class="about-tile-copy"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p><ul class="about-asks">${item.asks.map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div>${flow(item.flow)}</article>`).join("")}</div>
+        <ul class="about-more">
+          <li>${iconSvg("⌘")}<span><b>${rtl ? "التجارة الإلكترونية" : "E-commerce"}</b>${rtl ? "ربط المتجر بالطلبات والمخزون والحسابات" : "Connecting the store to orders, stock and accounts"}</span></li>
+          <li>${iconSvg("heart")}<span><b>${rtl ? "القطاع الطبي" : "Healthcare"}</b>${rtl ? "أكثر من 20 مشروعًا في مصر وليبيا والمغرب" : "More than 20 projects in Egypt, Libya and Morocco"}</span></li>
+        </ul></section>
+      <section class="section about-training"><div class="about-training-copy">${sectionIntro(rtl ? "التدريب" : "Training", rtl ? "كل إدارة تتدرب على شغلها." : "Every department learns its own work.", rtl ? "لا يحتاج أمين المخزن إلى تدريب المحاسب نفسه. نقسّم التدريب حسب دور كل فريق ومهامه اليومية." : "A storekeeper does not need the same training as an accountant. We plan training around each team's role and daily tasks.")}
+          <p class="about-breakdown"><b>${rtl ? "ضمن خبرة التدريب السابقة" : "Previous training experience includes"}</b>${rtl ? `${n("+220")} متخصص مبيعات، و${n("+170")} محاسب، و${n("+750")} من الأطباء والتمريض.` : "220+ sales specialists, 170+ accountants, and 750+ doctors and nurses."}</p></div>
+        <ul class="about-departments">${departments.map(([icon, title, text]) => `<li>${iconSvg(icon)}<span><b>${esc(title)}</b>${esc(text)}</span></li>`).join("")}</ul></section>
+      <section class="section about-process">${sectionIntro(rtl ? "طريقة العمل" : "How we work", rtl ? "تعرف ماذا سيحدث في كل خطوة." : "Know what happens at every step.")}
+        <ol class="about-steps">${steps.map(([title, text]) => `<li><h3>${esc(title)}</h3><p>${esc(text)}</p></li>`).join("")}</ol></section>
+      ${ctaBand(rtl ? "الخطوة الأولى" : "First step")}
     </main>`;
   }
   function privacyPage() {
@@ -793,6 +846,9 @@
         ".screenshot-gallery figure",
         ".supplied-image-section figure",
         ".phone",
+        ".about-tile",
+        ".about-departments li",
+        ".about-steps li",
         ".related-links > a",
         ".implementation-list li",
         ".kpi-list li",
@@ -1243,7 +1299,7 @@
       description = rtl ? "روتي بوت ووكيل ذكاء اصطناعي داخل ERPNext: يرد من بيانات شركتك، ويجهّز المسودات بموافقتك، ويقترح القرارات ببحوث العمليات (OR)." : "Rooty is a chatbot and AI agent inside ERPNext. It answers from your data, prepares drafts for your approval and suggests decisions using operations research (OR).";
     } else if (currentSuffix === "about") {
       content = aboutPage(); title = labels.navAbout;
-      description = rtl ? "تعرّف على مؤسس Digital Roots Solutions: خبرة منذ 2019 في تنفيذ وتطوير مشروعات ERP للقطاع الطبي وصناعات مختلفة في مصر ودول عربية." : "Meet the founder of Digital Roots Solutions: ERP implementation and development since 2019 in healthcare and other industries across Egypt and the region.";
+      description = rtl ? "تعرّف على مؤسس Digital Roots Solutions: خبرة منذ 2019 في مشروعات ERP للصناعات المختلفة والبيع والتجارة والخدمات وقطاعات أخرى." : "Meet the founder of Digital Roots Solutions: ERP experience since 2019 across manufacturing industries, sales, trading, services and other sectors.";
     } else if (currentSuffix === "privacy") {
       content = privacyPage(); title = labels.privacyTitle; description = labels.privacyIntro;
     } else if (module) {
