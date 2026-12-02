@@ -60,7 +60,7 @@ test("redirects the root to Arabic and preserves a branded not-found page status
   t.after(() => new Promise((resolve, reject) => server.close((error) => error ? reject(error) : resolve())));
   const origin = `http://127.0.0.1:${server.address().port}`;
   const rootResponse = await fetch(origin, { redirect: "manual" });
-  assert.equal(rootResponse.status, 302);
+  assert.equal(rootResponse.status, 301);
   assert.equal(rootResponse.headers.get("location"), "/ar/");
   const notFound = await fetch(`${origin}/en/unknown-page/`);
   assert.equal(notFound.status, 404);

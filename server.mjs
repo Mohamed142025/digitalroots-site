@@ -392,7 +392,8 @@ export function createAppServer() {
     }
     if ((request.method === "GET" || request.method === "HEAD") && url.pathname === "/") {
       // Keep the query string: ad links carry utm_* and click identifiers.
-      response.writeHead(302, { Location: `/ar/${url.search}`, "Cache-Control": "no-store" });
+      // Permanent, so search engines treat /ar/ (not the bare domain) as the page to index.
+      response.writeHead(301, { Location: `/ar/${url.search}`, "Cache-Control": "public, max-age=3600" });
       response.end();
       return;
     }
