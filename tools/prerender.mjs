@@ -100,9 +100,10 @@ function page(pathname, { canonicalPath, alternates = true, noindex = false } = 
     tags.push(`<link rel="canonical" href="${ORIGIN}${canonicalPath}">`);
   }
   if (alternates) {
-    tags.push(`<link rel="alternate" hreflang="ar" href="${ORIGIN}/ar/${suffix}">`);
-    tags.push(`<link rel="alternate" hreflang="en" href="${ORIGIN}/en/${suffix}">`);
-    tags.push(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}/ar/${suffix}">`);
+    // Only languages the page exists in (most articles are Arabic only).
+    const langs = ["ar", "en"].filter((l) => routeSet.has(`/${l}/${suffix}`));
+    for (const l of langs) tags.push(`<link rel="alternate" hreflang="${l}" href="${ORIGIN}/${l}/${suffix}">`);
+    tags.push(`<link rel="alternate" hreflang="x-default" href="${ORIGIN}/${langs.includes("ar") ? "ar" : "en"}/${suffix}">`);
   }
   const orgId = `${ORIGIN}/#organization`;
   const graph = [
@@ -168,6 +169,7 @@ function page(pathname, { canonicalPath, alternates = true, noindex = false } = 
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
 const routes = [...sitemap.matchAll(/<loc>(?:https?:\/\/[^/<]+)?(\/[^<]+)<\/loc>/g)].map((m) => m[1]);
 if (routes.length < 2) throw new Error("No routes found in sitemap.xml");
+const routeSet = new Set(routes);
 for (const route of routes) {
   const target = resolve(root, `.${route}index.html`);
   mkdirSync(dirname(target), { recursive: true });

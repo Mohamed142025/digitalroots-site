@@ -245,3 +245,14 @@ test("marks each prerendered page with its route so the browser can keep it", as
   assert.match(await (await fetch(`${origin}/en/blog/product-cost/`)).text(), /data-prerendered="en\/blog\/product-cost"/);
   assert.equal((await fetch(`${origin}/assets/rooty/rooty-wave-half.webp`)).status, 200);
 });
+
+test("serves Arabic-only articles without an English version or English alternate", async (t) => {
+  const origin = await withServer(t);
+  const ar = await (await fetch(`${origin}/ar/blog/reorder-point/`)).text();
+  assert.match(ar, /"@type":"Article"/);
+  assert.doesNotMatch(ar, /hreflang="en"/);
+  assert.match(ar, /href="\/en\/blog\/" lang="en"/);
+  assert.equal((await fetch(`${origin}/en/blog/reorder-point/`)).status, 404);
+  const index = await (await fetch(`${origin}/ar/blog/`)).text();
+  assert.equal((index.match(/class="blog-card"/g) || []).length + 1, 11);
+});

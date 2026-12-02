@@ -227,6 +227,13 @@
   function card(icon, title, text, href, action, index = 0) {
     return `<a class="content-card spot" data-tilt href="${esc(href)}" style="--hue:${hues[index % hues.length]}"><span class="card-num" aria-hidden="true">${String(index + 1).padStart(2, "0")}</span><span class="card-icon" aria-hidden="true">${iconSvg(icon)}</span><h3>${esc(title)}</h3><p>${esc(text)}</p><span class="text-link">${esc(action)} <span aria-hidden="true">↗</span></span></a>`;
   }
+  function languageSwitchHref() {
+    if (route[0] === "blog" && route.length === 2) {
+      const item = articles.find((entry) => entry.slug === slug);
+      if (item && !inLang(item, rtl ? "en" : "ar")) return `/${rtl ? "en" : "ar"}/blog/`;
+    }
+    return otherLanguagePath;
+  }
   function header() {
     return `<header class="site-header"><div class="header-inner">
       <a class="brand" href="${localPath()}" aria-label="${esc(data.brand)} — ${labels.navHome}">
@@ -246,7 +253,7 @@
         <a class="header-cta" href="${localPath("request-demo")}"><span class="cta-spark" aria-hidden="true"></span>${labels.navDemo}</a>
         <div class="nav-tools">
           <button class="sound-toggle" type="button" aria-pressed="${sound.on}" aria-label="${rtl ? "أصوات روتي" : "Rooty sounds"}" title="${rtl ? "تشغيل/إيقاف الأصوات" : "Sound on/off"}"><svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="snd-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="snd-off" d="m16 9.5 5 5m0-5-5 5"/></svg></button>
-          <a class="language-toggle" href="${esc(otherLanguagePath)}" lang="${rtl ? "en" : "ar"}" aria-label="${labels.language}">${labels.language}</a>
+          <a class="language-toggle" href="${esc(languageSwitchHref())}" lang="${rtl ? "en" : "ar"}" aria-label="${labels.language}">${labels.language}</a>
           <button class="theme-toggle" type="button" aria-label="${document.documentElement.dataset.theme === "dark" ? labels.themeLight : labels.themeDark}" title="${document.documentElement.dataset.theme === "dark" ? labels.themeLight : labels.themeDark}">
             <svg class="theme-icon" viewBox="0 0 24 24" aria-hidden="true"><circle class="icon-sun" cx="12" cy="12" r="3.5"></circle><path class="icon-sun" d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path><path class="icon-moon" d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path></svg>
           </button>
@@ -687,24 +694,19 @@
       ["Can I follow the factory from my phone?", "Yes. It works in the phone's browser, so you can follow stock, production, sales and reports within your permissions."],
       ["Do we have to change how we work?", "We start from how you work today and show what the system does as standard and what needs setup or development first."]
     ];
-    const title = rtl ? "نظام ERP للمصانع: اعرف تكلفة منتجك وتابع إنتاجك" : "Factory ERP: know your product cost and follow production";
-    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: rtl ? "المصانع" : "Factories" }])}${heroIntro(rtl ? "للمصانع" : "For factories", title, rtl ? "نظام واحد يربط الخامات والإنتاج والمخازن والمبيعات والحسابات، فتعرف تكلفة كل منتج وتتابع مصنعك من أي مكان." : "One system connects materials, production, stock, sales and accounts, so you know what each product costs and can follow your factory from anywhere.", `<div class="hero-actions">${linkButton(labels.demoButton, localPath("request-demo"))}<a class="button button-secondary" href="${whatsappHref}" target="_blank" rel="noopener noreferrer">${rtl ? "كلّمنا على واتساب" : "Chat on WhatsApp"}</a></div>`, "rooty:cubes", rtl ? "ERP للمصانع" : "Factory ERP")}
-      <section class="section">${sectionIntro(rtl ? "مشاكل بنقابلها" : "Problems we see", rtl ? "أربع مشاكل تتكرر في المصانع، وحلها في النظام" : "Four problems factories share, and how the system handles them")}
-        <div class="fx-problems">${problems.map(([icon, head, pain, fix]) => `<article class="fx-problem"><span class="fx-icon">${iconSvg(icon)}</span><h3>${esc(head)}</h3><p>${esc(pain)}</p><p class="fx-fix"><b>${rtl ? "مع النظام" : "With the system"}</b>${esc(fix)}</p></article>`).join("")}</div></section>
-      <section class="section fx-flow-section"><div class="about-tiles"><article class="about-tile is-lead"><div class="about-tile-copy"><h2>${rtl ? "من الخامة إلى تكلفة المنتج" : "From raw material to product cost"}</h2><p>${rtl ? "كل خطوة في المصنع تُسجَّل في مكانها، فتتجمع التكلفة تلقائيًا بدل حسابها في آخر الشهر." : "Each step is recorded where it happens, so cost builds up automatically instead of being worked out at month end."}</p><ul class="about-asks">${(rtl ? ["كم تكلفة المنتج الحقيقية؟", "هل الخامات تكفي أوامر التشغيل؟", "أين يزيد الهالك؟"] : ["What does each product really cost?", "Is there enough material for our work orders?", "Where is scrap increasing?"]).map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div><div class="about-tile-side"><ol class="about-flow">${(rtl ? [["▦", "الخامات"], ["⚙", "التشغيل"], ["◉", "الجودة"], ["▤", "المخزن"], ["◈", "التكلفة"]] : [["▦", "Materials"], ["⚙", "Production"], ["◉", "Quality"], ["▤", "Stock"], ["◈", "Cost"]]).map(([icon, text]) => `<li><span>${iconSvg(icon)}</span>${esc(text)}</li>`).join("")}</ol></div></article></div></section>
-      <section class="section fx-outcome-section">${sectionIntro(rtl ? "من خبرتنا مع المصانع" : "From our work with factories", rtl ? "ما يتغير مع صاحب المصنع بعد تشغيل النظام" : "What changes for the factory owner once the system runs", "", true)}
-        <ul class="fx-outcomes">${outcomes.map(([icon, text]) => `<li>${iconSvg(icon)}<span>${esc(text)}</span></li>`).join("")}</ul>
-        <p class="about-note">${rtl ? "النتائج تختلف حسب بيانات كل مصنع والتزام فريقه بتسجيل الحركة." : "Results depend on each factory's data and on its team recording every movement."}</p></section>
-      <section class="section fx-industries">${sectionIntro(rtl ? "من خبرة المؤسس" : "From the founder's experience", rtl ? "مصانع اشتغلنا معاها" : "Factories we have worked with", rtl ? "لكل صناعة احتياجات مختلفة، والنظام يُضبط عليها." : "Each industry has its own needs, and the system is set up for them.")}
-        <ul class="about-departments">${industries.map(([icon, head, text]) => `<li>${iconSvg(icon)}<span><b>${esc(head)}</b>${esc(text)}</span></li>`).join("")}</ul></section>
-      <section class="section fx-rooty"><div class="fx-rooty-card">${rooty("think", "fx-rooty-img")}<div>${sectionIntro("Rooty · Roots AI", rtl ? "روتي يقترح خطة الإنتاج" : "Rooty suggests the production plan", rtl ? "داخل ERPNext، يقترح روتي خطة الإنتاج الأسبوعية وجدولة أوامر التشغيل بنماذج بحوث العمليات (OR)، ويوضح سبب كل اقتراح، والقرار لفريقك." : "Inside ERPNext, Rooty suggests the weekly production plan and work order scheduling using operations research (OR) models, explains each suggestion, and leaves the decision to your team.")}${linkButton(rtl ? "اعرف روتي بيعمل إيه" : "See what Rooty can do", localPath("rooty"), true)}</div></div></section>
-      <section class="section about-process">${sectionIntro(rtl ? "نبدأ إزاي؟" : "How we start", rtl ? "تعرف ماذا سيحدث في كل خطوة." : "Know what happens at every step.")}
-        <ol class="about-steps">${steps.map(([head, text]) => `<li><h3>${esc(head)}</h3><p>${esc(text)}</p></li>`).join("")}</ol></section>
-      <section class="section fx-faq">${sectionIntro(rtl ? "أسئلة شائعة" : "Questions", rtl ? "أسئلة أصحاب المصانع" : "What factory owners ask")}
-        ${faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
-        <p class="fx-links">${rtl ? "اقرأ كمان: " : "Read also: "}<a href="${localPath("blog/product-cost")}">${rtl ? "إزاي تحسب تكلفة المنتج الحقيقية في مصنعك؟" : "How to calculate the real cost of a product"}</a><br>${rtl ? "تفاصيل أكثر:" : "More detail:"} ${[["erpnext-modules/manufacturing", rtl ? "وحدة التصنيع" : "Manufacturing"], ["erpnext-modules/stock", rtl ? "المخزون" : "Stock"], ["erpnext-modules/quality", rtl ? "الجودة" : "Quality"], ["erpnext-modules/accounting", rtl ? "المحاسبة" : "Accounting"], ["services/migration", rtl ? "ترحيل البيانات" : "Data migration"]].map(([path, text]) => `<a href="${localPath(path)}">${esc(text)}</a>`).join(" · ")}</p></section>
-      ${ctaBand(rtl ? "للمصانع" : "For factories")}
-    </main>`;
+    return industryPage({
+      key: "factory", crumb: rtl ? "المصانع" : "Factories", eyebrow: rtl ? "للمصانع" : "For factories",
+      title: rtl ? "اعرف تكلفة منتجك، وتابع مصنعك من مكان واحد" : "Know what each product costs and run your factory from one place",
+      lead: rtl ? "نظام ERP واحد يربط الخامات والإنتاج والمخازن والمبيعات والحسابات، فتعرف تكلفة كل منتج وتتابع مصنعك من أي مكان." : "One ERP system connects materials, production, stock, sales and accounts, so you know what each product costs and can follow your factory from anywhere.",
+      mock: factoryMock(), problems,
+      flow: { title: rtl ? "من الخامة إلى تكلفة المنتج" : "From raw material to product cost", text: rtl ? "كل خطوة في المصنع تُسجَّل في مكانها، فتتجمع التكلفة تلقائيًا بدل حسابها في آخر الشهر." : "Each step is recorded where it happens, so cost builds up automatically instead of being worked out at month end.", asks: rtl ? ["كم تكلفة المنتج الحقيقية؟", "هل الخامات تكفي أوامر التشغيل؟", "أين يزيد الهالك؟"] : ["What does each product really cost?", "Is there enough material for our work orders?", "Where is scrap increasing?"], steps: rtl ? [["▦", "الخامات"], ["⚙", "التشغيل"], ["◉", "الجودة"], ["▤", "المخزن"], ["◈", "التكلفة"]] : [["▦", "Materials"], ["⚙", "Production"], ["◉", "Quality"], ["▤", "Stock"], ["◈", "Cost"]] },
+      outcomes, outcomesHead: rtl ? ["من خبرتنا مع المصانع", "ما يتغير مع صاحب المصنع بعد تشغيل النظام"] : ["From our work with factories", "What changes for the factory owner once the system runs"],
+      outcomesNote: rtl ? "النتائج تختلف حسب بيانات كل مصنع والتزام فريقه بتسجيل الحركة." : "Results depend on each factory's data and on its team recording every movement.",
+      groups: industries, groupsHead: rtl ? ["من خبرة المؤسس", "مصانع اشتغلنا معاها", "لكل صناعة احتياجات مختلفة، والنظام يُضبط عليها."] : ["From the founder's experience", "Factories we have worked with", "Each industry has its own needs, and the system is set up for them."],
+      rootyPose: "think", rootyHead: rtl ? ["روتي يقترح خطة الإنتاج", "داخل ERPNext، يقترح روتي خطة الإنتاج الأسبوعية وجدولة أوامر التشغيل بنماذج بحوث العمليات (OR)، ويوضح سبب كل اقتراح، والقرار لفريقك."] : ["Rooty suggests the production plan", "Inside ERPNext, Rooty suggests the weekly production plan and work order scheduling using operations research (OR) models, explains each suggestion, and leaves the decision to your team."],
+      steps, faq, faqTitle: rtl ? "أسئلة أصحاب المصانع" : "What factory owners ask",
+      links: [["erpnext-modules/manufacturing", rtl ? "وحدة التصنيع" : "Manufacturing"], ["erpnext-modules/stock", rtl ? "المخزون" : "Stock"], ["erpnext-modules/quality", rtl ? "الجودة" : "Quality"], ["erpnext-modules/accounting", rtl ? "المحاسبة" : "Accounting"], ["services/migration", rtl ? "ترحيل البيانات" : "Data migration"]]
+    });
   }
   // Distribution, wholesale and retail landing page. Problems, outcomes and customer types are the
   // owner's answers; "with the system" lines describe standard ERPNext features.
@@ -758,51 +760,143 @@
       ["Test a full cycle", "From quotation to delivery, invoice and payment."],
       ["Train and go live", "Each team learns its role, then you start."]
     ];
-    const title = rtl ? "نظام ERP للتوزيع والجملة: اعرف مين عليه فلوس وإيه اللي راكد" : "ERP for distribution and wholesale: know who owes you and what is not moving";
-    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: rtl ? "التوزيع والجملة" : "Distribution and wholesale" }])}${heroIntro(rtl ? "للتوزيع والجملة ونقاط البيع" : "For distribution, wholesale and retail", title, rtl ? "نظام واحد يربط المبيعات والمخازن والفروع والتحصيل، فتعرف ديونك ومخزونك وأسعارك في أي وقت." : "One system connects sales, warehouses, branches and collections, so you always know your receivables, stock and prices.", `<div class="hero-actions">${linkButton(labels.demoButton, localPath("request-demo"))}<a class="button button-secondary" href="${whatsappHref}" target="_blank" rel="noopener noreferrer">${rtl ? "كلّمنا على واتساب" : "Chat on WhatsApp"}</a></div>`, "rooty:wave", rtl ? "ERP للتوزيع" : "Distribution ERP")}
-      <section class="section">${sectionIntro(rtl ? "مشاكل بنقابلها" : "Problems we see", rtl ? "أربع مشاكل تتكرر في التوزيع والجملة، وحلها في النظام" : "Four problems in distribution and wholesale, and how the system handles them")}
-        <div class="fx-problems">${problems.map(([icon, head, pain, fix]) => `<article class="fx-problem"><span class="fx-icon">${iconSvg(icon)}</span><h3>${esc(head)}</h3><p>${esc(pain)}</p><p class="fx-fix"><b>${rtl ? "مع النظام" : "With the system"}</b>${esc(fix)}</p></article>`).join("")}</div></section>
-      <section class="section fx-flow-section"><div class="about-tiles"><article class="about-tile is-lead"><div class="about-tile-copy"><h2>${rtl ? "من عرض السعر إلى التحصيل" : "From quotation to payment"}</h2><p>${rtl ? "كل خطوة في البيع بتتسجل مرة واحدة، فالمخزون والحسابات وديون العملاء بيتحدّثوا مع بعض." : "Each sales step is recorded once, so stock, accounts and customer balances update together."}</p><ul class="about-asks">${(rtl ? ["مين عليه فلوس ومتأخر؟", "إيه الأصناف الراكدة وإيه اللي قرّب يخلص؟", "كل فرع باع كام؟"] : ["Who owes money and is late?", "Which items are not moving, and which are running out?", "How much did each branch sell?"]).map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div><div class="about-tile-side"><ol class="about-flow">${(rtl ? [["▣", "عرض سعر"], ["↗", "أمر بيع"], ["▦", "تسليم"], ["◈", "فاتورة"], ["⟳", "تحصيل"]] : [["▣", "Quote"], ["↗", "Order"], ["▦", "Delivery"], ["◈", "Invoice"], ["⟳", "Payment"]]).map(([icon, text]) => `<li><span>${iconSvg(icon)}</span>${esc(text)}</li>`).join("")}</ol></div></article></div></section>
-      <section class="section fx-outcome-section">${sectionIntro(rtl ? "من خبرتنا مع شركات التوزيع والمحلات" : "From our work with distributors and shops", rtl ? "ما يتغير مع صاحب الشركة بعد تشغيل النظام" : "What changes for the owner once the system runs", "", true)}
-        <ul class="fx-outcomes">${outcomes.map(([icon, text]) => `<li>${iconSvg(icon)}<span>${esc(text)}</span></li>`).join("")}</ul>
-        <p class="about-note">${rtl ? "النتائج تختلف حسب بيانات كل شركة والتزام فريقها بتسجيل الحركة." : "Results depend on each company's data and on its team recording every transaction."}</p></section>
-      <section class="section fx-industries">${sectionIntro(rtl ? "من خبرة المؤسس" : "From the founder's experience", rtl ? "شركات اشتغلنا معاها" : "Businesses we have worked with", rtl ? "لكل نشاط طريقة بيع مختلفة، والنظام يُضبط عليها." : "Each business sells differently, and the system is set up to match.")}
-        <ul class="about-departments">${customers.map(([icon, head, text]) => `<li>${iconSvg(icon)}<span><b>${esc(head)}</b>${esc(text)}</span></li>`).join("")}</ul></section>
-      <section class="section fx-rooty"><div class="fx-rooty-card">${rooty("laptop", "fx-rooty-img")}<div>${sectionIntro("Rooty · Roots AI", rtl ? "روتي يقولك تبدأ تحصّل من مين" : "Rooty tells you whom to collect from first", rtl ? "داخل ERPNext، يرتّب روتي العملاء حسب أولوية التحصيل، وينبّهك للأصناف الراكدة والنواقص، ويقترح نقل المخزون بين المخازن قبل ما تشتري تاني. ويوضح سبب كل اقتراح، والقرار لفريقك." : "Inside ERPNext, Rooty ranks customers by collection priority, flags dead stock and shortages, and suggests moving stock between warehouses before buying more. It explains each suggestion, and your team decides.")}${linkButton(rtl ? "اعرف روتي بيعمل إيه" : "See what Rooty can do", localPath("rooty"), true)}</div></div></section>
+    return industryPage({
+      key: "trade", crumb: rtl ? "التوزيع والجملة" : "Distribution and wholesale", eyebrow: rtl ? "للتوزيع والجملة ونقاط البيع" : "For distribution, wholesale and retail",
+      title: rtl ? "اعرف مين عليه فلوس، وإيه اللي راكد في مخزنك" : "Know who owes you and what is sitting in your warehouse",
+      lead: rtl ? "نظام ERP واحد يربط المبيعات والمخازن والفروع والتحصيل، فتعرف ديونك ومخزونك وأسعارك في أي وقت." : "One ERP system connects sales, warehouses, branches and collections, so you always know your receivables, stock and prices.",
+      mock: tradeMock(), problems,
+      flow: { title: rtl ? "من عرض السعر إلى التحصيل" : "From quotation to payment", text: rtl ? "كل خطوة في البيع بتتسجل مرة واحدة، فالمخزون والحسابات وديون العملاء بيتحدّثوا مع بعض." : "Each sales step is recorded once, so stock, accounts and customer balances update together.", asks: rtl ? ["مين عليه فلوس ومتأخر؟", "إيه الأصناف الراكدة وإيه اللي قرّب يخلص؟", "كل فرع باع كام؟"] : ["Who owes money and is late?", "Which items are not moving, and which are running out?", "How much did each branch sell?"], steps: rtl ? [["▣", "عرض سعر"], ["↗", "أمر بيع"], ["▦", "تسليم"], ["◈", "فاتورة"], ["⟳", "تحصيل"]] : [["▣", "Quote"], ["↗", "Order"], ["▦", "Delivery"], ["◈", "Invoice"], ["⟳", "Payment"]] },
+      outcomes, outcomesHead: rtl ? ["من خبرتنا مع شركات التوزيع والمحلات", "ما يتغير مع صاحب الشركة بعد تشغيل النظام"] : ["From our work with distributors and shops", "What changes for the owner once the system runs"],
+      outcomesNote: rtl ? "النتائج تختلف حسب بيانات كل شركة والتزام فريقها بتسجيل الحركة." : "Results depend on each company's data and on its team recording every transaction.",
+      groups: customers, groupsHead: rtl ? ["من خبرة المؤسس", "شركات اشتغلنا معاها", "لكل نشاط طريقة بيع مختلفة، والنظام يُضبط عليها."] : ["From the founder's experience", "Businesses we have worked with", "Each business sells differently, and the system is set up to match."],
+      rootyPose: "laptop", rootyHead: rtl ? ["روتي يقولك تبدأ تحصّل من مين", "داخل ERPNext، يرتّب روتي العملاء حسب أولوية التحصيل، وينبّهك للأصناف الراكدة والنواقص، ويقترح نقل المخزون بين المخازن قبل ما تشتري تاني. ويوضح سبب كل اقتراح، والقرار لفريقك."] : ["Rooty tells you whom to collect from first", "Inside ERPNext, Rooty ranks customers by collection priority, flags dead stock and shortages, and suggests moving stock between warehouses before buying more. It explains each suggestion, and your team decides."],
+      steps, faq, faqTitle: rtl ? "أسئلة أصحاب شركات التوزيع والمحلات" : "What distributors and shop owners ask",
+      links: [["erpnext-modules/selling", rtl ? "المبيعات" : "Selling"], ["erpnext-modules/stock", rtl ? "المخزون" : "Stock"], ["erpnext-modules/pos", rtl ? "نقطة البيع" : "Point of sale"], ["erpnext-modules/accounting", rtl ? "المحاسبة" : "Accounting"], ["services/migration", rtl ? "ترحيل البيانات" : "Data migration"]]
+    });
+  }
+  // Illustrative product-in-a-dashboard panels for the industry pages (labelled as examples).
+  function factoryMock() {
+    const parts = rtl ? [["الخامات والهالك", 960], ["العمالة المباشرة", 180], ["مصاريف التشغيل", 180]] : [["Materials and scrap", 960], ["Direct labour", 180], ["Factory overheads", 180]];
+    return `<figure class="ind-mock" aria-label="${rtl ? "مثال توضيحي لتكلفة منتج" : "Illustrative product cost"}"><figcaption><span>${rtl ? "تكلفة منتج" : "Product cost"}</span><em>${rtl ? "مثال توضيحي" : "Illustrative"}</em></figcaption>
+      <p class="ind-mock-item">${rtl ? "كرسي خشب" : "Wooden chair"}</p><p class="ind-mock-total"><b><bdi>1,320</bdi></b> ${rtl ? "جنيه" : "EGP"}</p>
+      <div class="ind-stack">${parts.map(([, v], i) => `<i class="c${i}" style="flex:${v}"></i>`).join("")}</div>
+      <ul class="ind-legend">${parts.map(([t, v], i) => `<li><i class="c${i}"></i>${esc(t)}<b><bdi>${v.toLocaleString("en-US")}</bdi></b></li>`).join("")}</ul>
+      <p class="ind-mock-note">${rtl ? "الخامات لوحدها 900 جنيه. يعني المكسب بسعر 1,500 هو 12% مش 40%." : "Materials alone are 900 EGP, so the margin at 1,500 is 12%, not 40%."} <a href="${articleHref("product-cost")}">${rtl ? "الحسبة كاملة" : "Full calculation"}</a></p></figure>`;
+  }
+  function tradeMock() {
+    const rows = [["0–30", 180000], ["31–60", 95000], ["61–90", 60000], ["+90", 45000]];
+    return `<figure class="ind-mock" aria-label="${rtl ? "مثال توضيحي لأعمار ديون العملاء" : "Illustrative receivables ageing"}"><figcaption><span>${rtl ? "أعمار ديون العملاء" : "Receivables ageing"}</span><em>${rtl ? "مثال توضيحي" : "Illustrative"}</em></figcaption>
+      <p class="ind-mock-total"><b><bdi>380,000</bdi></b> ${rtl ? "جنيه عند العملاء" : "EGP owed by customers"}</p>
+      <ul class="ind-bars">${rows.map(([d, v], i) => `<li><span>${d} ${rtl ? "يوم" : "days"}</span><i class="c${i}" style="width:${Math.round((v / 180000) * 100)}%"></i><b><bdi>${v.toLocaleString("en-US")}</bdi></b></li>`).join("")}</ul>
+      <p class="ind-mock-note">${rtl ? "الدين اللي عدّى 90 يوم أصعب في التحصيل، فبيبقى عليه الأولوية." : "Debt older than 90 days is hardest to collect, so it comes first."} <a href="${articleHref("collect-receivables")}">${rtl ? "إزاي تحصّل أسرع" : "How to collect faster"}</a></p></figure>`;
+  }
+  function industryPage(cfg) {
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: cfg.crumb }])}
+      <section class="ind-hero"><div class="ind-hero-copy"><p class="eyebrow">${esc(cfg.eyebrow)}</p><h1>${esc(cfg.title)}</h1><p class="ind-lead">${esc(cfg.lead)}</p>
+        <div class="hero-actions">${linkButton(labels.demoButton, localPath("request-demo"))}<a class="button button-secondary" href="${whatsappHref}" target="_blank" rel="noopener noreferrer">${rtl ? "كلّمنا على واتساب" : "Chat on WhatsApp"}</a></div></div>${cfg.mock}</section>
+      <section class="section ind-compare">${sectionIntro(rtl ? "مشاكل بنقابلها" : "Problems we see", rtl ? "قبل النظام، ومعاه" : "Before the system, and with it")}
+        <div class="ind-table" role="table"><div class="ind-row ind-row-head" role="row"><span role="columnheader">${rtl ? "المشكلة" : "Problem"}</span><span role="columnheader">${rtl ? "قبل" : "Before"}</span><span role="columnheader">${rtl ? "مع النظام" : "With the system"}</span></div>
+        ${cfg.problems.map(([icon, head, pain, fix]) => `<div class="ind-row" role="row"><h3 role="cell"><span class="fx-icon">${iconSvg(icon)}</span>${esc(head)}</h3><p class="ind-before" role="cell" data-label="${rtl ? "قبل" : "Before"}">${esc(pain)}</p><p class="ind-after" role="cell" data-label="${rtl ? "مع النظام" : "With the system"}">${esc(fix)}</p></div>`).join("")}</div></section>
+      <section class="section fx-flow-section"><div class="about-tiles"><article class="about-tile is-lead"><div class="about-tile-copy"><h2>${esc(cfg.flow.title)}</h2><p>${esc(cfg.flow.text)}</p><ul class="about-asks">${cfg.flow.asks.map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div><div class="about-tile-side"><ol class="about-flow">${cfg.flow.steps.map(([icon, text]) => `<li><span>${iconSvg(icon)}</span>${esc(text)}</li>`).join("")}</ol></div></article></div></section>
+      <section class="section ind-outcomes"><div class="ind-outcomes-band"><div>${sectionIntro(cfg.outcomesHead[0], cfg.outcomesHead[1])}<p class="ind-outcomes-note">${esc(cfg.outcomesNote)}</p></div><ul>${cfg.outcomes.map(([icon, text]) => `<li>${iconSvg(icon)}<span>${esc(text)}</span></li>`).join("")}</ul></div></section>
+      <section class="section ind-groups">${sectionIntro(cfg.groupsHead[0], cfg.groupsHead[1], cfg.groupsHead[2])}<div class="ind-group-grid">${cfg.groups.map(([icon, head, text], i) => `<article><span class="principle-blob" style="--pc:${hues[i % hues.length]}">${iconSvg(icon)}</span><h3>${esc(head)}</h3><p>${esc(text)}</p></article>`).join("")}</div></section>
+      <section class="section fx-rooty"><div class="fx-rooty-card">${rooty(cfg.rootyPose, "fx-rooty-img")}<div>${sectionIntro("Rooty · Roots AI", cfg.rootyHead[0], cfg.rootyHead[1])}${linkButton(rtl ? "اعرف روتي بيعمل إيه" : "See what Rooty can do", localPath("rooty"), true)}</div></div></section>
       <section class="section about-process">${sectionIntro(rtl ? "نبدأ إزاي؟" : "How we start", rtl ? "تعرف ماذا سيحدث في كل خطوة." : "Know what happens at every step.")}
-        <ol class="about-steps">${steps.map(([head, text]) => `<li><h3>${esc(head)}</h3><p>${esc(text)}</p></li>`).join("")}</ol></section>
-      <section class="section fx-faq">${sectionIntro(rtl ? "أسئلة شائعة" : "Questions", rtl ? "أسئلة أصحاب شركات التوزيع والمحلات" : "What distributors and shop owners ask")}
-        ${faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
-        <p class="fx-links">${rtl ? "تفاصيل أكثر:" : "More detail:"} ${[["erpnext-modules/selling", rtl ? "المبيعات" : "Selling"], ["erpnext-modules/stock", rtl ? "المخزون" : "Stock"], ["erpnext-modules/pos", rtl ? "نقطة البيع" : "Point of sale"], ["erpnext-modules/accounting", rtl ? "المحاسبة" : "Accounting"], ["services/migration", rtl ? "ترحيل البيانات" : "Data migration"]].map(([path, text]) => `<a href="${localPath(path)}">${esc(text)}</a>`).join(" · ")}</p></section>
-      ${ctaBand(rtl ? "للتوزيع والجملة" : "For distribution and wholesale")}
+        <ol class="about-steps">${cfg.steps.map(([head, text]) => `<li><h3>${esc(head)}</h3><p>${esc(text)}</p></li>`).join("")}</ol></section>
+      ${relatedFor(cfg.key)}
+      <section class="section ind-faq"><div class="ind-faq-head">${sectionIntro(rtl ? "أسئلة شائعة" : "Questions", cfg.faqTitle)}<p class="fx-links">${rtl ? "تفاصيل أكثر:" : "More detail:"} ${cfg.links.map(([path, text]) => `<a href="${localPath(path)}">${esc(text)}</a>`).join(" · ")}</p></div><div>${cfg.faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div></section>
+      ${ctaBand(cfg.eyebrow)}
     </main>`;
   }
+  // ---------- Articles ----------
   const articles = data.articles || [];
+  const inLang = (item, l = lang) => Boolean(item.title[l === "ar" ? 1 : 0]);
+  const langArticles = articles.filter((item) => inLang(item));
+  // Link to an article in this language, or to its Arabic version when it exists only in Arabic.
+  const articleHref = (slugName) => {
+    const item = articles.find((entry) => entry.slug === slugName);
+    return item && !inLang(item) ? `/ar/blog/${slugName}/` : localPath(`blog/${slugName}`);
+  };
+  const categoryName = (key) => choose((data.articleCategories || {})[key] || ["", ""]);
+  const categoryIcon = { choose: "◎", manufacturing: "⚙", stock: "▦", sales: "↗" };
   const dateText = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(rtl ? "ar-EG-u-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  const pickLang = (pair) => (Array.isArray(pair) ? pair[rtl ? 1 : 0] : pair);
+  function blockText(b) {
+    const parts = [b.h2, b.p, b.note, b.link].filter(Boolean).map(pickLang);
+    for (const key of ["list", "ol"]) if (b[key]) parts.push(...pickLang(b[key]));
+    if (b.table) parts.push(...pickLang(b.table.head), ...b.table.rows.flatMap((r) => pickLang(r)));
+    return parts.join(" ");
+  }
+  function readMinutes(item) {
+    const words = item.blocks.map(blockText).join(" ").split(/\s+/).filter(Boolean).length;
+    return Math.max(2, Math.ceil(words / 170));
+  }
+  const readLabel = (item) => {
+    const n = readMinutes(item);
+    if (!rtl) return `${n} min read`;
+    return n === 2 ? "دقيقتين قراءة" : n <= 10 ? `${n} دقايق قراءة` : `${n} دقيقة قراءة`;
+  };
+  function postCard(item, extra = "") {
+    const href = localPath(`blog/${item.slug}`);
+    return `<article class="blog-card${extra}" data-category="${item.category}"><a class="blog-card-top" href="${href}" data-cat="${item.category}" tabindex="-1" aria-hidden="true"><span>${iconSvg(categoryIcon[item.category] || "◈")}</span></a><div class="blog-card-body"><p class="blog-meta"><span class="blog-cat">${esc(categoryName(item.category))}</span><span>${esc(readLabel(item))}</span></p><h3><a href="${href}">${esc(choose(item.title))}</a></h3><p>${esc(choose(item.summary))}</p></div></article>`;
+  }
   function blogIndex() {
-    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: rtl ? "مقالات" : "Articles" }])}${heroIntro(rtl ? "مقالات" : "Articles", rtl ? "مقالات لأصحاب الشركات والمصانع" : "Articles for business and factory owners", rtl ? "شرح عملي من خبرتنا في تنفيذ أنظمة ERP: التكلفة والمخزون والمبيعات وإدارة الشغل." : "Practical guides from our ERP projects: cost, stock, sales and running the business.", "", "rooty:think", rtl ? "مقالات" : "Articles")}
-      <section class="section"><div class="post-list">${articles.map((item) => `<article class="post-card"><p class="post-date"><time datetime="${item.published}">${esc(dateText(item.published))}</time></p><h2><a href="${localPath(`blog/${item.slug}`)}">${esc(choose(item.title))}</a></h2><p>${esc(choose(item.summary))}</p><a class="post-more" href="${localPath(`blog/${item.slug}`)}">${rtl ? "اقرأ المقال ←" : "Read the article →"}</a></article>`).join("")}</div></section>
+    const featured = langArticles.find((item) => item.slug === data.featuredArticle) || langArticles[0];
+    const rest = langArticles.filter((item) => item !== featured);
+    const used = Object.keys(data.articleCategories || {}).filter((key) => langArticles.some((item) => item.category === key));
+    const chips = used.length > 1 ? `<div class="blog-filter" role="group" aria-label="${rtl ? "تصفية حسب القسم" : "Filter by topic"}"><button type="button" aria-pressed="true" data-filter="all">${rtl ? "الكل" : "All"} <span>${langArticles.length}</span></button>${used.map((key) => `<button type="button" aria-pressed="false" data-filter="${key}">${esc(categoryName(key))} <span>${langArticles.filter((item) => item.category === key).length}</span></button>`).join("")}</div>` : "";
+    const otherNote = !rtl && articles.length > langArticles.length ? `<p class="blog-other">More articles are available in Arabic. <a href="/ar/blog/" lang="ar">Read them in Arabic</a>.</p>` : "";
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: rtl ? "مقالات" : "Articles" }])}
+      <section class="blog-head"><p class="eyebrow">${rtl ? "مقالات" : "Articles"}</p><h1>${rtl ? "دليل عملي لأصحاب الشركات والمصانع" : "A practical guide for business and factory owners"}</h1><p>${rtl ? "شرح بسيط من خبرتنا في تنفيذ أنظمة ERP: التكلفة والمخزون والمبيعات والتحصيل، وإزاي تختار النظام وتنفّذه صح." : "Plain guides from our ERP projects: cost, stock, sales and collection, and how to choose and implement a system."}</p></section>
+      ${featured ? `<section class="blog-featured"><a class="blog-featured-card" href="${localPath(`blog/${featured.slug}`)}"><div><p class="blog-meta"><span class="blog-cat">${rtl ? "مقال مميز" : "Featured"} · ${esc(categoryName(featured.category))}</span><span>${esc(readLabel(featured))}</span></p><h2>${esc(choose(featured.title))}</h2><p>${esc(choose(featured.summary))}</p><span class="blog-featured-more">${rtl ? "اقرأ المقال ←" : "Read the article →"}</span></div><span class="blog-featured-art" aria-hidden="true">${iconSvg(categoryIcon[featured.category] || "◈")}</span></a></section>` : ""}
+      <section class="section blog-list-section">${chips}<div class="blog-grid">${rest.map((item) => postCard(item)).join("")}</div>${otherNote}</section>
+      ${ctaBand(rtl ? "مقالات" : "Articles")}
     </main>`;
   }
   function articlePage(item) {
     const title = choose(item.title);
-    const pick = (pair) => pair[rtl ? 1 : 0];
+    let section = 0;
+    const toc = [];
     const block = (b) => {
-      if (b.h2) return `<h2>${esc(pick(b.h2))}</h2>`;
-      if (b.p) return `<p>${esc(pick(b.p))}</p>`;
-      if (b.note) return `<p class="post-note">${esc(pick(b.note))}</p>`;
-      if (b.list) return `<ul>${pick(b.list).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
-      if (b.table) return `<div class="post-table"><table><thead><tr>${pick(b.table.head).map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${pick(r).map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody><tfoot><tr><th colspan="2">${esc(pick(b.table.total)[0])}</th><th>${esc(pick(b.table.total)[1])}</th></tr></tfoot></table></div>`;
+      if (b.h2) { section += 1; toc.push(pickLang(b.h2)); return `<h2 id="s${section}">${esc(pickLang(b.h2))}</h2>`; }
+      if (b.p) return `<p>${esc(pickLang(b.p))}</p>`;
+      if (b.note) return `<p class="post-note">${esc(pickLang(b.note))}</p>`;
+      if (b.list) return `<ul>${pickLang(b.list).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+      if (b.ol) return `<ol class="post-steps">${pickLang(b.ol).map((x) => `<li>${esc(x)}</li>`).join("")}</ol>`;
+      if (b.link) return `<p class="post-link"><a href="${b.to.startsWith("blog/") ? articleHref(b.to.slice(5)) : localPath(b.to)}">${esc(pickLang(b.link))}</a></p>`;
+      if (b.table) {
+        const head = pickLang(b.table.head);
+        const total = b.table.total ? pickLang(b.table.total) : null;
+        return `<div class="post-table"><table><thead><tr>${head.map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${pickLang(r).map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody>${total ? `<tfoot><tr><th colspan="${head.length - 1}">${esc(total[0])}</th><th>${esc(total[1])}</th></tr></tfoot>` : ""}</table></div>`;
+      }
       if (b.compare) { const [a, c] = [b.compare[rtl ? 1 : 0], b.compare[rtl ? 3 : 2]]; return `<div class="post-compare">${[a, c].map(([h, v, t], i) => `<div class="${i ? "is-real" : ""}"><span>${esc(h)}</span><b>${esc(v)}</b><small>${esc(t)}</small></div>`).join("")}</div>`; }
       return "";
     };
+    const body = item.blocks.map(block).join("");
+    const keys = item.keys ? pickLang(item.keys) : [];
+    const related = langArticles.filter((x) => x !== item && x.category === item.category).concat(langArticles.filter((x) => x !== item && x.category !== item.category)).slice(0, 3);
+    const cta = {
+      factory: [rtl ? "عايز تشوف ده على مصنعك؟" : "Want to see this in your factory?", rtl ? "شوف إزاي نظام ERP بيحسب التكلفة ويتابع الخامات والإنتاج والهالك." : "See how an ERP system tracks cost, materials, production and scrap.", "factory-erp", rtl ? "نظام ERP للمصانع" : "Factory ERP"],
+      trade: [rtl ? "عايز تشوف ده على شركتك؟" : "Want to see this in your business?", rtl ? "شوف إزاي نظام ERP بيتابع الديون والمخزون والفروع والأسعار." : "See how an ERP system follows debt, stock, branches and prices.", "trade-erp", rtl ? "نظام ERP للتوزيع والجملة" : "Distribution ERP"],
+      demo: [rtl ? "عايز تشوف النظام على شغلك؟" : "Want to see the system on your work?", rtl ? "احجز ديمو مجاني، ونشرحلك النظام على دورة شغل شبه شغلك." : "Book a free demo and we will walk through a workflow like yours.", "request-demo", labels.demoButton]
+    }[item.cta || "demo"];
+    const url = `https://digitalroots.pro${localPath(`blog/${item.slug}`)}`;
+    const share = [["WhatsApp", `https://api.whatsapp.com/send?text=${encodeURIComponent(`${title} ${url}`)}`], ["Facebook", `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(url)}`], ["LinkedIn", `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`]];
     return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: rtl ? "مقالات" : "Articles", href: localPath("blog") }, { label: title }])}
       <article class="post" data-published="${item.published}">
-        <header class="post-head"><p class="eyebrow">${rtl ? "للمصانع" : "For factories"}</p><h1>${esc(title)}</h1><p class="post-lead">${esc(choose(item.summary))}</p><p class="post-date">Digital Roots · <time datetime="${item.published}">${esc(dateText(item.published))}</time></p></header>
-        <div class="post-body">${item.blocks.map(block).join("")}</div>
-        <aside class="post-cta"><h2>${rtl ? "عايز تعرف تكلفة منتجاتك فعلًا؟" : "Want to know what your products really cost?"}</h2><p>${rtl ? "شوف إزاي نظام ERP بيحسب تكلفة كل منتج من قائمة المواد وأوامر التشغيل." : "See how an ERP system costs each product from its bill of materials and work orders."}</p><div class="hero-actions">${linkButton(rtl ? "نظام ERP للمصانع" : "Factory ERP", localPath("factory-erp"))}${linkButton(labels.demoButton, localPath("request-demo"), true)}</div></aside>
+        <header class="post-head"><p class="blog-meta"><span class="blog-cat">${esc(categoryName(item.category))}</span><span>${esc(readLabel(item))}</span></p><h1>${esc(title)}</h1><p class="post-lead">${esc(choose(item.summary))}</p><p class="post-date">Digital Roots · <time datetime="${item.published}">${esc(dateText(item.published))}</time></p></header>
+        <div class="post-layout">
+          <aside class="post-aside">${toc.length > 2 ? `<nav class="post-toc" aria-label="${rtl ? "محتوى المقال" : "In this article"}"><p>${rtl ? "في المقال ده" : "In this article"}</p><ol>${toc.map((t, i) => `<li><a href="#s${i + 1}">${esc(t)}</a></li>`).join("")}</ol></nav>` : ""}<div class="post-share"><p>${rtl ? "شارك المقال" : "Share"}</p>${share.map(([name, href]) => `<a href="${href}" target="_blank" rel="noopener noreferrer">${name}</a>`).join("")}</div></aside>
+          <div class="post-main">${keys.length ? `<div class="post-keys"><p>${rtl ? "الخلاصة" : "Key points"}</p><ul>${keys.map((k) => `<li>${esc(k)}</li>`).join("")}</ul></div>` : ""}<div class="post-body">${body}</div>
+            <aside class="post-cta"><h2>${esc(cta[0])}</h2><p>${esc(cta[1])}</p><div class="hero-actions">${linkButton(cta[3], localPath(cta[2]))}${cta[2] !== "request-demo" ? linkButton(labels.demoButton, localPath("request-demo"), true) : ""}</div></aside></div>
+        </div>
       </article>
+      ${related.length ? `<section class="section post-related">${sectionIntro(rtl ? "اقرأ كمان" : "Read next", rtl ? "مقالات قريبة من الموضوع" : "Related articles")}<div class="blog-grid">${related.map((x) => postCard(x)).join("")}</div></section>` : ""}
     </main>`;
+  }
+  function relatedFor(page) {
+    const list = langArticles.filter((item) => (item.pages || []).includes(page)).slice(0, 3);
+    return list.length ? `<section class="section ind-reads">${sectionIntro(rtl ? "مقالات مفيدة" : "Useful reading", rtl ? "اقرأ قبل ما تقرر" : "Read before you decide")}<div class="blog-grid">${list.map((item) => postCard(item)).join("")}</div></section>` : "";
   }
   function aboutPage() {
     const n = (value) => `<bdi dir="ltr">${value}</bdi>`;
@@ -1070,7 +1164,8 @@
         ".about-departments li",
         ".about-steps li",
         ".fx-problem",
-        ".post-card",
+        ".blog-card",
+        ".ind-row",
         ".related-links > a",
         ".implementation-list li",
         ".kpi-list li",
@@ -1286,6 +1381,12 @@
         if (event.target === viewer || event.target.closest(".lightbox-close")) viewer.close();
       });
     }
+    // Article topic filter (the full list is prerendered; this only hides cards).
+    document.querySelectorAll(".blog-filter button").forEach((button, _, all) => button.addEventListener("click", () => {
+      all.forEach((other) => other.setAttribute("aria-pressed", String(other === button)));
+      const key = button.dataset.filter;
+      document.querySelectorAll(".blog-grid .blog-card").forEach((card) => { card.hidden = key !== "all" && card.dataset.category !== key; });
+    }));
     const form = document.getElementById("demo-form");
     form?.addEventListener("submit", submitDemoForm);
     // Ask for an email only when the visitor chooses email as the contact method.
@@ -1530,14 +1631,14 @@
       content = demoPage(); title = labels.demoPageTitle; description = labels.demoPageIntro;
     } else if (currentSuffix === "trade-erp") {
       content = tradePage(); title = rtl ? "نظام ERP للتوزيع والجملة" : "Distribution and wholesale ERP";
-      description = rtl ? "نظام ERP لشركات التوزيع وتجار الجملة والمحلات والمستوردين: تابع ديون العملاء، واعرف الراكد والنواقص، واربط الفروع والمخازن، واضبط الأسعار والخصومات." : "ERP for distributors, wholesalers, shops and importers: follow customer debt, spot dead stock and shortages, connect branches and warehouses, and control prices and discounts.";
+      description = rtl ? "نظام ERP لشركات التوزيع وتجار الجملة والمحلات والمستوردين: تابع ديون العملاء، واعرف الراكد والنواقص، واربط الفروع والمخازن، واضبط الأسعار والخصومات." : "ERP for distributors, wholesalers, shops and importers: follow customer debt, spot dead stock, connect branches and control prices and discounts.";
     } else if (currentSuffix === "blog") {
       content = blogIndex(); title = rtl ? "مقالات" : "Articles";
       description = rtl ? "مقالات عملية لأصحاب الشركات والمصانع عن أنظمة ERP وحساب التكلفة والمخزون والمبيعات." : "Practical articles for business and factory owners on ERP systems, costing, stock and sales.";
-    } else if (route[0] === "blog" && route.length === 2 && articles.some((item) => item.slug === slug)) {
-      const item = articles.find((entry) => entry.slug === slug);
+    } else if (route[0] === "blog" && route.length === 2 && langArticles.some((item) => item.slug === slug)) {
+      const item = langArticles.find((entry) => entry.slug === slug);
       content = articlePage(item); title = choose(item.title);
-      description = rtl ? "طريقة حساب تكلفة المنتج الحقيقية في المصنع خطوة بخطوة: الخامات والهالك والعمالة والمصاريف غير المباشرة، بمثال عملي بالأرقام وأخطاء شائعة." : "How to calculate a product's real cost in a factory, step by step: materials, scrap, labour and overheads, with a worked example and common mistakes.";
+      description = choose(item.summary).slice(0, 160);
     } else if (currentSuffix === "factory-erp") {
       content = factoryPage(); title = rtl ? "نظام ERP للمصانع" : "Factory ERP";
       description = rtl ? "نظام ERP للمصانع في مصر: احسب تكلفة كل منتج، واضبط الجرد والخامات، وسجّل الهالك، وتابع الإنتاج من الموبايل بدل Excel والورق." : "Factory ERP in Egypt: calculate each product's cost, control stock and materials, record scrap and follow production from your phone instead of Excel and paper.";
