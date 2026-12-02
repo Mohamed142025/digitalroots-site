@@ -16,6 +16,7 @@ const mime = {
   ".jpeg": "image/jpeg",
   ".jpg": "image/jpeg",
   ".webp": "image/webp",
+  ".woff2": "font/woff2",
   ".webmanifest": "application/manifest+json",
   ".xml": "application/xml; charset=utf-8",
   ".txt": "text/plain; charset=utf-8"
@@ -261,7 +262,7 @@ async function forwardToSheets(request, response, body) {
   }
 }
 
-const imageTypes = new Set([".png", ".jpg", ".jpeg", ".webp"]);
+const imageTypes = new Set([".png", ".jpg", ".jpeg", ".webp", ".woff2"]);
 const gzipTypes = new Set([".js", ".css", ".svg"]);
 const gzipCache = new Map();
 

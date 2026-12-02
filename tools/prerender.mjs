@@ -160,6 +160,7 @@ function page(pathname, { canonicalPath, alternates = true, noindex = false } = 
     .replace("{{LANG}}", lang)
     .replace("{{DIR}}", rtl ? "rtl" : "ltr")
     .replace("{{HEAD}}", () => tags.filter(Boolean).join("\n  "))
+    .replace("{{ROUTE}}", `${lang}/${suffix.replace(/\/$/, "")}`)
     .replace("{{SKIP}}", escAttr(skip))
     .replace("{{APP}}", () => body);
 }

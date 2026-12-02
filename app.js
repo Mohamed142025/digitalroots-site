@@ -140,7 +140,9 @@
   const rootySrc = (pose) => `/assets/rooty/rooty-${pose}.webp`;
   function rooty(pose, className = "", eager = false) {
     const [w, h] = rootySizes[pose];
-    return `<img class="rooty ${className}" src="${rootySrc(pose)}" width="${w}" height="${h}" alt="" aria-hidden="true" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+    // Half-size copies cover most screens; the full image is kept for large, sharp displays.
+    const half = rootySrc(pose).replace(".webp", "-half.webp");
+    return `<img class="rooty ${className}" src="${half}" srcset="${half} ${Math.round(w / 2)}w, ${rootySrc(pose)} ${w}w" sizes="(max-width: 700px) 50vw, 360px" width="${w}" height="${h}" alt="" aria-hidden="true" decoding="async"${eager ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
   }
   const rootyLines = rtl ? [
     ["wave", "أهلًا! أنا روتي 👋 جذر شركتك الرقمي."],
@@ -1162,7 +1164,11 @@
       });
     }
     const canvas = document.querySelector(".roots-canvas");
-    if (canvas) growRoots(canvas, reducedMotion);
+    // The animated roots are decoration: start them once the page has loaded and the browser is idle.
+    if (canvas) {
+      const startRoots = () => ("requestIdleCallback" in window ? requestIdleCallback(() => growRoots(canvas, reducedMotion), { timeout: 2000 }) : setTimeout(() => growRoots(canvas, reducedMotion), 300));
+      if (document.readyState === "complete") startRoots(); else addEventListener("load", startRoots, { once: true });
+    }
     document.querySelector(".theme-toggle")?.addEventListener("click", (event) => {
       const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
       const apply = () => {
@@ -1550,7 +1556,19 @@
     } else {
       isNotFound = true; content = notFound(); title = labels.noPage; description = rtl ? "الصفحة غير موجودة." : "Page not found.";
     }
-    document.getElementById("app").innerHTML = `${header()}${content}${footer()}`;
+    // Pages arrive prerendered (tools/prerender.mjs). Keep that markup instead of rebuilding it,
+    // so nothing is painted twice, and update only what depends on this visitor.
+    const app = document.getElementById("app");
+    if (app.dataset.prerendered !== `${lang}/${currentSuffix}`) {
+      app.innerHTML = `${header()}${content}${footer()}`;
+    } else {
+      const themeLabel = document.documentElement.dataset.theme === "dark" ? labels.themeLight : labels.themeDark;
+      app.querySelector(".theme-toggle")?.setAttribute("aria-label", themeLabel);
+      app.querySelector(".theme-toggle")?.setAttribute("title", themeLabel);
+      app.querySelector(".sound-toggle")?.setAttribute("aria-pressed", String(sound.on));
+      const year = app.querySelector(".footer-bottom span");
+      if (year) year.textContent = `© ${new Date().getFullYear()} ${data.brand}`;
+    }
     document.querySelector(".skip-link").textContent = rtl ? "تخطي إلى المحتوى" : "Skip to content";
     updateMeta((!isNotFound && choose(searchTitles[currentSuffix])) || title, description);
     // tools/prerender.mjs runs render() in Node to write static HTML; it skips the DOM wiring.

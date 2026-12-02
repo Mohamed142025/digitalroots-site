@@ -238,3 +238,10 @@ test("serves the trade page, the articles index and the article with its data", 
   assert.match(await (await fetch(`${origin}/en/blog/`)).text(), /How to calculate the real cost/);
   assert.equal((await fetch(`${origin}/ar/blog/not-a-post/`)).status, 404);
 });
+
+test("marks each prerendered page with its route so the browser can keep it", async (t) => {
+  const origin = await withServer(t);
+  assert.match(await (await fetch(`${origin}/ar/`)).text(), /<div id="app" data-prerendered="ar\/">/);
+  assert.match(await (await fetch(`${origin}/en/blog/product-cost/`)).text(), /data-prerendered="en\/blog\/product-cost"/);
+  assert.equal((await fetch(`${origin}/assets/rooty/rooty-wave-half.webp`)).status, 200);
+});
