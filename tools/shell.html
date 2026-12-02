@@ -19,29 +19,37 @@
     } catch { document.documentElement.dataset.theme = "light"; }
   </script>
   <script>try { if (sessionStorage.getItem("drs-splash")) document.documentElement.classList.add("no-splash"); } catch {}</script>
-  <!-- Google Analytics -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CR1FXTMR56"></script>
+  <!-- Google Analytics + Meta Pixel -->
   <script>
+    // Events are queued from the first moment; the two libraries load after the page has finished
+    // (4 seconds after load, or at once on the visitor's first tap, key or scroll), so they do not slow the first view.
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-CR1FXTMR56');
-  </script>
-  <!-- End Google Analytics -->
-  <!-- Meta Pixel -->
-  <script>
-    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    !function(f){if(f.fbq)return;var n=f.fbq=function(){n.callMethod?
     n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-    document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    n.push=n;n.loaded=!0;n.version='2.0';n.queue=[]}(window);
     // No automatic events (button clicks, page metadata): only the events this site sends. Must precede init.
     fbq('set', 'autoConfig', false, '1917977262900039');
     fbq('init', '1917977262900039');
     fbq('track', 'PageView');
+    (function(){
+      var started = false;
+      function start(){
+        if (started) return; started = true;
+        ['https://www.googletagmanager.com/gtag/js?id=G-CR1FXTMR56', 'https://connect.facebook.net/en_US/fbevents.js'].forEach(function(src){
+          var s = document.createElement('script'); s.async = true; s.src = src; document.head.appendChild(s);
+        });
+      }
+      // Visitors who tap, type or scroll load them at once; otherwise a few seconds after the page.
+      function afterLoad(){ setTimeout(start, 4000); }
+      if (document.readyState === 'complete') afterLoad(); else addEventListener('load', afterLoad, { once: true });
+      ['pointerdown', 'keydown', 'scroll', 'touchstart'].forEach(function(e){ addEventListener(e, start, { once: true, passive: true }); });
+    })();
   </script>
   <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=1917977262900039&ev=PageView&noscript=1"></noscript>
-  <!-- End Meta Pixel -->
+  <!-- End Google Analytics + Meta Pixel -->
   <link rel="preload" href="/assets/fonts/readex-pro-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/readex-pro-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
@@ -66,9 +74,9 @@
       const splash = document.getElementById("splash");
       const done = () => { splash.classList.add("is-done"); try { sessionStorage.setItem("drs-splash", "1"); } catch {} setTimeout(() => splash.remove(), 800); };
       if (document.documentElement.classList.contains("no-splash")) return splash.remove();
-      const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 150 : 1300;
+      const delay = matchMedia("(prefers-reduced-motion: reduce)").matches ? 100 : 350;
       addEventListener("load", () => setTimeout(done, delay));
-      setTimeout(done, 3200);
+      setTimeout(done, 1500);
     })();
   </script>
 </body>

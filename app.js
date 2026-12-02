@@ -264,28 +264,29 @@
   }
   const whatsappIcon = '<path d="M16 .8A15.1 15.1 0 0 0 3 23.6L1 31l7.6-2A15.1 15.1 0 1 0 16 .8Zm0 27.4a12.2 12.2 0 0 1-6.2-1.7l-.5-.3-4.5 1.2L6 23l-.3-.5A12.2 12.2 0 1 1 16 28.2Zm6.7-9.1c-.4-.2-2.3-1.1-2.7-1.2-.4-.2-.6-.2-.9.2-.3.4-1 1.2-1.2 1.4-.2.3-.5.3-.9.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.3-2.1-2.7-.2-.4 0-.6.2-.8l.6-.7c.2-.2.3-.4.4-.7.1-.3 0-.5 0-.7-.1-.2-.9-2.1-1.2-2.8-.3-.7-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.2 1.3 3.7 1.5 4c.2.3 2.6 4 6.3 5.6.9.4 1.6.6 2.2.7.9.3 1.7.2 2.3.1.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8 0-.2-.3-.3-.7-.5Z"/>';
   function footer() {
-    return `<footer class="site-footer"><div class="footer-grid">
-      <div class="footer-brand"><img src="/digital-roots-solutions-logo/svg/logo-horizontal-dark-bg.svg" alt="${esc(data.brand)}" loading="lazy"><p>${labels.footerLead}</p>
-        <div class="footer-social">
-          <a href="${whatsappHref}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true">${whatsappIcon}</svg></a>
-          <a href="${facebookHref}" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8V6.5c0-.8.2-1.2 1.4-1.2H17V2.2A21 21 0 0 0 14.6 2C12.2 2 10.6 3.5 10.6 6.1V8H8v3.4h2.6V22H14V11.4h2.7L17 8z"/></svg></a>
-          <a href="${phoneHref}" aria-label="${rtl ? "اتصل بنا" : "Call us"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></a>
-        </div>
+    const icon = (path, box = "0 0 24 24") => `<svg viewBox="${box}" aria-hidden="true">${path}</svg>`;
+    const phoneIcon = '<path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/>';
+    const facebookIcon = '<path d="M14 8V6.5c0-.8.2-1.2 1.4-1.2H17V2.2A21 21 0 0 0 14.6 2C12.2 2 10.6 3.5 10.6 6.1V8H8v3.4h2.6V22H14V11.4h2.7L17 8z"/>';
+    const calendarIcon = '<path d="M7 3v3M17 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM8 12h3v3H8z"/>';
+    const column = (title, items) => `<div class="footer-col"><h2>${esc(title)}</h2><ul>${items.map(([href, text]) => `<li><a href="${href}">${esc(text)}</a></li>`).join("")}</ul></div>`;
+    const latest = langArticles.slice(0, 3);
+    return `<footer class="site-footer">
+      <div class="footer-contact">
+        <a class="footer-card" href="${phoneHref}"><span class="footer-card-icon">${icon(phoneIcon)}</span><span><small>${rtl ? "اتصل بينا" : "Call us"}</small><b dir="ltr">0100 193 5187</b></span></a>
+        <a class="footer-card" href="${whatsappHref}" target="_blank" rel="noopener noreferrer"><span class="footer-card-icon is-wa">${icon(whatsappIcon, "0 0 32 32")}</span><span><small>${rtl ? "واتساب" : "WhatsApp"}</small><b dir="ltr">0155 153 3177</b></span></a>
+        <a class="footer-card is-demo" href="${localPath("request-demo")}"><span class="footer-card-icon">${icon(calendarIcon)}</span><span><small>${rtl ? "مجاني" : "Free"}</small><b>${labels.demoButton}</b></span></a>
       </div>
-      <div><h2>${labels.navServices}</h2><ul>${data.services.slice(0, 5).map((item) => `<li><a href="${routeHref("services", item.slug)}">${esc(choose(item.title))}</a></li>`).join("")}</ul></div>
-      <div><h2>${labels.navModules}</h2><ul>${data.modules.slice(0, 5).map((item) => `<li><a href="${routeHref("erpnext-modules", item.slug)}">${esc(choose(item.title))}</a></li>`).join("")}</ul></div>
-      <div><h2>${labels.footerContact}</h2><ul>
-        <li><a href="${phoneHref}" dir="ltr">${rtl ? "" : "Phone: "}01001935187</a></li>
-        <li><a href="${whatsappHref}" target="_blank" rel="noopener noreferrer">WhatsApp: <span dir="ltr">01551533177</span></a></li>
-        <li><a href="${facebookHref}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
-        <li><a href="${localPath("factory-erp")}">${rtl ? "ERP للمصانع" : "Factory ERP"}</a></li>
-        <li><a href="${localPath("trade-erp")}">${rtl ? "ERP للتوزيع والجملة" : "Distribution ERP"}</a></li>
-        <li><a href="${localPath("blog")}">${rtl ? "مقالات" : "Articles"}</a></li>
-        <li><a href="${localPath("rooty")}">${labels.navRooty}</a></li>
-        <li><a href="${localPath("about")}">${labels.navAbout}</a></li>
-        <li><a href="${localPath("privacy")}">${labels.privacy}</a></li>
-      </ul></div>
-    </div><p class="footer-word" aria-hidden="true">Digital Roots</p><div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(data.brand)}</span><span>${esc(labels.officialDisclaimer)}</span></div></footer>
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="/digital-roots-solutions-logo/svg/logo-horizontal-dark-bg.svg" alt="${esc(data.brand)}" width="190" height="51" loading="lazy"><p>${rtl ? "ننفّذ ERPNext ونطوّره للمصانع وشركات التوزيع والخدمات في مصر، وندرّب فريقك على استخدامه." : "We implement and tailor ERPNext for factories, distributors and service companies in Egypt, and train your team to use it."}</p>
+          <div class="footer-social"><a href="${facebookHref}" target="_blank" rel="noopener noreferrer" aria-label="Facebook">${icon(facebookIcon)}</a><a href="${whatsappHref}" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">${icon(whatsappIcon, "0 0 32 32")}</a><a href="${phoneHref}" aria-label="${rtl ? "اتصل بنا" : "Call us"}">${icon(phoneIcon)}</a></div></div>
+        ${column(rtl ? "الحلول" : "Solutions", [[localPath("factory-erp"), rtl ? "ERP للمصانع" : "Factory ERP"], [localPath("trade-erp"), rtl ? "ERP للتوزيع والجملة" : "Distribution ERP"], [localPath("rooty"), labels.navRooty], [localPath("erpnext-modules"), rtl ? "كل الوحدات" : "All modules"]])}
+        ${column(labels.navServices, data.services.slice(0, 5).map((item) => [routeHref("services", item.slug), choose(item.title)]).concat([[localPath("services"), rtl ? "كل الخدمات" : "All services"]]))}
+        ${column(labels.navModules, data.modules.slice(0, 5).map((item) => [routeHref("erpnext-modules", item.slug), choose(item.title)]))}
+        ${latest.length ? column(rtl ? "أحدث المقالات" : "Latest articles", latest.map((item) => [localPath(`blog/${item.slug}`), choose(item.title)]).concat([[localPath("blog"), rtl ? "كل المقالات" : "All articles"]])) : ""}
+        ${column(rtl ? "الشركة" : "Company", [[localPath("about"), labels.navAbout], [localPath("request-demo"), labels.demoButton], [localPath("privacy"), labels.privacy]])}
+      </div>
+      <p class="footer-word" aria-hidden="true">Digital Roots</p>
+      <div class="footer-bottom"><span>© ${new Date().getFullYear()} ${esc(data.brand)}</span><span>${esc(labels.officialDisclaimer)}</span><a class="footer-top" href="#main-content">${rtl ? "لأعلى ↑" : "Back to top ↑"}</a></div></footer>
     <a class="whatsapp-float" href="${whatsappHref}" target="_blank" rel="noopener noreferrer" aria-label="${rtl ? "تواصل معنا عبر واتساب" : "Contact us on WhatsApp"}" title="WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true">${whatsappIcon}</svg></a>`;
   }
   function breadcrumb(items) {
