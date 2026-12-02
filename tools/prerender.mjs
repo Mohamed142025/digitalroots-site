@@ -131,6 +131,14 @@ function page(pathname, { canonicalPath, alternates = true, noindex = false } = 
         }))
       });
     }
+    // Questions shown on the page, so search engines can read them as an FAQ.
+    const questions = [...body.matchAll(/<details class="faq-item"><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
+    if (suffix === "factory-erp/" && questions.length) {
+      graph.push({
+        "@type": "FAQPage",
+        mainEntity: questions.map(([, q, a]) => ({ "@type": "Question", name: unescapeHtml(q), acceptedAnswer: { "@type": "Answer", text: unescapeHtml(a) } }))
+      });
+    }
     if (/^services\/./.test(suffix)) {
       graph.push({
         "@type": "Service", name: crumbs.at(-1).name, description, url: pageUrl,

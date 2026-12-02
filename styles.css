@@ -1005,3 +1005,41 @@ html.has-rooty-cursor select { cursor: default !important; }
   .header-inner { gap: 10px; }
   .primary-nav { gap: 6px; }
 }
+
+/* ---------- Factory ERP ---------- */
+.fx-problems { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.fx-problem { display: flex; flex-direction: column; padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: 28px; background: var(--surface-solid); }
+.fx-icon { width: 52px; height: 52px; display: grid; place-items: center; margin-block-end: 20px; border-radius: 18px; background: color-mix(in srgb, var(--coral) 16%, transparent); color: var(--coral); }
+.fx-icon .ui-icon { width: 26px; height: 26px; }
+.fx-problem h3 { margin-block-end: 8px; font-size: clamp(20px, 2vw, 25px); }
+.fx-problem > p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.85; }
+.fx-problem .fx-fix { margin-block-start: auto; padding-block-start: 18px; border-block-start: 1px dashed var(--line-strong); color: var(--ink); }
+.fx-problem > p:nth-of-type(1) { margin-block-end: 18px; }
+.fx-fix b { display: block; margin-block-end: 4px; color: var(--accent); font-size: 13px; }
+.fx-flow-section { padding-block: 0; }
+.fx-flow-section .about-tile h2 { margin-block-end: 10px; color: #fff; font-size: clamp(28px, 3.4vw, 46px); }
+.fx-flow-section .about-tile-side { align-content: center; }
+.about-tile-side > .button { justify-self: start; }
+.about-tile.is-lead .about-tile-side > .button-secondary { border-color: rgba(200, 255, 225, .35); background: rgba(255, 255, 255, .06); color: #fff; }
+.fx-outcomes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.fx-outcomes li { display: grid; justify-items: center; gap: 14px; padding: 28px 18px; border-radius: 26px; background: var(--forest); color: #fff; font-size: 17px; font-weight: 600; text-align: center; }
+.fx-outcomes .ui-icon { width: 34px; height: 34px; color: #8ef5c4; }
+.fx-industries { background: var(--bg-2); }
+.fx-rooty-card { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(20px, 4vw, 60px); padding: clamp(24px, 4vw, 54px); border: 1px solid var(--line); border-radius: 32px; background: var(--surface-solid); }
+.fx-rooty-img { width: clamp(130px, 16vw, 210px); height: auto; }
+.fx-rooty-card .section-heading { margin-block-end: 22px; }
+.fx-faq .section-heading { margin-block-end: 26px; }
+.fx-faq, .fx-faq + * { --faq-width: 860px; }
+.fx-faq .faq-item, .fx-links { max-width: 860px; }
+.fx-links { margin: 24px 0 0; color: var(--muted); font-size: 15px; line-height: 2; }
+.fx-links a, .fx-crosslink a { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.fx-crosslink { margin: 26px 0 0; padding: 18px 22px; border-radius: 18px; background: color-mix(in srgb, var(--mint) 14%, transparent); font-size: 16px; }
+@media (max-width: 920px) {
+  .fx-problems { grid-template-columns: minmax(0, 1fr); }
+  .fx-outcomes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .fx-rooty-card { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .fx-outcomes li { padding: 22px 12px; font-size: 15px; }
+}
+.page-hero .button-secondary { border-color: rgba(200, 255, 225, .35); background: rgba(255, 255, 255, .06); color: #fff; }

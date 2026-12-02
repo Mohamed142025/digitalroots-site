@@ -215,3 +215,13 @@ test("compresses scripts, revalidates them, and answers HEAD for robots", async 
   assert.equal(redirect.statusCode, 301);
   assert.equal(redirect.headers.location, "https://drs.example/ar/about/?utm_source=x");
 });
+
+test("serves the factory page with its FAQ data and links to it from manufacturing", async (t) => {
+  const origin = await withServer(t);
+  const ar = await (await fetch(`${origin}/ar/factory-erp/`)).text();
+  assert.match(ar, /<title>نظام ERP للمصانع في مصر/);
+  assert.match(ar, /"@type":"FAQPage"/);
+  assert.match(ar, /لوحات التوزيع الكهربائية/);
+  assert.match(await (await fetch(`${origin}/en/factory-erp/`)).text(), /Factory ERP in Egypt/);
+  assert.match(await (await fetch(`${origin}/ar/erpnext-modules/manufacturing/`)).text(), /href="\/ar\/factory-erp\/"/);
+});

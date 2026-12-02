@@ -269,6 +269,7 @@
         <li><a href="${phoneHref}" dir="ltr">${rtl ? "" : "Phone: "}01001935187</a></li>
         <li><a href="${whatsappHref}" target="_blank" rel="noopener noreferrer">WhatsApp: <span dir="ltr">01551533177</span></a></li>
         <li><a href="${facebookHref}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a href="${localPath("factory-erp")}">${rtl ? "ERP للمصانع" : "Factory ERP"}</a></li>
         <li><a href="${localPath("rooty")}">${labels.navRooty}</a></li>
         <li><a href="${localPath("about")}">${labels.navAbout}</a></li>
         <li><a href="${localPath("privacy")}">${labels.privacy}</a></li>
@@ -449,6 +450,7 @@
       <div class="content-wrap">
         <section class="content-section intro-block">${sectionIntro(labels.whatItDoes, title, choose(item.intro))}<div class="problem-panel"><span class="panel-label">${labels.problemTitle}</span><p>${esc(choose(item.problem))}</p></div></section>
         <section class="content-section">${sectionIntro(labels.featureTitle, rtl ? "من مهمة واضحة إلى نتيجة يمكن مراجعتها" : "A clear job, a reviewable outcome")}<div class="feature-grid">${features}</div></section>
+        ${item.slug === "manufacturing" ? `<p class="fx-crosslink">${rtl ? "صاحب مصنع؟ " : "Run a factory? "}<a href="${localPath("factory-erp")}">${rtl ? "شوف إزاي النظام بيساعدك في التكلفة والجرد والهالك ←" : "See how the system helps with cost, stock and scrap →"}</a></p>` : ""}
         <section class="content-section workflow-section">${sectionIntro(labels.workflowTitle, rtl ? "من خطوة إلى الخطوة التالية" : "From one step to the next")} ${workflow(choose(item.flow))}</section>
         <section class="content-section example-panel"><div><p class="eyebrow">${labels.exampleTitle}</p><h2>${rtl ? "مثال عملي" : "In practice"}</h2></div><p>${esc(choose(item.example))}</p></section>
         ${item.slug === "hrms" ? hrPhoneGallery() : ""}
@@ -624,6 +626,81 @@
   }
   // Project and trainee figures are the founder's own. The department list describes the
   // training we offer, not past trainees, so it carries no figures.
+  // Factory ERP landing page. Problems, outcomes and factory types are the owner's own answers;
+  // the "with the system" lines describe standard ERPNext manufacturing features.
+  function factoryPage() {
+    const problems = rtl ? [
+      ["◈", "تكلفة المنتج غير معروفة", "التسعير يتم بالتقدير، فلا تعرف أي منتج يكسب وأي منتج يخسر.", "تُحسب التكلفة من قائمة المواد والخامات المصروفة فعليًا وتكلفة التشغيل لكل أمر إنتاج."],
+      ["▦", "فروق في الجرد والخامات", "رصيد الدفاتر لا يطابق المخزن، والخامات تنفد فجأة وسط التشغيل.", "كل استلام وصرف وتحويل يُسجَّل في وقته، مع رصيد لكل مخزن وحد أدنى ينبّهك قبل نفاد الخامة."],
+      ["◉", "الهالك غير مسجَّل", "لا أحد يعرف أين يحدث الهالك ولا كم يكلّف.", "يُسجَّل الهالك والمرفوض في كل أمر تشغيل وفحص جودة، فتعرف الكمية والسبب ومرحلة الإنتاج."],
+      ["⌑", "الشغل على Excel والورق", "لكل قسم ملفه، والأرقام لا تتطابق بين المبيعات والمخزن والحسابات.", "المبيعات والمشتريات والمخازن والإنتاج والحسابات في نظام واحد، والرقم يُسجَّل مرة واحدة."]
+    ] : [
+      ["◈", "Product cost is unknown", "Prices are estimates, so you cannot tell which products make money.", "Cost comes from the bill of materials, the materials actually issued and the operating cost of each work order."],
+      ["▦", "Stock and material differences", "Books do not match the warehouse, and materials run out mid-production.", "Every receipt, issue and transfer is recorded as it happens, with a balance per warehouse and reorder alerts."],
+      ["◉", "Scrap is not recorded", "Nobody knows where scrap happens or what it costs.", "Scrap and rejects are recorded on each work order and quality inspection, with the quantity, reason and stage."],
+      ["⌑", "Work runs on Excel and paper", "Each department keeps its own file, and sales, stock and accounts never agree.", "Sales, purchasing, stock, production and accounting share one system, so each number is entered once."]
+    ];
+    const outcomes = rtl
+      ? [["◈", "يعرف التكلفة ويسعّر صح"], ["⌁", "يتابع المصنع من موبايله"], ["▦", "الجرد أدق"], ["↗", "التقارير أسرع"]]
+      : [["◈", "Knows the cost and prices correctly"], ["⌁", "Follows the factory from the phone"], ["▦", "More accurate stock counts"], ["↗", "Faster reports"]];
+    const industries = rtl ? [
+      ["⚙", "تصنيع الفلاتر", "قوائم مواد متعددة المستويات للمكونات والتجميع."],
+      ["◉", "تصنيع الشوكولاتة", "تتبّع التشغيلات وتواريخ الصلاحية."],
+      ["▤", "التصنيع الغذائي", "تتبّع التشغيلات والصلاحية وفحص الجودة."],
+      ["⌘", "تصنيع الملابس", "الأصناف بالمقاس واللون، وأوامر التشغيل."],
+      ["⌑", "لوحات التوزيع الكهربائية", "تصنيع حسب الطلب بقائمة مواد لكل لوحة."],
+      ["▣", "الموبيليا", "التصنيع حسب الطلب وتكلفة كل قطعة."]
+    ] : [
+      ["⚙", "Filter manufacturing", "Multi-level bills of materials for parts and assembly."],
+      ["◉", "Chocolate manufacturing", "Batch tracking and expiry dates."],
+      ["▤", "Food manufacturing", "Batch tracking, expiry and quality inspection."],
+      ["⌘", "Clothing manufacturing", "Items by size and colour, and work orders."],
+      ["⌑", "Electrical distribution panels", "Make-to-order with a bill of materials for each panel."],
+      ["▣", "Furniture", "Make-to-order and the cost of each piece."]
+    ];
+    const steps = rtl ? [
+      ["نفهم مصنعك", "نراجع المنتجات والخامات ومراحل الإنتاج والمخازن."],
+      ["نجهّز البيانات", "الأصناف وقوائم المواد ومحطات العمل والأرصدة الافتتاحية."],
+      ["نجرّب على أمر إنتاج حقيقي", "من صرف الخامات حتى المنتج التام وتكلفته."],
+      ["ندرّب ونبدأ", "يتدرب كل فريق على دوره، ثم يبدأ التشغيل."]
+    ] : [
+      ["Understand your factory", "We review products, materials, production stages and warehouses."],
+      ["Prepare the data", "Items, bills of materials, workstations and opening balances."],
+      ["Test a real work order", "From material issue to finished goods and their cost."],
+      ["Train and go live", "Each team learns its role, then you start."]
+    ];
+    const faq = rtl ? [
+      ["هل النظام مناسب للمصانع الصغيرة؟", "نعم. ERPNext يناسب المصانع الصغيرة والمتوسطة، ويمكن البدء بالمخازن والإنتاج والحسابات ثم إضافة باقي الأقسام."],
+      ["هل يحسب النظام تكلفة المنتج؟", "نعم. يحسبها من قائمة المواد والخامات المصروفة فعليًا وتكلفة التشغيل، ويمكن مقارنة التكلفة الفعلية بالتكلفة المخططة."],
+      ["هل أقدر أنقل بياناتي من Excel؟", "نعم. ننقل الأصناف والعملاء والموردين والأرصدة الافتتاحية من ملفات Excel، ونراجعها معك قبل التشغيل."],
+      ["هل أقدر أتابع المصنع من الموبايل؟", "نعم. النظام يعمل من متصفح الموبايل، وتقدر تتابع المخزون والإنتاج والمبيعات والتقارير حسب صلاحياتك."],
+      ["هل يحتاج المصنع تغيير طريقة شغله؟", "نبدأ من طريقة شغلك الحالية، ونوضح ما يقدمه النظام كما هو وما يحتاج إعدادًا أو تطويرًا قبل البدء."]
+    ] : [
+      ["Is it suitable for small factories?", "Yes. ERPNext suits small and mid-sized factories. You can start with stock, production and accounting, then add other departments."],
+      ["Does it calculate product cost?", "Yes. It uses the bill of materials, the materials actually issued and operating costs, and you can compare actual with planned cost."],
+      ["Can I move my data from Excel?", "Yes. We import items, customers, suppliers and opening balances from Excel files and review them with you before going live."],
+      ["Can I follow the factory from my phone?", "Yes. It works in the phone's browser, so you can follow stock, production, sales and reports within your permissions."],
+      ["Do we have to change how we work?", "We start from how you work today and show what the system does as standard and what needs setup or development first."]
+    ];
+    const title = rtl ? "نظام ERP للمصانع: اعرف تكلفة منتجك وتابع إنتاجك" : "Factory ERP: know your product cost and follow production";
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: rtl ? "المصانع" : "Factories" }])}${heroIntro(rtl ? "للمصانع" : "For factories", title, rtl ? "نظام واحد يربط الخامات والإنتاج والمخازن والمبيعات والحسابات، فتعرف تكلفة كل منتج وتتابع مصنعك من أي مكان." : "One system connects materials, production, stock, sales and accounts, so you know what each product costs and can follow your factory from anywhere.", `<div class="hero-actions">${linkButton(labels.demoButton, localPath("request-demo"))}<a class="button button-secondary" href="${whatsappHref}" target="_blank" rel="noopener noreferrer">${rtl ? "كلّمنا على واتساب" : "Chat on WhatsApp"}</a></div>`, "rooty:cubes", rtl ? "ERP للمصانع" : "Factory ERP")}
+      <section class="section">${sectionIntro(rtl ? "مشاكل بنقابلها" : "Problems we see", rtl ? "أربع مشاكل تتكرر في المصانع، وحلها في النظام" : "Four problems factories share, and how the system handles them")}
+        <div class="fx-problems">${problems.map(([icon, head, pain, fix]) => `<article class="fx-problem"><span class="fx-icon">${iconSvg(icon)}</span><h3>${esc(head)}</h3><p>${esc(pain)}</p><p class="fx-fix"><b>${rtl ? "مع النظام" : "With the system"}</b>${esc(fix)}</p></article>`).join("")}</div></section>
+      <section class="section fx-flow-section"><div class="about-tiles"><article class="about-tile is-lead"><div class="about-tile-copy"><h2>${rtl ? "من الخامة إلى تكلفة المنتج" : "From raw material to product cost"}</h2><p>${rtl ? "كل خطوة في المصنع تُسجَّل في مكانها، فتتجمع التكلفة تلقائيًا بدل حسابها في آخر الشهر." : "Each step is recorded where it happens, so cost builds up automatically instead of being worked out at month end."}</p><ul class="about-asks">${(rtl ? ["كم تكلفة المنتج الحقيقية؟", "هل الخامات تكفي أوامر التشغيل؟", "أين يزيد الهالك؟"] : ["What does each product really cost?", "Is there enough material for our work orders?", "Where is scrap increasing?"]).map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div><div class="about-tile-side"><ol class="about-flow">${(rtl ? [["▦", "الخامات"], ["⚙", "التشغيل"], ["◉", "الجودة"], ["▤", "المخزن"], ["◈", "التكلفة"]] : [["▦", "Materials"], ["⚙", "Production"], ["◉", "Quality"], ["▤", "Stock"], ["◈", "Cost"]]).map(([icon, text]) => `<li><span>${iconSvg(icon)}</span>${esc(text)}</li>`).join("")}</ol></div></article></div></section>
+      <section class="section fx-outcome-section">${sectionIntro(rtl ? "من خبرتنا مع المصانع" : "From our work with factories", rtl ? "ما يتغير مع صاحب المصنع بعد تشغيل النظام" : "What changes for the factory owner once the system runs", "", true)}
+        <ul class="fx-outcomes">${outcomes.map(([icon, text]) => `<li>${iconSvg(icon)}<span>${esc(text)}</span></li>`).join("")}</ul>
+        <p class="about-note">${rtl ? "النتائج تختلف حسب بيانات كل مصنع والتزام فريقه بتسجيل الحركة." : "Results depend on each factory's data and on its team recording every movement."}</p></section>
+      <section class="section fx-industries">${sectionIntro(rtl ? "من خبرة المؤسس" : "From the founder's experience", rtl ? "مصانع اشتغلنا معاها" : "Factories we have worked with", rtl ? "لكل صناعة احتياجات مختلفة، والنظام يُضبط عليها." : "Each industry has its own needs, and the system is set up for them.")}
+        <ul class="about-departments">${industries.map(([icon, head, text]) => `<li>${iconSvg(icon)}<span><b>${esc(head)}</b>${esc(text)}</span></li>`).join("")}</ul></section>
+      <section class="section fx-rooty"><div class="fx-rooty-card">${rooty("think", "fx-rooty-img")}<div>${sectionIntro("Rooty · Roots AI", rtl ? "روتي يقترح خطة الإنتاج" : "Rooty suggests the production plan", rtl ? "داخل ERPNext، يقترح روتي خطة الإنتاج الأسبوعية وجدولة أوامر التشغيل بنماذج بحوث العمليات (OR)، ويوضح سبب كل اقتراح، والقرار لفريقك." : "Inside ERPNext, Rooty suggests the weekly production plan and work order scheduling using operations research (OR) models, explains each suggestion, and leaves the decision to your team.")}${linkButton(rtl ? "اعرف روتي بيعمل إيه" : "See what Rooty can do", localPath("rooty"), true)}</div></div></section>
+      <section class="section about-process">${sectionIntro(rtl ? "نبدأ إزاي؟" : "How we start", rtl ? "تعرف ماذا سيحدث في كل خطوة." : "Know what happens at every step.")}
+        <ol class="about-steps">${steps.map(([head, text]) => `<li><h3>${esc(head)}</h3><p>${esc(text)}</p></li>`).join("")}</ol></section>
+      <section class="section fx-faq">${sectionIntro(rtl ? "أسئلة شائعة" : "Questions", rtl ? "أسئلة أصحاب المصانع" : "What factory owners ask")}
+        ${faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+        <p class="fx-links">${rtl ? "تفاصيل أكثر:" : "More detail:"} ${[["erpnext-modules/manufacturing", rtl ? "وحدة التصنيع" : "Manufacturing"], ["erpnext-modules/stock", rtl ? "المخزون" : "Stock"], ["erpnext-modules/quality", rtl ? "الجودة" : "Quality"], ["erpnext-modules/accounting", rtl ? "المحاسبة" : "Accounting"], ["services/migration", rtl ? "ترحيل البيانات" : "Data migration"]].map(([path, text]) => `<a href="${localPath(path)}">${esc(text)}</a>`).join(" · ")}</p></section>
+      ${ctaBand(rtl ? "للمصانع" : "For factories")}
+    </main>`;
+  }
   function aboutPage() {
     const n = (value) => `<bdi dir="ltr">${value}</bdi>`;
     const founder = rtl ? "محمد سيد" : "Mohamed Sayed";
@@ -698,7 +775,7 @@
         <p class="about-note">${rtl ? "الأرقام تمثل الخبرة المهنية للمؤسس منذ 2019." : "Figures represent the founder's professional experience since 2019."}</p>
       </section>
       <section class="section about-sectors">${sectionIntro(rtl ? "القطاعات" : "Sectors", rtl ? "نبدأ من الأسئلة التي تشغلك." : "We start with the questions that matter to you.", rtl ? "لكل قطاع دورة عمل مختلفة. هذه أمثلة لأسئلة نجهّز النظام ليساعدك على إجابتها." : "Every sector works differently. These are examples of questions we set up the system to help you answer.")}
-        <div class="about-tiles">${sectors.map((item, i) => `<article class="about-tile${i ? "" : " is-lead"}"><div class="about-tile-copy"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p><ul class="about-asks">${item.asks.map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div><div class="about-tile-side">${fields(item.fields)}${flow(item.flow)}</div></article>`).join("")}</div>
+        <div class="about-tiles">${sectors.map((item, i) => `<article class="about-tile${i ? "" : " is-lead"}"><div class="about-tile-copy"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p><ul class="about-asks">${item.asks.map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div><div class="about-tile-side">${fields(item.fields)}${flow(item.flow)}${i ? "" : linkButton(rtl ? "نظام ERP للمصانع" : "Factory ERP", localPath("factory-erp"), true)}</div></article>`).join("")}</div>
         <ul class="about-more">
           <li>${iconSvg("⌘")}<span><b>${rtl ? "التجارة الإلكترونية" : "E-commerce"}</b>${rtl ? "ربط المتجر بالطلبات والمخزون والحسابات" : "Connecting the store to orders, stock and accounts"}</span></li>
           <li>${iconSvg("heart")}<span><b>${rtl ? "القطاع الطبي" : "Healthcare"}</b>${rtl ? "أكثر من 20 مشروعًا في مصر وليبيا والمغرب" : "More than 20 projects in Egypt, Libya and Morocco"}</span></li>
@@ -729,7 +806,8 @@
     "erpnext-modules/selling": ["Sales and quotation management software", "برنامج إدارة المبيعات وعروض الأسعار"],
     "erpnext-modules/buying": ["Purchasing and supplier management software", "برنامج إدارة المشتريات والموردين"],
     "erpnext-modules/stock": ["Warehouse and inventory management software", "برنامج إدارة المخازن والمخزون"],
-    "erpnext-modules/manufacturing": ["Manufacturing ERP for production management", "نظام ERP للمصانع وإدارة الإنتاج"],
+    "erpnext-modules/manufacturing": ["ERPNext manufacturing module", "وحدة التصنيع في ERPNext"],
+    "factory-erp": ["Factory ERP in Egypt", "نظام ERP للمصانع في مصر"],
     "erpnext-modules/projects": ["Project and cost management software", "برنامج إدارة المشاريع والتكاليف"],
     "erpnext-modules/hrms": ["HR, attendance and payroll software", "برنامج موارد بشرية وحضور ورواتب"],
     "erpnext-modules/pos": ["Point of sale connected to your stock", "برنامج نقاط بيع مرتبط بالمخزون"],
@@ -885,6 +963,7 @@
         ".about-tile",
         ".about-departments li",
         ".about-steps li",
+        ".fx-problem",
         ".related-links > a",
         ".implementation-list li",
         ".kpi-list li",
@@ -1338,6 +1417,9 @@
       content = servicesIndex(); title = labels.servicesTitle; description = labels.servicesIntro;
     } else if (currentSuffix === "request-demo") {
       content = demoPage(); title = labels.demoPageTitle; description = labels.demoPageIntro;
+    } else if (currentSuffix === "factory-erp") {
+      content = factoryPage(); title = rtl ? "نظام ERP للمصانع" : "Factory ERP";
+      description = rtl ? "نظام ERP للمصانع في مصر: احسب تكلفة كل منتج، واضبط الجرد والخامات، وسجّل الهالك، وتابع الإنتاج من الموبايل بدل Excel والورق." : "Factory ERP in Egypt: calculate each product's cost, control stock and materials, record scrap and follow production from your phone instead of Excel and paper.";
     } else if (currentSuffix === "rooty") {
       content = rootyPage(); title = rtl ? "روتي: وكيل ذكاء اصطناعي داخل ERPNext" : "Rooty: an AI agent inside ERPNext";
       description = rtl ? "روتي بوت ووكيل ذكاء اصطناعي داخل ERPNext: يرد من بيانات شركتك، ويجهّز المسودات بموافقتك، ويقترح القرارات ببحوث العمليات (OR)." : "Rooty is a chatbot and AI agent inside ERPNext. It answers from your data, prepares drafts for your approval and suggests decisions using operations research (OR).";
