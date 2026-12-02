@@ -133,10 +133,18 @@ function page(pathname, { canonicalPath, alternates = true, noindex = false } = 
     }
     // Questions shown on the page, so search engines can read them as an FAQ.
     const questions = [...body.matchAll(/<details class="faq-item"><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)];
-    if (suffix === "factory-erp/" && questions.length) {
+    if ((suffix === "factory-erp/" || suffix === "trade-erp/") && questions.length) {
       graph.push({
         "@type": "FAQPage",
         mainEntity: questions.map(([, q, a]) => ({ "@type": "Question", name: unescapeHtml(q), acceptedAnswer: { "@type": "Answer", text: unescapeHtml(a) } }))
+      });
+    }
+    const published = body.match(/<article class="post" data-published="([\d-]+)"/)?.[1];
+    if (published) {
+      graph.push({
+        "@type": "Article", headline: crumbs.at(-1).name, description, url: pageUrl, inLanguage: lang,
+        datePublished: published, dateModified: published, image: image,
+        author: { "@id": orgId }, publisher: { "@id": orgId }, mainEntityOfPage: pageUrl
       });
     }
     if (/^services\/./.test(suffix)) {

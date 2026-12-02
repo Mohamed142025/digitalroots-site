@@ -270,6 +270,8 @@
         <li><a href="${whatsappHref}" target="_blank" rel="noopener noreferrer">WhatsApp: <span dir="ltr">01551533177</span></a></li>
         <li><a href="${facebookHref}" target="_blank" rel="noopener noreferrer">Facebook</a></li>
         <li><a href="${localPath("factory-erp")}">${rtl ? "ERP للمصانع" : "Factory ERP"}</a></li>
+        <li><a href="${localPath("trade-erp")}">${rtl ? "ERP للتوزيع والجملة" : "Distribution ERP"}</a></li>
+        <li><a href="${localPath("blog")}">${rtl ? "مقالات" : "Articles"}</a></li>
         <li><a href="${localPath("rooty")}">${labels.navRooty}</a></li>
         <li><a href="${localPath("about")}">${labels.navAbout}</a></li>
         <li><a href="${localPath("privacy")}">${labels.privacy}</a></li>
@@ -450,6 +452,7 @@
       <div class="content-wrap">
         <section class="content-section intro-block">${sectionIntro(labels.whatItDoes, title, choose(item.intro))}<div class="problem-panel"><span class="panel-label">${labels.problemTitle}</span><p>${esc(choose(item.problem))}</p></div></section>
         <section class="content-section">${sectionIntro(labels.featureTitle, rtl ? "من مهمة واضحة إلى نتيجة يمكن مراجعتها" : "A clear job, a reviewable outcome")}<div class="feature-grid">${features}</div></section>
+        ${["selling", "stock", "pos"].includes(item.slug) ? `<p class="fx-crosslink">${rtl ? "شركة توزيع أو جملة أو محل؟ " : "Distributor, wholesaler or shop? "}<a href="${localPath("trade-erp")}">${rtl ? "شوف إزاي النظام بيساعدك في الديون والمخزون والفروع ←" : "See how the system helps with debt, stock and branches →"}</a></p>` : ""}
         ${item.slug === "manufacturing" ? `<p class="fx-crosslink">${rtl ? "صاحب مصنع؟ " : "Run a factory? "}<a href="${localPath("factory-erp")}">${rtl ? "شوف إزاي النظام بيساعدك في التكلفة والجرد والهالك ←" : "See how the system helps with cost, stock and scrap →"}</a></p>` : ""}
         <section class="content-section workflow-section">${sectionIntro(labels.workflowTitle, rtl ? "من خطوة إلى الخطوة التالية" : "From one step to the next")} ${workflow(choose(item.flow))}</section>
         <section class="content-section example-panel"><div><p class="eyebrow">${labels.exampleTitle}</p><h2>${rtl ? "مثال عملي" : "In practice"}</h2></div><p>${esc(choose(item.example))}</p></section>
@@ -697,8 +700,106 @@
         <ol class="about-steps">${steps.map(([head, text]) => `<li><h3>${esc(head)}</h3><p>${esc(text)}</p></li>`).join("")}</ol></section>
       <section class="section fx-faq">${sectionIntro(rtl ? "أسئلة شائعة" : "Questions", rtl ? "أسئلة أصحاب المصانع" : "What factory owners ask")}
         ${faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
-        <p class="fx-links">${rtl ? "تفاصيل أكثر:" : "More detail:"} ${[["erpnext-modules/manufacturing", rtl ? "وحدة التصنيع" : "Manufacturing"], ["erpnext-modules/stock", rtl ? "المخزون" : "Stock"], ["erpnext-modules/quality", rtl ? "الجودة" : "Quality"], ["erpnext-modules/accounting", rtl ? "المحاسبة" : "Accounting"], ["services/migration", rtl ? "ترحيل البيانات" : "Data migration"]].map(([path, text]) => `<a href="${localPath(path)}">${esc(text)}</a>`).join(" · ")}</p></section>
+        <p class="fx-links">${rtl ? "اقرأ كمان: " : "Read also: "}<a href="${localPath("blog/product-cost")}">${rtl ? "إزاي تحسب تكلفة المنتج الحقيقية في مصنعك؟" : "How to calculate the real cost of a product"}</a><br>${rtl ? "تفاصيل أكثر:" : "More detail:"} ${[["erpnext-modules/manufacturing", rtl ? "وحدة التصنيع" : "Manufacturing"], ["erpnext-modules/stock", rtl ? "المخزون" : "Stock"], ["erpnext-modules/quality", rtl ? "الجودة" : "Quality"], ["erpnext-modules/accounting", rtl ? "المحاسبة" : "Accounting"], ["services/migration", rtl ? "ترحيل البيانات" : "Data migration"]].map(([path, text]) => `<a href="${localPath(path)}">${esc(text)}</a>`).join(" · ")}</p></section>
       ${ctaBand(rtl ? "للمصانع" : "For factories")}
+    </main>`;
+  }
+  // Distribution, wholesale and retail landing page. Problems, outcomes and customer types are the
+  // owner's answers; "with the system" lines describe standard ERPNext features.
+  function tradePage() {
+    const problems = rtl ? [
+      ["◈", "فلوس عند العملاء ومش متابعة", "مديونيات كتير، ومحدش عارف مين اتأخر في السداد وبكام.", "حد ائتمان وشروط دفع لكل عميل، وتقرير أعمار الديون، وكشوف حساب تتبعت للعملاء."],
+      ["▦", "مخزون راكد ونواقص", "أصناف مركونة في المخزن، وأصناف تانية بتخلص والعميل مستني.", "حد إعادة طلب لكل صنف ومخزن، وطلبات شراء تلقائية، وتقرير بعمر المخزون يبيّن الراكد."],
+      ["⌑", "الفروع والمخازن مش مترابطة", "كل فرع أو مخزن بيشتغل لوحده، والأرصدة مش واضحة.", "كل الفروع والمخازن في نظام واحد، مع تحويلات بينها ورصيد لكل مخزن وتقارير مجمّعة."],
+      ["↗", "أسعار وخصومات متلخبطة", "كل مندوب أو كاشير بيبيع بسعر أو خصم مختلف.", "قوائم أسعار لكل فئة عملاء، وقواعد تسعير حسب الكمية، وحد أقصى للخصم على الصنف."]
+    ] : [
+      ["◈", "Customer debt nobody follows", "Many receivables, and nobody knows who is late or by how much.", "A credit limit and payment terms per customer, an ageing report and statements sent to customers."],
+      ["▦", "Dead stock and shortages", "Some items sit unsold while others run out and customers wait.", "Reorder levels per item and warehouse, automatic purchase requests and a stock ageing report that shows what is not moving."],
+      ["⌑", "Branches and warehouses not connected", "Each branch or warehouse works alone, and balances are unclear.", "All branches and warehouses in one system, with transfers, a balance per warehouse and combined reports."],
+      ["↗", "Messy prices and discounts", "Each sales rep or cashier sells at a different price or discount.", "Price lists per customer group, quantity-based pricing rules and a maximum discount per item."]
+    ];
+    const outcomes = rtl
+      ? [["◈", "يعرف مين عليه فلوس ويحصّل أسرع"], ["▦", "يعرف الصنف الراكد والمطلوب"], ["⌑", "يتابع كل الفروع من مكان واحد"], ["↗", "الأسعار والخصومات مضبوطة"]]
+      : [["◈", "Knows who owes money and collects faster"], ["▦", "Knows what is not moving and what is needed"], ["⌑", "Follows every branch from one place"], ["↗", "Prices and discounts under control"]];
+    const customers = rtl ? [
+      ["⇩", "شركات التوزيع", "المناديب وأوامر البيع والتسليم والتحصيل لكل عميل."],
+      ["▦", "تجار الجملة", "قوائم أسعار حسب الكمية وحدود ائتمان للعملاء."],
+      ["▣", "المحلات ونقاط البيع", "كاشير مرتبط بالمخزون والحسابات، وإقفال لكل وردية."],
+      ["⌘", "المستوردين", "تكلفة الشحن والجمارك على الصنف، والتعامل بالعملات الأجنبية."]
+    ] : [
+      ["⇩", "Distribution companies", "Sales reps, orders, delivery and collection for each customer."],
+      ["▦", "Wholesalers", "Quantity-based price lists and customer credit limits."],
+      ["▣", "Shops and points of sale", "Tills connected to stock and accounts, with a closing for each shift."],
+      ["⌘", "Importers", "Shipping and customs added to item cost, and foreign-currency trading."]
+    ];
+    const faq = rtl ? [
+      ["هل أقدر أحدد حد ائتمان لكل عميل؟", "نعم. تحدد حد الائتمان وشروط الدفع لكل عميل، وتتابع المتأخرات من تقرير أعمار الديون وكشف الحساب."],
+      ["هل يدعم أكتر من فرع ومخزن؟", "نعم. لكل فرع أو مخزن رصيده، والتحويلات بينهم بتتسجل، والتقارير بتجمعهم أو بتفصلهم حسب اختيارك."],
+      ["هل أقدر أبيع بأسعار مختلفة لكل عميل؟", "نعم. عن طريق قوائم أسعار لكل فئة عملاء وقواعد تسعير حسب الكمية أو العميل."],
+      ["هل فيه كاشير لنقاط البيع؟", "نعم. شاشة نقطة البيع مرتبطة بالمخزون والحسابات، ولكل وردية إقفال يبيّن المبيعات وطرق الدفع."],
+      ["هل أقدر أنقل بياناتي من Excel؟", "نعم. ننقل الأصناف والعملاء والموردين والأرصدة الافتتاحية من Excel، ونراجعها معك قبل التشغيل."]
+    ] : [
+      ["Can I set a credit limit per customer?", "Yes. Set a credit limit and payment terms per customer, and follow overdue balances in the ageing report and statements."],
+      ["Does it support several branches and warehouses?", "Yes. Each branch or warehouse has its own balance, transfers are recorded, and reports combine or separate them."],
+      ["Can I sell at different prices to different customers?", "Yes, with price lists per customer group and pricing rules by quantity or customer."],
+      ["Is there a till for points of sale?", "Yes. The point-of-sale screen is connected to stock and accounts, and each shift has a closing that shows sales and payment methods."],
+      ["Can I move my data from Excel?", "Yes. We import items, customers, suppliers and opening balances from Excel and review them with you before going live."]
+    ];
+    const steps = rtl ? [
+      ["نفهم شغلك", "الفروع والمخازن والعملاء وطرق البيع والتحصيل."],
+      ["نجهّز البيانات", "الأصناف وقوائم الأسعار والعملاء والأرصدة الافتتاحية."],
+      ["نجرّب دورة كاملة", "من عرض السعر للتسليم والفاتورة والتحصيل."],
+      ["ندرّب ونبدأ", "يتدرب كل فريق على دوره، ثم يبدأ التشغيل."]
+    ] : [
+      ["Understand your business", "Branches, warehouses, customers, and how you sell and collect."],
+      ["Prepare the data", "Items, price lists, customers and opening balances."],
+      ["Test a full cycle", "From quotation to delivery, invoice and payment."],
+      ["Train and go live", "Each team learns its role, then you start."]
+    ];
+    const title = rtl ? "نظام ERP للتوزيع والجملة: اعرف مين عليه فلوس وإيه اللي راكد" : "ERP for distribution and wholesale: know who owes you and what is not moving";
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: rtl ? "التوزيع والجملة" : "Distribution and wholesale" }])}${heroIntro(rtl ? "للتوزيع والجملة ونقاط البيع" : "For distribution, wholesale and retail", title, rtl ? "نظام واحد يربط المبيعات والمخازن والفروع والتحصيل، فتعرف ديونك ومخزونك وأسعارك في أي وقت." : "One system connects sales, warehouses, branches and collections, so you always know your receivables, stock and prices.", `<div class="hero-actions">${linkButton(labels.demoButton, localPath("request-demo"))}<a class="button button-secondary" href="${whatsappHref}" target="_blank" rel="noopener noreferrer">${rtl ? "كلّمنا على واتساب" : "Chat on WhatsApp"}</a></div>`, "rooty:wave", rtl ? "ERP للتوزيع" : "Distribution ERP")}
+      <section class="section">${sectionIntro(rtl ? "مشاكل بنقابلها" : "Problems we see", rtl ? "أربع مشاكل تتكرر في التوزيع والجملة، وحلها في النظام" : "Four problems in distribution and wholesale, and how the system handles them")}
+        <div class="fx-problems">${problems.map(([icon, head, pain, fix]) => `<article class="fx-problem"><span class="fx-icon">${iconSvg(icon)}</span><h3>${esc(head)}</h3><p>${esc(pain)}</p><p class="fx-fix"><b>${rtl ? "مع النظام" : "With the system"}</b>${esc(fix)}</p></article>`).join("")}</div></section>
+      <section class="section fx-flow-section"><div class="about-tiles"><article class="about-tile is-lead"><div class="about-tile-copy"><h2>${rtl ? "من عرض السعر إلى التحصيل" : "From quotation to payment"}</h2><p>${rtl ? "كل خطوة في البيع بتتسجل مرة واحدة، فالمخزون والحسابات وديون العملاء بيتحدّثوا مع بعض." : "Each sales step is recorded once, so stock, accounts and customer balances update together."}</p><ul class="about-asks">${(rtl ? ["مين عليه فلوس ومتأخر؟", "إيه الأصناف الراكدة وإيه اللي قرّب يخلص؟", "كل فرع باع كام؟"] : ["Who owes money and is late?", "Which items are not moving, and which are running out?", "How much did each branch sell?"]).map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div><div class="about-tile-side"><ol class="about-flow">${(rtl ? [["▣", "عرض سعر"], ["↗", "أمر بيع"], ["▦", "تسليم"], ["◈", "فاتورة"], ["⟳", "تحصيل"]] : [["▣", "Quote"], ["↗", "Order"], ["▦", "Delivery"], ["◈", "Invoice"], ["⟳", "Payment"]]).map(([icon, text]) => `<li><span>${iconSvg(icon)}</span>${esc(text)}</li>`).join("")}</ol></div></article></div></section>
+      <section class="section fx-outcome-section">${sectionIntro(rtl ? "من خبرتنا مع شركات التوزيع والمحلات" : "From our work with distributors and shops", rtl ? "ما يتغير مع صاحب الشركة بعد تشغيل النظام" : "What changes for the owner once the system runs", "", true)}
+        <ul class="fx-outcomes">${outcomes.map(([icon, text]) => `<li>${iconSvg(icon)}<span>${esc(text)}</span></li>`).join("")}</ul>
+        <p class="about-note">${rtl ? "النتائج تختلف حسب بيانات كل شركة والتزام فريقها بتسجيل الحركة." : "Results depend on each company's data and on its team recording every transaction."}</p></section>
+      <section class="section fx-industries">${sectionIntro(rtl ? "من خبرة المؤسس" : "From the founder's experience", rtl ? "شركات اشتغلنا معاها" : "Businesses we have worked with", rtl ? "لكل نشاط طريقة بيع مختلفة، والنظام يُضبط عليها." : "Each business sells differently, and the system is set up to match.")}
+        <ul class="about-departments">${customers.map(([icon, head, text]) => `<li>${iconSvg(icon)}<span><b>${esc(head)}</b>${esc(text)}</span></li>`).join("")}</ul></section>
+      <section class="section fx-rooty"><div class="fx-rooty-card">${rooty("laptop", "fx-rooty-img")}<div>${sectionIntro("Rooty · Roots AI", rtl ? "روتي يقولك تبدأ تحصّل من مين" : "Rooty tells you whom to collect from first", rtl ? "داخل ERPNext، يرتّب روتي العملاء حسب أولوية التحصيل، وينبّهك للأصناف الراكدة والنواقص، ويقترح نقل المخزون بين المخازن قبل ما تشتري تاني. ويوضح سبب كل اقتراح، والقرار لفريقك." : "Inside ERPNext, Rooty ranks customers by collection priority, flags dead stock and shortages, and suggests moving stock between warehouses before buying more. It explains each suggestion, and your team decides.")}${linkButton(rtl ? "اعرف روتي بيعمل إيه" : "See what Rooty can do", localPath("rooty"), true)}</div></div></section>
+      <section class="section about-process">${sectionIntro(rtl ? "نبدأ إزاي؟" : "How we start", rtl ? "تعرف ماذا سيحدث في كل خطوة." : "Know what happens at every step.")}
+        <ol class="about-steps">${steps.map(([head, text]) => `<li><h3>${esc(head)}</h3><p>${esc(text)}</p></li>`).join("")}</ol></section>
+      <section class="section fx-faq">${sectionIntro(rtl ? "أسئلة شائعة" : "Questions", rtl ? "أسئلة أصحاب شركات التوزيع والمحلات" : "What distributors and shop owners ask")}
+        ${faq.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}
+        <p class="fx-links">${rtl ? "تفاصيل أكثر:" : "More detail:"} ${[["erpnext-modules/selling", rtl ? "المبيعات" : "Selling"], ["erpnext-modules/stock", rtl ? "المخزون" : "Stock"], ["erpnext-modules/pos", rtl ? "نقطة البيع" : "Point of sale"], ["erpnext-modules/accounting", rtl ? "المحاسبة" : "Accounting"], ["services/migration", rtl ? "ترحيل البيانات" : "Data migration"]].map(([path, text]) => `<a href="${localPath(path)}">${esc(text)}</a>`).join(" · ")}</p></section>
+      ${ctaBand(rtl ? "للتوزيع والجملة" : "For distribution and wholesale")}
+    </main>`;
+  }
+  const articles = data.articles || [];
+  const dateText = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString(rtl ? "ar-EG-u-nu-latn" : "en-GB", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+  function blogIndex() {
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: rtl ? "مقالات" : "Articles" }])}${heroIntro(rtl ? "مقالات" : "Articles", rtl ? "مقالات لأصحاب الشركات والمصانع" : "Articles for business and factory owners", rtl ? "شرح عملي من خبرتنا في تنفيذ أنظمة ERP: التكلفة والمخزون والمبيعات وإدارة الشغل." : "Practical guides from our ERP projects: cost, stock, sales and running the business.", "", "rooty:think", rtl ? "مقالات" : "Articles")}
+      <section class="section"><div class="post-list">${articles.map((item) => `<article class="post-card"><p class="post-date"><time datetime="${item.published}">${esc(dateText(item.published))}</time></p><h2><a href="${localPath(`blog/${item.slug}`)}">${esc(choose(item.title))}</a></h2><p>${esc(choose(item.summary))}</p><a class="post-more" href="${localPath(`blog/${item.slug}`)}">${rtl ? "اقرأ المقال ←" : "Read the article →"}</a></article>`).join("")}</div></section>
+    </main>`;
+  }
+  function articlePage(item) {
+    const title = choose(item.title);
+    const pick = (pair) => pair[rtl ? 1 : 0];
+    const block = (b) => {
+      if (b.h2) return `<h2>${esc(pick(b.h2))}</h2>`;
+      if (b.p) return `<p>${esc(pick(b.p))}</p>`;
+      if (b.note) return `<p class="post-note">${esc(pick(b.note))}</p>`;
+      if (b.list) return `<ul>${pick(b.list).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+      if (b.table) return `<div class="post-table"><table><thead><tr>${pick(b.table.head).map((x) => `<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${b.table.rows.map((r) => `<tr>${pick(r).map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody><tfoot><tr><th colspan="2">${esc(pick(b.table.total)[0])}</th><th>${esc(pick(b.table.total)[1])}</th></tr></tfoot></table></div>`;
+      if (b.compare) { const [a, c] = [b.compare[rtl ? 1 : 0], b.compare[rtl ? 3 : 2]]; return `<div class="post-compare">${[a, c].map(([h, v, t], i) => `<div class="${i ? "is-real" : ""}"><span>${esc(h)}</span><b>${esc(v)}</b><small>${esc(t)}</small></div>`).join("")}</div>`; }
+      return "";
+    };
+    return `<main id="main-content">${breadcrumb([{ label: labels.breadcrumbHome, href: localPath() }, { label: rtl ? "مقالات" : "Articles", href: localPath("blog") }, { label: title }])}
+      <article class="post" data-published="${item.published}">
+        <header class="post-head"><p class="eyebrow">${rtl ? "للمصانع" : "For factories"}</p><h1>${esc(title)}</h1><p class="post-lead">${esc(choose(item.summary))}</p><p class="post-date">Digital Roots · <time datetime="${item.published}">${esc(dateText(item.published))}</time></p></header>
+        <div class="post-body">${item.blocks.map(block).join("")}</div>
+        <aside class="post-cta"><h2>${rtl ? "عايز تعرف تكلفة منتجاتك فعلًا؟" : "Want to know what your products really cost?"}</h2><p>${rtl ? "شوف إزاي نظام ERP بيحسب تكلفة كل منتج من قائمة المواد وأوامر التشغيل." : "See how an ERP system costs each product from its bill of materials and work orders."}</p><div class="hero-actions">${linkButton(rtl ? "نظام ERP للمصانع" : "Factory ERP", localPath("factory-erp"))}${linkButton(labels.demoButton, localPath("request-demo"), true)}</div></aside>
+      </article>
     </main>`;
   }
   function aboutPage() {
@@ -775,7 +876,7 @@
         <p class="about-note">${rtl ? "الأرقام تمثل الخبرة المهنية للمؤسس منذ 2019." : "Figures represent the founder's professional experience since 2019."}</p>
       </section>
       <section class="section about-sectors">${sectionIntro(rtl ? "القطاعات" : "Sectors", rtl ? "نبدأ من الأسئلة التي تشغلك." : "We start with the questions that matter to you.", rtl ? "لكل قطاع دورة عمل مختلفة. هذه أمثلة لأسئلة نجهّز النظام ليساعدك على إجابتها." : "Every sector works differently. These are examples of questions we set up the system to help you answer.")}
-        <div class="about-tiles">${sectors.map((item, i) => `<article class="about-tile${i ? "" : " is-lead"}"><div class="about-tile-copy"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p><ul class="about-asks">${item.asks.map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div><div class="about-tile-side">${fields(item.fields)}${flow(item.flow)}${i ? "" : linkButton(rtl ? "نظام ERP للمصانع" : "Factory ERP", localPath("factory-erp"), true)}</div></article>`).join("")}</div>
+        <div class="about-tiles">${sectors.map((item, i) => `<article class="about-tile${i ? "" : " is-lead"}"><div class="about-tile-copy"><h3>${esc(item.title)}</h3><p>${esc(item.text)}</p><ul class="about-asks">${item.asks.map((ask) => `<li>${esc(ask)}</li>`).join("")}</ul></div><div class="about-tile-side">${fields(item.fields)}${flow(item.flow)}${i === 0 ? linkButton(rtl ? "نظام ERP للمصانع" : "Factory ERP", localPath("factory-erp"), true) : i === 1 ? linkButton(rtl ? "نظام ERP للتوزيع والجملة" : "Distribution ERP", localPath("trade-erp"), true) : ""}</div></article>`).join("")}</div>
         <ul class="about-more">
           <li>${iconSvg("⌘")}<span><b>${rtl ? "التجارة الإلكترونية" : "E-commerce"}</b>${rtl ? "ربط المتجر بالطلبات والمخزون والحسابات" : "Connecting the store to orders, stock and accounts"}</span></li>
           <li>${iconSvg("heart")}<span><b>${rtl ? "القطاع الطبي" : "Healthcare"}</b>${rtl ? "أكثر من 20 مشروعًا في مصر وليبيا والمغرب" : "More than 20 projects in Egypt, Libya and Morocco"}</span></li>
@@ -808,6 +909,9 @@
     "erpnext-modules/stock": ["Warehouse and inventory management software", "برنامج إدارة المخازن والمخزون"],
     "erpnext-modules/manufacturing": ["ERPNext manufacturing module", "وحدة التصنيع في ERPNext"],
     "factory-erp": ["Factory ERP in Egypt", "نظام ERP للمصانع في مصر"],
+    "trade-erp": ["ERP for distribution and wholesale in Egypt", "نظام ERP لشركات التوزيع والجملة في مصر"],
+    "blog": ["ERP articles for companies and factories", "مقالات عن أنظمة ERP للشركات والمصانع"],
+    "blog/product-cost": ["How to calculate real product cost in a factory", "طريقة حساب تكلفة المنتج في المصنع بمثال عملي"],
     "erpnext-modules/projects": ["Project and cost management software", "برنامج إدارة المشاريع والتكاليف"],
     "erpnext-modules/hrms": ["HR, attendance and payroll software", "برنامج موارد بشرية وحضور ورواتب"],
     "erpnext-modules/pos": ["Point of sale connected to your stock", "برنامج نقاط بيع مرتبط بالمخزون"],
@@ -964,6 +1068,7 @@
         ".about-departments li",
         ".about-steps li",
         ".fx-problem",
+        ".post-card",
         ".related-links > a",
         ".implementation-list li",
         ".kpi-list li",
@@ -1417,6 +1522,16 @@
       content = servicesIndex(); title = labels.servicesTitle; description = labels.servicesIntro;
     } else if (currentSuffix === "request-demo") {
       content = demoPage(); title = labels.demoPageTitle; description = labels.demoPageIntro;
+    } else if (currentSuffix === "trade-erp") {
+      content = tradePage(); title = rtl ? "نظام ERP للتوزيع والجملة" : "Distribution and wholesale ERP";
+      description = rtl ? "نظام ERP لشركات التوزيع وتجار الجملة والمحلات والمستوردين: تابع ديون العملاء، واعرف الراكد والنواقص، واربط الفروع والمخازن، واضبط الأسعار والخصومات." : "ERP for distributors, wholesalers, shops and importers: follow customer debt, spot dead stock and shortages, connect branches and warehouses, and control prices and discounts.";
+    } else if (currentSuffix === "blog") {
+      content = blogIndex(); title = rtl ? "مقالات" : "Articles";
+      description = rtl ? "مقالات عملية لأصحاب الشركات والمصانع عن أنظمة ERP وحساب التكلفة والمخزون والمبيعات." : "Practical articles for business and factory owners on ERP systems, costing, stock and sales.";
+    } else if (route[0] === "blog" && route.length === 2 && articles.some((item) => item.slug === slug)) {
+      const item = articles.find((entry) => entry.slug === slug);
+      content = articlePage(item); title = choose(item.title);
+      description = rtl ? "طريقة حساب تكلفة المنتج الحقيقية في المصنع خطوة بخطوة: الخامات والهالك والعمالة والمصاريف غير المباشرة، بمثال عملي بالأرقام وأخطاء شائعة." : "How to calculate a product's real cost in a factory, step by step: materials, scrap, labour and overheads, with a worked example and common mistakes.";
     } else if (currentSuffix === "factory-erp") {
       content = factoryPage(); title = rtl ? "نظام ERP للمصانع" : "Factory ERP";
       description = rtl ? "نظام ERP للمصانع في مصر: احسب تكلفة كل منتج، واضبط الجرد والخامات، وسجّل الهالك، وتابع الإنتاج من الموبايل بدل Excel والورق." : "Factory ERP in Egypt: calculate each product's cost, control stock and materials, record scrap and follow production from your phone instead of Excel and paper.";

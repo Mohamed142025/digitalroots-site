@@ -225,3 +225,16 @@ test("serves the factory page with its FAQ data and links to it from manufacturi
   assert.match(await (await fetch(`${origin}/en/factory-erp/`)).text(), /Factory ERP in Egypt/);
   assert.match(await (await fetch(`${origin}/ar/erpnext-modules/manufacturing/`)).text(), /href="\/ar\/factory-erp\/"/);
 });
+
+test("serves the trade page, the articles index and the article with its data", async (t) => {
+  const origin = await withServer(t);
+  const trade = await (await fetch(`${origin}/ar/trade-erp/`)).text();
+  assert.match(trade, /<title>نظام ERP لشركات التوزيع والجملة في مصر/);
+  assert.match(trade, /"@type":"FAQPage"/);
+  const post = await (await fetch(`${origin}/ar/blog/product-cost/`)).text();
+  assert.match(post, /"@type":"Article"/);
+  assert.match(post, /1,320/);
+  assert.match(post, /افتراضية/);
+  assert.match(await (await fetch(`${origin}/en/blog/`)).text(), /How to calculate the real cost/);
+  assert.equal((await fetch(`${origin}/ar/blog/not-a-post/`)).status, 404);
+});

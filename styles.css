@@ -1043,3 +1043,40 @@ html.has-rooty-cursor select { cursor: default !important; }
   .fx-outcomes li { padding: 22px 12px; font-size: 15px; }
 }
 .page-hero .button-secondary { border-color: rgba(200, 255, 225, .35); background: rgba(255, 255, 255, .06); color: #fff; }
+
+/* ---------- Articles ---------- */
+.post-list { display: grid; gap: 18px; max-width: 860px; }
+.post-card { padding: clamp(24px, 3vw, 36px); border: 1px solid var(--line); border-radius: 28px; background: var(--surface-solid); }
+.post-card h2 { margin-block-end: 10px; font-size: clamp(22px, 2.4vw, 30px); }
+.post-card h2 a:hover { color: var(--accent); }
+.post-card > p:not(.post-date) { color: var(--muted); font-size: 16px; line-height: 1.9; }
+.post-date { margin-block-end: 10px; color: var(--muted); font-size: 13px; }
+.post-more { color: var(--accent); font-weight: 600; }
+.post { width: min(780px, calc(100% - 40px)); margin: 30px auto 90px; }
+.post-head { padding-block-end: 30px; border-block-end: 1px solid var(--line-strong); }
+.post-head h1 { margin-block-end: 18px; font-size: clamp(32px, 4.4vw, 52px); text-wrap: balance; }
+.post-lead { color: var(--muted); font-size: clamp(17px, 1.6vw, 20px); line-height: 1.9; }
+.post-body { font-size: 18px; line-height: 2; }
+.post-body h2 { margin-block: 46px 14px; font-size: clamp(24px, 2.6vw, 32px); }
+.post-body p { margin-block: 0 18px; }
+.post-body ul { margin: 0 0 22px; padding-inline-start: 24px; }
+.post-body li { margin-block-end: 8px; }
+.post-body li::marker { color: var(--accent); }
+.post-note { padding: 12px 18px; border-inline-start: 4px solid var(--sun); border-radius: 12px; background: color-mix(in srgb, var(--sun) 14%, transparent); font-size: 15px; }
+.post-table { margin-block-end: 22px; overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: var(--surface-solid); }
+.post-table table { width: 100%; border-collapse: collapse; font-size: 16px; }
+.post-table th, .post-table td { padding: 13px 18px; border-block-end: 1px solid var(--line); text-align: start; }
+.post-table td:last-child, .post-table th:last-child { font-variant-numeric: tabular-nums; text-align: end; white-space: nowrap; }
+.post-table thead th { color: var(--muted); font-size: 14px; font-weight: 600; }
+.post-table tfoot th { border: 0; background: var(--forest); color: #fff; font-size: 17px; }
+.post-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-block-end: 22px; }
+.post-compare div { display: grid; gap: 6px; padding: 22px; border: 1px solid var(--line); border-radius: 22px; background: var(--surface-solid); }
+.post-compare span { color: var(--muted); font-size: 15px; }
+.post-compare b { font-size: 32px; line-height: 1.2; }
+.post-compare small { font-size: 15px; line-height: 1.7; }
+.post-compare .is-real { border: 0; background: var(--forest); color: #fff; }
+.post-compare .is-real span, .post-compare .is-real small { color: #c9e3d6; }
+.post-cta { margin-block-start: 50px; padding: clamp(24px, 4vw, 44px); border-radius: 30px; background: var(--bg-2); }
+.post-cta h2 { margin-block-end: 10px; font-size: clamp(24px, 2.8vw, 34px); }
+.post-cta p { margin-block-end: 24px; color: var(--muted); }
+@media (max-width: 560px) { .post-body { font-size: 17px; } .post-compare { grid-template-columns: minmax(0, 1fr); } .post-table th, .post-table td { padding: 11px 12px; } }
